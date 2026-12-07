@@ -1,5 +1,5 @@
 // Cache the Field Atlas shell and the map library. Map tiles, routes, Firebase requests and GPS stay outside this cache.
-const cacheName='field-atlas-shell-v7';
+const cacheName='field-atlas-shell-v8';
 const shell=new URL('index.html',self.registration.scope).href;
 const assets=['leaflet/leaflet.js','leaflet/leaflet.css'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
