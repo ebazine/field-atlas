@@ -34,21 +34,54 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;bor
 .drive-mode #convoyToast{top:calc(env(safe-area-inset-top) + 140px);bottom:auto;left:12px;right:12px;max-width:none;font-size:21px;font-weight:700;padding:16px 20px;background:#eab64c;color:#14271f;box-shadow:0 6px 28px #0007}
 .drive-mode dialog{font-size:17px}.drive-mode dialog button,.drive-mode dialog .btn{min-height:56px;font-size:17px}
 @media (orientation:landscape) and (max-height:560px){.drive-mode .mapcard{display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,36vw,340px);grid-template-rows:auto auto minmax(0,1fr) auto}.drive-mode .mapcard>.maparea{grid-column:1;grid-row:1/-1}.drive-mode .mapcard>:not(.maparea){grid-column:2}.drive-mode .drive-top{grid-row:1;padding:8px 10px}.drive-mode .drive-bottom{grid-row:2;padding:8px 10px}.drive-mode .mapcard .layerkey{grid-row:3;max-height:none;align-content:flex-start}.drive-mode #boardBar{grid-row:4}.drive-mode #drivecontrols .actions{grid-auto-flow:row;grid-template-columns:1fr 1fr;flex-basis:100%}.drive-mode .mapcard button{min-height:48px;font-size:15px}.drive-mode .drive-titles strong{font-size:17px}.drivebtns{flex-basis:100%}.drivespeed b{font-size:34px}.drive-mode #convoyToast{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));right:auto;left:max(12px,env(safe-area-inset-left));width:min(60vw,520px)}}
+/* Guidance, rotating map and hazard strip */
+#navbox{display:flex;align-items:center;gap:14px;flex:1 1 100%;min-width:0}#navbox[hidden],.drivemodeonly,#drivestatus:empty,#drivepins:empty{display:none}
+#navarrow{flex:none;width:64px;height:64px;color:#fff}#navarrow svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#navarrow text{fill:currentColor;stroke:none;font:800 9px system-ui;text-anchor:middle}
+.navwords{min-width:0;line-height:1.2}#navdist{display:block;font:800 32px/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums}#navtext{display:block;font-size:20px;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#navthen{display:block;font-size:15px;color:#d6e8de}#navthen:empty{display:none}
+#navbox.off #navarrow,#navbox.off #navdist{color:#ffcf5c}
+.drive-mode .drive-titles.guided strong{display:none}.drive-mode .drive-titles.guided{flex-basis:100%}.drive-mode .drive-titles.guided:not(:has(small:not(:empty))){display:none}
+.drive-mode .maparea{overflow:hidden}.drive-mode #gmap{touch-action:none!important;transform:rotate(var(--turn,0deg));transition:transform .5s linear}.drive-mode #gmap .leaflet-control-container{display:none}
+.drive-mode #gmap .osm-sym svg,.drive-mode #gmap .osm-num span{transform:rotate(calc(-1*var(--turn,0deg)));transition:transform .5s linear}.drive-mode #gmap .osm-sym.me svg{transform:rotate(var(--course,0deg))}
+.drive-mode #boardBar{display:none}
+.drive-mode #drivetools{display:flex;flex-direction:column;gap:8px;position:absolute;z-index:6;right:10px;bottom:12px}.drive-mode #drivetools button{width:58px;padding:0;display:grid;place-items:center;font-size:28px;box-shadow:0 2px 10px #0005}#drivetools svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#compassneedle{transform:rotate(var(--needle,0deg))}
+.drive-mode #driveattr{display:block;position:absolute;z-index:5;left:0;bottom:0;font-size:11px;padding:2px 6px;background:#fffc;color:#234}#driveattr a{color:inherit}
+.drive-mode #drivenet:not([hidden]){display:block;position:absolute;z-index:5;left:10px;bottom:26px;max-width:calc(100% - 96px);font-size:14px;font-weight:650;padding:6px 10px;border-radius:9px;background:#0d211be6;color:#fff}
+.drive-mode #drivehazard:not([hidden]){display:block;position:absolute;z-index:7;top:10px;left:10px;right:10px;padding:12px 16px;border-radius:14px;background:var(--hazard,#a33b39);color:#fff;border:2px solid #fff;box-shadow:0 4px 20px #0006}#drivehazard b{display:block;font-size:22px;line-height:1.2}#drivehazard small{font-size:15px;color:#fff}
+.drive-mode .drivebtns:not(:has(button:not([hidden]))){display:none}.drive-mode #driveroute{font-size:22px;font-weight:800;line-height:1.2}.drive-mode #drivepins{font-size:16px}
+.drive-mode #recenter:not([hidden]){display:block;position:absolute;z-index:6;left:10px;bottom:26px;padding:6px 20px;box-shadow:0 2px 10px #0005}
+.drive-mode #navbox{min-height:102px}#convoyToast button{pointer-events:auto;margin-left:14px;min-height:48px;padding:6px 18px;border-radius:12px;background:#fff;color:#14271f;font-weight:750}
+.drive-mode #convoyToast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));right:80px;font-size:18px;padding:12px 16px}
+@media (orientation:landscape) and (max-height:560px){.drive-mode #drivenet:not([hidden]){bottom:74px}.drive-mode #recenter:not([hidden]){bottom:74px}#quickRoad .heading h2{margin:0}#quickRoad .note{margin:4px 0 8px}.drive-mode #navbox{min-height:84px}#navarrow{width:46px;height:46px}#navbox{gap:10px}#navdist{font-size:25px}#navtext{font-size:16px}#navthen{font-size:13px}.drive-mode #driveroute{font-size:18px}.drive-mode #drivepins{font-size:14px}.drive-mode #drivetools{flex-direction:row}.drive-mode #drivetools button{width:50px}.drive-mode #convoyToast{bottom:12px;right:auto}.drive-mode #drivehazard:not([hidden]){right:auto;min-width:55%}#quickRoad{max-height:98dvh}}
+/* Alerts, picture buttons and break vote */
+.art{display:block;flex:none}[hidden]{display:none!important}
+#alertstack{position:fixed;z-index:25;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}.drive-mode #alertstack{position:absolute;z-index:7;top:10px;left:10px;right:10px}#alertstack>*{pointer-events:auto}
+#drivehazard,.drive-mode #drivehazard:not([hidden]){position:static;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--hazard,#a33b39);color:#fff;border:2px solid #fff;box-shadow:0 4px 20px #0006}#drivehazard .words,#breakCard .words{flex:1;min-width:0;overflow-wrap:anywhere}#drivehazard b{display:block;font-size:19px;line-height:1.2}#drivehazard small{font-size:15px;color:#fff}
+#hazardpic{flex:none;background:#fffdf5;border-radius:12px;padding:5px}
+#alertstack .shut{flex:none;width:46px;min-height:46px;padding:0;font-size:22px;border:0;border-radius:12px;background:#0003;color:inherit;align-self:flex-start}
+#breakCard{background:#fffdf5;color:#14271f;border:2px solid #183e34;border-radius:16px;padding:10px 12px;box-shadow:0 4px 20px #0006}.breaktop{display:flex;align-items:center;gap:12px}#breakCard b{display:block;font-size:21px;line-height:1.2}#breakCard small{font-size:15px;color:#40574c}#breakvotes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#breakCard #breakyes,#breakCard #breakno{min-height:58px;font-size:20px;font-weight:800;border-radius:14px;color:#fff;border:3px solid transparent;background:#1f7a48}#breakCard #breakno{background:#b3362b}#breakCard #breakvotes button[aria-pressed=true]{border-color:#eab64c;box-shadow:0 0 0 2px #14271f}
+.breakfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}#breakCard #breakend{min-height:44px;padding:4px 10px;font-size:14px;border:0;background:none;color:#7c2c22;text-decoration:underline}
+.picgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.picgrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:108px;padding:8px 4px;font-size:15px;font-weight:700;line-height:1.15;border-radius:16px;background:#fff;color:#14271f;border:2px solid var(--k,#b9c7bd)}.picgrid button:disabled{opacity:.4}.picgrid button[aria-pressed=true]{background:#fff3cf;border-width:4px}
+#quickRoad,#breakDialog{max-width:560px}#roadKind{display:none}#kindPick{margin:6px 0 12px}
+.roadCard .heading{align-items:center;gap:10px}.roadCard .heading b{flex:1}
+.drive-mode #driveBreak{background:#fffdf5!important}
+@media (orientation:landscape) and (max-height:560px){.drive-mode #drivecontrols .actions{grid-template-columns:repeat(6,1fr);gap:6px}.drive-mode #drivecontrols .actions button{grid-column:span 2;padding:4px 2px}.drive-mode #drivecontrols .actions:not(:has(#driveChat:not([hidden]))) button{padding:4px}.drive-mode #navbox{min-height:66px}.drive-mode .drive-top{gap:4px 8px}.drive-mode .drive-bottom{gap:6px 10px}.drive-mode #drivewake{font-size:12px!important}.drive-mode #alertstack{right:auto;width:min(64%,430px)}.picgrid{grid-template-columns:repeat(5,1fr)}.picgrid button{min-height:88px;font-size:14px}.picgrid .art{width:44px;height:44px}#quickRoad,#breakDialog{max-width:760px}}
 </style></head>
 <body><div id="offline" class="offline" hidden>Offline · Phone dialer and trip entries remain available. Live map services require a connection.</div>
 <header><div class="wrap bar"><div class="brand"><b data-icon="compass"></b>Field Atlas</div><div class="topactions"><button id="connect" class="plain"><span class="statusdot"></span><span id="mode">Loading map</span></button><button id="help" class="sos"><span data-icon="cross"></span>Emergency</button></div></div></header>
 <main class="wrap"><div class="intro"><div class="kicker">Field travel</div><h1>Trip planner</h1><p class="sub">Plan your drive and find care, food, and fuel along the way.</p></div>
 <div class="layout"><section class="card plan" id="plan-card"><div class="heading"><h2>Your itinerary</h2><small id="stopcount"></small></div><div id="fields" class="fields"></div><button class="add" id="add"><span data-icon="plus"></span>Add a stop</button><label class="check"><input type="checkbox" id="opt">Optimize stop order <small>· when online</small></label><button class="primary wide" id="plan">Plan route <span data-icon="arrow"></span></button><div id="planmsg" class="notice" role="status"></div></section>
 <section class="card mapcard" aria-label="Route map" id="mapcard"><div class="drive-top" id="drivecontrols" hidden>
+  <div id="navbox" hidden><span id="navarrow"></span><div class="navwords"><b id="navdist"></b><b id="navtext"></b><small id="navthen"></small></div></div>
   <div class="drive-titles"><strong>Driving view</strong><small id="drivestatus" role="status">Waiting for GPS…</small><small id="drivewake"></small></div>
   <div class="actions"><button id="driveRoad">Report</button><button id="driveStops" hidden>Stops</button><button id="driveChat" hidden>Chat</button><button id="drivehelp" class="sos" aria-label="Emergency help"><span data-icon="cross"></span>SOS</button><button id="drivedone">Exit</button></div>
 </div>
-<div class="maparea"><canvas id="sketch" role="img" aria-label="Illustrated Kigali to Akagera example route"></canvas><div id="gmap" hidden></div><canvas id="board" hidden aria-label="Offline position and destination map"></canvas><div class="maptag" id="tag"><i></i><span>Illustrated route</span></div></div><div id="boardBar" hidden><small id="boardCaption">Offline map</small><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="boardFit">Fit all</button><button id="closeBoard">Close map</button></div><div class="pinbar" id="pinbar" hidden><label for="pinfield">Tap map to set</label><select id="pinfield"></select></div><div class="mapfoot"><div><i class="legendline"></i><strong id="maptitle" class="routeTitle">Kigali to Akagera</strong></div><small id="mapnote">Example itinerary · Rwanda</small><button id="drive"><span data-icon="loc"></span>Driving view</button></div><div class="drive-bottom" id="drivebottom" hidden><div class="drivespeed" aria-label="Current speed"><b id="drivespeed">–</b><small>KM/H</small></div><div class="driveinfo"><b id="driveroute"></b><small id="drivepins"></small></div><div class="drivebtns"><button id="driveStopCar" hidden>I’m stopping</button><button id="recenter">Recenter</button></div></div><div class="layerkey" id="maplayers" aria-label="Saved place layers" hidden></div></section></div>
+<div class="maparea"><canvas id="sketch" role="img" aria-label="Illustrated Kigali to Akagera example route"></canvas><div id="gmap" hidden></div><canvas id="board" hidden aria-label="Offline position and destination map"></canvas><div class="maptag" id="tag"><i></i><span>Illustrated route</span></div><div id="drivenet" class="drivemodeonly" role="status" hidden></div><div id="drivetools" class="drivemodeonly"><button type="button" id="driveBreak" aria-label="Ask the convoy for a break" hidden></button><button type="button" id="drivevoice"></button><button type="button" id="drivenorth"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="compassneedle" style="transform-origin:12px 12px"><path d="M12 3l4 9H8z" fill="#ff7a66" stroke="#ff7a66"/><path d="M12 21l4-9H8z" fill="#fff"/></g></svg></button><button type="button" id="driveplus" aria-label="Zoom in">+</button><button type="button" id="driveminus" aria-label="Zoom out">−</button></div><button type="button" id="recenter" class="drivemodeonly" hidden>Back to my car</button><small id="driveattr" class="drivemodeonly">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small></div><div id="boardBar" hidden><small id="boardCaption">Offline map</small><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="boardFit">Fit all</button><button id="closeBoard">Close map</button></div><div class="pinbar" id="pinbar" hidden><label for="pinfield">Tap map to set</label><select id="pinfield"></select></div><div class="mapfoot"><div><i class="legendline"></i><strong id="maptitle" class="routeTitle">Kigali to Akagera</strong></div><small id="mapnote">Example itinerary · Rwanda</small><button id="drive"><span data-icon="loc"></span>Driving view</button></div><div class="drive-bottom" id="drivebottom" hidden><div class="drivespeed" aria-label="Current speed"><b id="drivespeed">–</b><small>KM/H</small></div><div class="driveinfo"><b id="driveroute"></b><small id="drivepins"></small></div><div class="drivebtns"><button id="driveStopCar" hidden>I’m stopping</button></div></div><div class="layerkey" id="maplayers" aria-label="Saved place layers" hidden></div></section></div>
 <section class="card panel" id="routebox" hidden tabindex="-1"><div class="heading"><h2>Driving route</h2><span data-icon="road"></span></div><div id="routes"></div></section>
 <section id="convoy" class="card panel convoy"><div class="heading"><div><h2>Convoy</h2><p class="note">Travel together, even when your cars have different stops.</p></div><button id="editCar">My car</button></div>
 <div class="convoyrow"><strong id="myCarLabel">Register your car</strong><span id="groupState" role="status">Solo trip</span></div>
 <div class="actions"><button id="groupStops">Convoy stops</button><button id="groupChat">Convoy chat</button><button id="spacingOpen">Convoy spacing</button><button id="roomSetup">Group setup</button><button id="createRoom">Create convoy</button><button id="joinRoom">Join convoy</button><button id="inviteRoom" hidden>Invite cars</button><button id="retryRoom" hidden>Reconnect</button><button id="endRoom" hidden>End convoy</button><button id="forgetRoom" hidden>Forget offline convoy</button><button id="leaveRoom" hidden>Leave convoy</button></div>
-<p id="convoyMsg" class="notice" role="status"></p><div id="groupTools" hidden><div class="actions"><button id="shareGps">Share my GPS</button><button id="groupDest">Group destination</button></div><p id="groupGoal"></p><div id="cars" class="convoycars"></div><div id="spacingStatus"></div><small id="voiceStatus" role="status"></small></div>
+<p id="convoyMsg" class="notice" role="status"></p><div id="groupTools" hidden><div class="actions"><button id="shareGps">Share my GPS</button><button type="button" id="groupBreak">Vote on a break</button><button id="groupDest">Group destination</button></div><p id="groupGoal"></p><div id="cars" class="convoycars"></div><div id="spacingStatus"></div><small id="voiceStatus" role="status"></small></div>
 <details class="offline-tools"><summary>Offline trip map</summary><p class="note">Keep this HTML on your device, or open the hosted app online once. Your itinerary, car, imported pins and the last received convoy snapshot are stored in this browser. A road or trail file adds detail to the offline map.</p><div class="actions"><button id="openBoard">Open offline map</button><label class="btn">Load roads (.geojson)<input id="roadFile" class="visfile" type="file" accept=".geojson,.json"></label><button id="saveTrip">Save itinerary</button></div><p class="note" id="cacheStatus"></p></details></section>
 
 <section class="card panel" id="roadPanel"><div class="heading"><div><h2>Road reports</h2><small id="roadSummary"></small></div><button class="primary" id="openRoad">Report condition</button></div><p class="note">Recent observations from your convoy and this device.</p><p id="roadFeedStatus" role="status"></p><p id="roadActionStatus" role="status"></p><div id="roadList"></div></section>
@@ -95,10 +128,12 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;bor
  </form>
 </dialog>
 <dialog id="chatDialog"><div class="heading"><h2>Convoy chat</h2><button data-close>Close</button></div><div id="chatHistory"></div><label>Message<textarea id="chatText" rows="2" maxlength="400" placeholder="Message the other cars"></textarea></label><div class="actions"><button id="sendChat" class="primary">Send</button><button class="quick" data-text="Understood">Understood</button><button class="quick" data-text="Arrived">Arrived</button><button class="quick" data-text="Please wait at the next stop">Please wait</button><button class="quick" data-text="I need a short break">Need a break</button><button class="quick" data-text="I need fuel soon">Need fuel</button><button class="quick" data-text="Running a bit late">Running late</button></div><p id="chatStatus" role="status"></p></dialog>
-<dialog id="roadDialog"><div class="heading"><h2>Report road condition</h2><button data-close aria-label="Close">×</button></div><form id="roadForm"><label>Condition<select id="roadKind" required></select></label><label>Report location (latitude, longitude)<input id="roadCoord" required placeholder="-1.94, 30.06"></label><button id="roadGPS" type="button">Use current GPS</button><label>Road or direction affected (optional)<input id="roadNote" maxlength="140" placeholder="e.g. Eastbound lane at the bridge"></label><label>Visible to<select id="roadAudience"><option value="local">Only on this device</option><option value="group">My convoy</option></select></label><p id="roadScope" class="note"></p><p id="roadFormStatus" role="status"></p><button class="primary" id="saveRoad">Post report</button></form></dialog>
+<dialog id="quickRoad" aria-labelledby="quicktitle"><div class="heading"><h2 id="quicktitle">Report here</h2><button data-close>Close</button></div><p class="note" id="quickscope"></p><div id="quickgrid" class="picgrid"></div></dialog>
+<dialog id="breakDialog" aria-labelledby="breakasktitle"><div class="heading"><h2 id="breakasktitle">Ask for a break</h2><button data-close>Close</button></div><p class="note" id="breakhint"></p><div id="breakgrid" class="picgrid"></div></dialog>
+<dialog id="roadDialog"><div class="heading"><h2>Report road condition</h2><button data-close aria-label="Close">×</button></div><form id="roadForm"><b class="field-label">Condition</b><select id="roadKind" aria-label="Condition" required></select><div id="kindPick" class="picgrid"></div><label>Report location (latitude, longitude)<input id="roadCoord" required placeholder="-1.94, 30.06"></label><button id="roadGPS" type="button">Use current GPS</button><label>Road or direction affected (optional)<input id="roadNote" maxlength="140" placeholder="e.g. Eastbound lane at the bridge"></label><label>Visible to<select id="roadAudience"><option value="local">Only on this device</option><option value="group">My convoy</option></select></label><p id="roadScope" class="note"></p><p id="roadFormStatus" role="status"></p><button class="primary" id="saveRoad">Post report</button></form></dialog>
 <dialog id="settings"><div class="heading"><h2>About the map</h2><button class="close" aria-label="Close" data-close>✕</button></div><p>Field Atlas uses OpenStreetMap, a free world map made by volunteers. No account or key is needed.</p><ul class="note"><li>Map: OpenStreetMap.</li><li>Driving routes: OSRM, open-source routing on OpenStreetMap roads. Times do not include live traffic.</li><li>Place search: Nominatim and Overpass, which read OpenStreetMap data.</li></ul><p class="note">The places you type or search are sent to these free OpenStreetMap services. They are run by volunteers, so please search only when you need to.</p><div class="actions"><button id="usekey" class="primary">Reload the map</button><button data-close>Close</button></div><p id="setupmsg" role="status" class="notice"></p><a class="linkbtn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors ↗</a></dialog>
 <dialog id="emergency"><div class="heading"><h2>Emergency help</h2><button class="close" aria-label="Close" data-close>✕</button></div><p>For immediate danger, call the emergency service where you are. A map listing cannot confirm that a facility can receive you.</p><div class="assist"><p><b>In Rwanda</b></p><div class="actions"><a class="btn" href="tel:912">Ambulance · 912</a><a class="btn" href="tel:112">Emergency · 112</a></div><small>Outside Rwanda, use the local emergency number. <a href="https://www.gov.rw/emergency" rel="noopener" target="_blank">Rwanda emergency directory ↗</a></small></div><h3>Where you are now</h3><p class="note">Use your position or enter a nearby landmark so you can describe your location and find care.</p><button id="gpshelp"><span data-icon="loc"></span>Get my coordinates</button><p id="gpsmsg" class="emcoords" role="status"></p><label class="field-label" for="landmark">Current location or landmark</label><input id="landmark" placeholder="e.g. town, road and country"><div id="carelinks"></div><p class="note">Call ahead to confirm emergency care, staff availability, and the entrance. These searches open OpenStreetMap.</p></dialog>
-<dialog id="manual"><div class="heading"><h2>Field guide</h2><button class="close" aria-label="Close" data-close>✕</button></div><h3>Before you drive</h3><p>Enter a town, address, site entrance, or latitude and longitude. The target icon uses your device location. A blank start uses your current location. Add up to eight intermediate stops and move them with the arrows. You can also choose a field under the map and tap the map to drop a pin.</p><h3>Choose your route</h3><p>Plan route finds each place on OpenStreetMap and calculates distances and driving times. With two or more intermediate stops, optimization can reorder them for an efficient drive while keeping both endpoints fixed. For a direct trip, compare alternatives when they are available. Driving times do not include live traffic.</p><h3>Choose a stop</h3><p>After planning, select a driving leg and a category to list places within about 2 km of the road, closest first. OpenStreetMap listings are made by volunteers and can be incomplete or out of date. Call clinics to check nurse coverage, and call fuel stations and chargers to confirm what they offer.</p><h3>See saved places while driving</h3><p>Import your lists and turn on the layers you want. Open Driving view and allow location access. Your car marker follows your position while the planned route and saved pins stay on screen. Keep Field Atlas open in the foreground. Convoy GPS and message banners work while Field Atlas is open on screen.</p><h3>When coverage drops</h3><p>Before leaving, keep the needed contact numbers and facility entrances available offline. Map areas you have already viewed may stay in the browser cache, and the offline trip map always works. Your itinerary is saved on this device when browser storage is available. The emergency panel works offline for Rwanda phone numbers.</p><div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors ↗</a></div></dialog>
+<dialog id="manual"><div class="heading"><h2>Field guide</h2><button class="close" aria-label="Close" data-close>✕</button></div><h3>Before you drive</h3><p>Enter a town, address, site entrance, or latitude and longitude. The target icon uses your device location. A blank start uses your current location. Add up to eight intermediate stops and move them with the arrows. You can also choose a field under the map and tap the map to drop a pin.</p><h3>Choose your route</h3><p>Plan route finds each place on OpenStreetMap and calculates distances and driving times. With two or more intermediate stops, optimization can reorder them for an efficient drive while keeping both endpoints fixed. For a direct trip, compare alternatives when they are available. Driving times do not include live traffic.</p><h3>Choose a stop</h3><p>After planning, select a driving leg and a category to list places within about 2 km of the road, closest first. OpenStreetMap listings are made by volunteers and can be incomplete or out of date. Call clinics to check nurse coverage, and call fuel stations and chargers to confirm what they offer.</p><h3>See saved places while driving</h3><p>Import your lists and turn on the layers you want. Open Driving view and allow location access. With a planned route you get the next turn on screen and by voice, your arrival time, and a new route if you leave the planned one. The map turns with the car: tap the compass to keep north up, and the speaker to mute guidance. Reported hazards ahead of you are announced. In a convoy, a new report immediately warns every connected car that has not yet passed that place. Tap the cup to ask the convoy for a break: each car votes yes or no. Tap Report and one icon to save a hazard at your position. Always follow road signs and conditions. Keep Field Atlas open in the foreground. Convoy GPS and message banners work while Field Atlas is open on screen.</p><h3>When coverage drops</h3><p>Before leaving, keep the needed contact numbers and facility entrances available offline. Map areas you have already viewed may stay in the browser cache, and the offline trip map always works. Your itinerary and last planned route are saved on this device when browser storage is available, so guidance continues without signal. A new route after a missed turn needs signal. The emergency panel works offline for Rwanda phone numbers.</p><div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors ↗</a></div></dialog>
 <dialog id="importdialog">
   <div class="heading"><h2>Import saved lists</h2><button class="close" aria-label="Close" data-close>✕</button></div>
   <p>In <a href="https://takeout.google.com/" target="_blank" rel="noopener">Google Takeout</a>, select <b>Saved</b>, create your export, and unzip it. Choose one or more list CSV files from the <b>Saved</b> folder.</p>
@@ -123,6 +158,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;bor
   <div class="actions review-actions"><button id="savepin">Use these coordinates</button></div>
 </dialog>
 <nav id="phonebar" aria-label="Quick actions"><button type="button" data-go="plan"><span data-icon="road"></span>Route</button><button type="button" data-go="mapcard"><span data-icon="compass"></span>Map</button><button type="button" class="go" id="phoneDrive"><span data-icon="loc"></span>Drive</button><button type="button" data-go="convoy"><span data-icon="plus"></span>Convoy</button><button type="button" class="sos" id="phoneHelp"><span data-icon="cross"></span>SOS</button></nav>
+<div id="alertstack"><div id="drivehazard" role="alert" hidden><span id="hazardpic"></span><div class="words"><b id="hazardtitle"></b><small id="hazardnote"></small></div><button type="button" class="shut" id="hazardclose" aria-label="Dismiss warning">×</button></div><section id="breakCard" aria-label="Break vote" hidden><div class="breaktop"><span id="breakpic"></span><div class="words"><b id="breaktitle"></b><small id="breaknote"></small></div><button type="button" class="shut" id="breakhide" aria-label="Hide vote">×</button></div><div id="breakvotes"><button type="button" id="breakyes">Yes</button><button type="button" id="breakno">No</button></div><div class="breakfoot"><small id="breakwait"></small><button type="button" id="breakend">End vote</button></div></section></div>
 <div id="convoyToast" hidden role="status"></div><script src="leaflet/leaflet.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -184,29 +220,32 @@ let nominatimQueue=Promise.resolve(),nominatimLast=0;const nominatimCache=new Ma
 function nominatim(q,limit=1,extra={}){const params={format:'jsonv2',q,limit:String(limit),'accept-language':'en',...extra},k=JSON.stringify(params).toLowerCase();if(nominatimCache.has(k))return Promise.resolve(nominatimCache.get(k));const run=nominatimQueue.then(async()=>{const wait=nominatimLast+1100-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,wait));nominatimLast=Date.now();const u=new URL(OSM.nominatim);u.search=new URLSearchParams(params);const data=await getJSON(u.href,'OpenStreetMap search');const list=Array.isArray(data)?data:[];nominatimCache.set(k,list);return list});nominatimQueue=run.catch(()=>{});return run}
 async function resolvePoint(s){const p=coordinatePair(s);if(p)return p;const parts=s.split(',').map(x=>x.trim()).filter(Boolean),tries=[...new Set([s,parts.length>2?parts[0]+', '+parts.at(-1):'',parts.length>1?parts[0]:''].filter(Boolean))];let point=null;for(const q of tries){const list=await nominatim(q,5),hit=list.find(x=>!['country','state','region','province','state_district','county'].includes(x.addresstype))||list[0];point=hit&&validPosition(hit.lat,hit.lon);if(point)break}if(!point)throw new Error('OpenStreetMap could not find “'+s+'”. Add the town and country, or enter latitude, longitude.');return point}
 function compass(b){return ['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round((b||0)/45)%8]}
-function stepText(s){const m=s.maneuver||{},road=s.name||s.ref||'',onto=road?' onto '+road:'',mod=m.modifier||'';switch(m.type){case 'depart':return 'Head '+compass(m.bearing_after)+(road?' on '+road:'');case 'arrive':return 'Arrive at the stop';case 'roundabout':case 'rotary':return 'At the roundabout, take exit '+(m.exit||'')+onto;case 'merge':return 'Merge'+(mod&&mod!=='straight'?' '+mod:'')+onto;case 'fork':return 'Keep '+(mod||'ahead')+' at the fork'+onto;case 'on ramp':return 'Take the ramp'+onto;case 'off ramp':return 'Take the exit'+onto;case 'end of road':return 'At the end of the road, turn '+mod+onto;case 'continue':case 'new name':return 'Continue'+(mod&&mod!=='straight'?' '+mod:'')+(road?' on '+road:'');default:return (mod==='straight'||!mod?'Continue':'Turn '+mod)+onto}}
-function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];(l.steps||[]).forEach(s=>(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x])));return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).filter(s=>s.distance>0||s.maneuver?.type==='arrive').map(s=>({text:stepText(s),distanceMeters:s.distance}))}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
+function stepText(s){const m=s.maneuver||{},road=s.name||s.ref||'',onto=road?' onto '+road:'',mod=m.modifier||'';switch(m.type){case 'depart':return 'Head '+compass(m.bearing_after)+(road?' on '+road:'');case 'arrive':return 'Arrive at the stop';case 'roundabout':case 'rotary':return 'At the roundabout'+(m.exit?', take exit '+m.exit:'')+onto;case 'exit roundabout':case 'exit rotary':return 'Leave the roundabout'+onto;case 'merge':return 'Merge'+(mod&&mod!=='straight'?' '+mod:'')+onto;case 'fork':return 'Keep '+(mod||'ahead')+' at the fork'+onto;case 'on ramp':return 'Take the ramp'+onto;case 'off ramp':return 'Take the exit'+onto;case 'end of road':return 'At the end of the road, turn '+mod+onto;case 'continue':case 'new name':return 'Continue'+(mod&&mod!=='straight'?' '+mod:'')+(road?' on '+road:'');default:return (mod==='straight'||!mod?'Continue':'Turn '+mod)+onto}}
+function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];const at=[];(l.steps||[]).forEach(s=>{at.push(c.length);(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x]))});return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).map((s,i)=>({text:stepText(s),distanceMeters:s.distance,duration:s.duration,i:at[i],type:s.maneuver?.type||'',mod:s.maneuver?.modifier||'',exit:s.maneuver?.exit||0})).filter(s=>s.distanceMeters>0||s.type==='arrive')}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
 async function osrm(service,pts,params){let last=new Error('The route service is unavailable. Try again later.');for(const base of OSM.routers){const u=base+'/'+service+'/v1/driving/'+pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';')+'?'+new URLSearchParams(params);try{const d=await getJSON(u,'The route service');if(d.code==='Ok')return d;if(['NoRoute','NoSegment','NoTrips'].includes(d.code))throw Object.assign(new Error('No driving route was found. A place may be too far from a road. Try a nearby town or entrance.'),{final:true});last=new Error(d.message||'The route service could not plan this trip.')}catch(e){if(e.final)throw e;last=e}}throw last}
 // Small helpers that draw on the Leaflet map with the same calls the rest of the planner uses.
 function toLL(p){return Array.isArray(p)?p:[p.lat,p.lng]}
-function symbol({path,circle,scale=1,fillColor='#24705d',fillOpacity=1,strokeColor='#fff',strokeWeight=1,size=40}){const h=size/2,shape=circle?'<circle r="'+circle+'"/>':'<path d="'+path+'" transform="scale('+scale+')"/>',svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="'+(-h)+' '+(-h)+' '+size+' '+size+'" fill="'+fillColor+'" fill-opacity="'+fillOpacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWeight+'" stroke-linejoin="round">'+shape+'</svg>';return L.divIcon({className:'osm-sym',html:svg,iconSize:[size,size],iconAnchor:[h,h],popupAnchor:[0,-16]})}
+function symbol({cls='',path,circle,scale=1,fillColor='#24705d',fillOpacity=1,strokeColor='#fff',strokeWeight=1,size=40}){const h=size/2,shape=circle?'<circle r="'+circle+'"/>':'<path d="'+path+'" transform="scale('+scale+')"/>',svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="'+(-h)+' '+(-h)+' '+size+' '+size+'" fill="'+fillColor+'" fill-opacity="'+fillOpacity+'" stroke="'+strokeColor+'" stroke-width="'+strokeWeight+'" stroke-linejoin="round">'+shape+'</svg>';return L.divIcon({className:'osm-sym'+cls,html:svg,iconSize:[size,size],iconAnchor:[h,h],popupAnchor:[0,-16]})}
 function numberIcon(n){return L.divIcon({className:'osm-num',html:'<span>'+String(n).replace(/\D/g,'')+'</span>',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-13]})}
 class MapBounds{constructor(){this.b=null}extend(p){const ll=L.latLng(toLL(p));if(this.b)this.b.extend(ll);else this.b=L.latLngBounds(ll,ll)}}
 class MapMarker{constructor(o){this.m=L.marker(toLL(o.position),{icon:o.icon||(o.label?numberIcon(o.label):symbol({path:'M0 0C-2 -5 -9 -12 -9 -19a9 9 0 1 1 18 0C9 -12 2 -5 0 0Z',fillColor:'#225c48',strokeWeight:2})),title:o.title||'',alt:o.title||'',opacity:o.opacity??1,zIndexOffset:o.zIndex||0,interactive:o.clickable!==false,keyboard:o.clickable!==false});if(o.map)this.setMap(o.map)}setMap(m){if(m)this.m.addTo(m.lm);else this.m.remove()}setPosition(p){this.m.setLatLng(toLL(p))}setOpacity(v){this.m.setOpacity(v)}setIcon(i){this.m.setIcon(i)}addListener(ev,fn){this.m.on(ev,fn)}}
-class MapLine{constructor(o){this.l=L.polyline(o.path.map(toLL),{color:o.color||'#225c48',weight:o.weight||5,opacity:.9,interactive:false});if(o.map)this.setMap(o.map)}setMap(m){if(m)this.l.addTo(m.lm);else this.l.remove()}}
+class MapLine{constructor(o){this.l=L.polyline(o.path.map(toLL),{color:o.color||'#225c48',weight:o.weight||5,opacity:.9,interactive:false});if(o.map)this.setMap(o.map)}setMap(m){if(m)this.l.addTo(m.lm);else this.l.remove()}style(o){this.l.setStyle(o)}}
 class MapCircle{constructor(o){this.c=L.circle(toLL(o.center),{radius:o.radius||0,color:o.strokeColor,opacity:o.strokeOpacity,weight:o.strokeWeight,fillColor:o.fillColor,fillOpacity:o.fillOpacity,interactive:false});if(o.map)this.setMap(o.map)}setMap(m){if(m)this.c.addTo(m.lm);else this.c.remove()}setOptions(o){if(o.center)this.c.setLatLng(toLL(o.center));if(o.radius!=null)this.c.setRadius(o.radius)}}
 class MapPopup{constructor(o={}){this.p=L.popup({maxWidth:o.maxWidth||275,autoPanPadding:[24,24]})}setContent(n){this.p.setContent(n)}open({map,anchor}){if(!map||!anchor)return;this.p.setLatLng(anchor.m.getLatLng()).openOn(map.lm)}close(){this.p.remove()}}
 let tileLayer=null;
-function enableMap(){if(map||!window.L)return;$('gmap').hidden=false;const lm=L.map($('gmap'),{center:[-1.88,30.45],zoom:9,worldCopyJump:true});tileLayer=L.tileLayer(OSM.tiles,{maxZoom:19,attribution:OSM.attribution}).addTo(lm);map={lm,setCenter(p){lm.setView(toLL(p),lm.getZoom(),{animate:false})},setZoom(z){lm.setZoom(z,{animate:false})},getZoom(){return lm.getZoom()},fitBounds(b,pad){const bb=b instanceof MapBounds?b.b:b;if(bb&&bb.isValid())lm.fitBounds(bb,{padding:[pad,pad],maxZoom:16,animate:false})}};new ResizeObserver(()=>lm.invalidateSize()).observe($('gmap'));$('sketch').hidden=true;$('pinbar').hidden=false;lm.on('click',e=>{if(driveActive)return;const v=$('pinfield').value;if(v==='')return;stops[Number(v)]=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);clean();renderFields();$('pinfield').value='';$('planmsg').textContent='Map pin added. Plan the route to update directions.'});lm.on('dragstart',pauseFollow);clean();$('mode').textContent='OpenStreetMap';document.querySelector('.statusdot').classList.add('online');$('footmode').textContent='FIELD ATLAS / OPENSTREETMAP';syncSavedPins(true);syncConvoyMap()}
+function enableMap(){if(map||!window.L)return;$('gmap').hidden=false;const lm=L.map($('gmap'),{center:[-1.88,30.45],zoom:9,worldCopyJump:true});tileLayer=L.tileLayer(OSM.tiles,{maxZoom:19,attribution:OSM.attribution}).addTo(lm);map={lm,setCenter(p){lm.setView(toLL(p),lm.getZoom(),{animate:false})},setZoom(z){lm.setZoom(z,{animate:false})},getZoom(){return lm.getZoom()},fitBounds(b,pad){const bb=b instanceof MapBounds?b.b:b;if(bb&&bb.isValid())lm.fitBounds(bb,{padding:[pad,pad],maxZoom:16,animate:false})}};new ResizeObserver(()=>lm.invalidateSize()).observe($('gmap'));$('sketch').hidden=true;$('pinbar').hidden=false;lm.on('click',e=>{if(driveActive)return;const v=$('pinfield').value;if(v==='')return;stops[Number(v)]=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);clean();renderFields();$('pinfield').value='';$('planmsg').textContent='Map pin added. Plan the route to update directions.'});lm.on('dragstart',pauseFollow);lm.on('popupopen',e=>{if(driveActive){pauseFollow();setTurn(0);lm.setView(e.popup.getLatLng(),lm.getZoom(),{animate:false})}});clean();restoreRoute();$('mode').textContent='OpenStreetMap';document.querySelector('.statusdot').classList.add('online');$('footmode').textContent='FIELD ATLAS / OPENSTREETMAP';syncSavedPins(true);syncConvoyMap()}
 function startMap(){if(map)return;if(window.L){try{enableMap();$('setupmsg').textContent='The map is loaded.'}catch(e){$('setupmsg').textContent='The map could not start. Reload the page to try again.'}return}$('mode').textContent='Map offline';$('setupmsg').textContent='The map files are not available. Connect to the internet, then select Reload the map.'}
 $('usekey').onclick=()=>{if(map){$('settings').close();return}if(window.L){startMap();return}$('setupmsg').textContent='Loading the map…';const s=document.createElement('script');s.src='leaflet/leaflet.js';s.onload=()=>{startMap();if(map)$('settings').close()};s.onerror=()=>{$('setupmsg').textContent='Could not load the map. Check your connection and try again.'};document.head.append(s)};
 window.addEventListener('online',()=>{if(tileLayer)tileLayer.redraw();});
 function sections(arr){const div=el('div','routeRows');if(arr.length===2){div.append(link('Open directions on OpenStreetMap ↗',osmDirURL(arr[0],arr[1]),'btn linkbtn'));return div}for(let i=0;i<arr.length-1;i++)div.append(link('Leg '+(i+1)+' · '+(arr[i]||'Current location')+' → '+arr[i+1]+' ↗',osmDirURL(arr[i],arr[i+1]),'btn linkbtn'));return div}
 function routeFallback(arr,explanation){$('routebox').hidden=false;const b=$('routes');b.replaceChildren(el('p','note',explanation),sections(arr))}
 $('plan').onclick=async()=>{if(routeBusy)return;const arr=stops.map(s=>s.trim());const missing=arr.findIndex((s,i)=>i>0&&!s);if(missing>=0){$('planmsg').textContent='Enter the '+(missing===arr.length-1?'destination':'intermediate stop')+' or remove the empty stop.';$('location'+missing).focus();return}try{arr.filter(Boolean).forEach(pointValue)}catch(e){$('planmsg').textContent=e.message;return}clean();const ver=revision;if(!navigator.onLine){routeFallback(arr,'You are offline. These links open OpenStreetMap directions once you are back online.');$('routebox').focus();return}routeBusy=true;$('plan').disabled=true;$('planmsg').textContent='Finding your places on OpenStreetMap…';try{if(!arr[0]){arr[0]=coords(await gps());if(ver!==revision)return}const pts=[];for(const s of arr){pts.push(await resolvePoint(s));if(ver!==revision)return}const mids=arr.slice(1,-1),opt=$('opt').checked&&mids.length>=2,q={overview:'full',geometries:'geojson',steps:'true'};$('planmsg').textContent='Calculating driving route…';let found,ord=arr;if(opt){const d=await osrm('trip',pts,{...q,source:'first',destination:'last',roundtrip:'false'});const ix=(d.waypoints||[]).map((w,i)=>[w.waypoint_index,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(ix.length!==arr.length||ix[0]!==0||ix.at(-1)!==arr.length-1||new Set(ix).size!==arr.length||!d.trips?.length)throw new Error('The route service returned an incomplete stop order. Try planning without optimization.');ord=ix.map(i=>arr[i]);found=[d.trips[0]]}else{const d=await osrm('route',pts,{...q,alternatives:mids.length?'false':'true'});found=d.routes||[]}if(ver!==revision)return;if(!found.length)throw new Error('No driving route was returned. Try a more precise address or entrance.');routes=found.map(normRoute);order=[...ord];stops=[...order];renderFields();$('planmsg').textContent=opt?'The intermediate stops were put in an efficient order.':'Driving route ready.';showRoute(0);$('routebox').focus()}catch(e){if(ver!==revision)return;routes=[];order=[];clearLayers();$('planmsg').textContent=e.message;routeFallback(arr,'You can also open this itinerary on OpenStreetMap.')}finally{if(ver===revision){routeBusy=false;$('plan').disabled=false}}};
-function showRoute(idx){saveItinerary();ri=idx;const r=routes[idx];clearLayers();const legs=r.legs||[];if(map&&r.coords.length){line=new MapLine({map,path:r.coords,color:'#225c48',weight:5});const bounds=new MapBounds();r.coords.forEach(p=>bounds.extend(p));map.fitBounds(bounds,44);if(legs.length){const ends=[legs[0].startLocation,...legs.map(l=>l.endLocation)];ends.forEach((l,i)=>{if(l)pins.push(new MapMarker({map,position:l,title:order[i],label:String(i+1),zIndex:300}))})}}$('maptitle').textContent=lengthText(r.distanceMeters)+' · '+duration(r.duration);$('mapnote').textContent='OpenStreetMap · estimated driving time';$('routebox').hidden=false;const b=$('routes');b.replaceChildren();if(routes.length>1){const sel=el('select');sel.setAttribute('aria-label','Compare driving routes');routes.forEach((x,j)=>option(sel,j,(j+1)+'. '+(x.description||'Driving route')+' · '+lengthText(x.distanceMeters)+' · '+duration(x.duration)));sel.value=idx;sel.onchange=()=>showRoute(Number(sel.value));b.append(sel)}b.append(el('p','note',order.join(' → ')),sections(order));legs.forEach((l,i)=>{const d=el('details','guide');d.append(el('summary','',order[i]+' → '+order[i+1]+' · '+lengthText(l.distanceMeters)+' · '+duration(l.duration)));const ol=el('ol');(l.steps||[]).forEach(s=>ol.append(el('li','',s.text+(s.distanceMeters>0?' · '+lengthText(s.distanceMeters):''))));d.append(ol);b.append(d)});b.append(el('p','note','Driving times are estimates without live traffic. Allow extra time on rural and unpaved roads.'));const att=el('small','attr');att.innerHTML='Route: OSRM · Map data '+OSM.attribution;b.append(att);searchRevision++;if(category>=0)serviceControls()}
+function showRoute(idx){saveItinerary();ri=idx;const r=routes[idx];rememberRoute(r);clearLayers();const legs=r.legs||[];if(map&&r.coords.length){line=new MapLine({map,path:r.coords,color:'#225c48',weight:5});const bounds=new MapBounds();r.coords.forEach(p=>bounds.extend(p));if(driveActive)styleLine();else map.fitBounds(bounds,44);if(legs.length){const ends=[legs[0].startLocation,...legs.map(l=>l.endLocation)];ends.forEach((l,i)=>{if(l)pins.push(new MapMarker({map,position:l,title:order[i],label:String(i+1),zIndex:300}))})}}$('maptitle').textContent=lengthText(r.distanceMeters)+' · '+duration(r.duration);$('mapnote').textContent='OpenStreetMap · estimated driving time';$('routebox').hidden=false;const b=$('routes');b.replaceChildren();if(routes.length>1){const sel=el('select');sel.setAttribute('aria-label','Compare driving routes');routes.forEach((x,j)=>option(sel,j,(j+1)+'. '+(x.description||'Driving route')+' · '+lengthText(x.distanceMeters)+' · '+duration(x.duration)));sel.value=idx;sel.onchange=()=>showRoute(Number(sel.value));b.append(sel)}b.append(el('p','note',order.join(' → ')),sections(order));legs.forEach((l,i)=>{const d=el('details','guide');d.append(el('summary','',order[i]+' → '+order[i+1]+' · '+lengthText(l.distanceMeters)+' · '+duration(l.duration)));const ol=el('ol');(l.steps||[]).forEach(s=>ol.append(el('li','',s.text+(s.distanceMeters>0?' · '+lengthText(s.distanceMeters):''))));d.append(ol);b.append(d)});b.append(el('p','note','Driving times are estimates without live traffic. Allow extra time on rural and unpaved roads.'));const att=el('small','attr');att.innerHTML='Route: OSRM · Map data '+OSM.attribution;b.append(att);searchRevision++;if(category>=0)serviceControls()}
 cats.forEach(([name,id,,bg,fg],i)=>{const b=button('',()=>{category=i;searchRevision++;[...$('categories').children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));serviceControls()},'service');b.style.setProperty('--tint',bg);b.style.setProperty('--color',fg);b.setAttribute('aria-pressed','false');const pic=el('span','ico');pic.innerHTML=icon(id);b.append(pic,el('span','arr','↗'),el('b','',name));$('categories').append(b)});
 const osmCats=[['nwr["amenity"="hospital"]','nwr["healthcare"="hospital"]'],['nwr["amenity"~"^(clinic|doctors)$"]','nwr["healthcare"~"^(clinic|centre|nurse|doctor)$"]'],['nwr["amenity"~"^(restaurant|fast_food)$"]'],['nwr["amenity"="cafe"]'],['nwr["amenity"="fuel"]'],['nwr["amenity"="charging_station"]']];
+// The last planned route is kept on the device so guidance survives a reload or lost signal.
+function rememberRoute(r){const round=c=>c.map(([a,b])=>[+a.toFixed(5),+b.toFixed(5)]);persist('route',{stops,order,at:Date.now(),route:{...r,coords:[],legs:r.legs.map(l=>({...l,coords:round(l.coords)}))}})}
+function restoreRoute(){if(routes.length||routeBusy)return;const s=stored('route',null);try{if(!s||JSON.stringify(s.stops)!==JSON.stringify(stops)||!s.route.legs.length||s.order.length!==s.route.legs.length+1)return;const r=s.route;r.coords=r.legs.flatMap(l=>l.coords);if(r.coords.length<2)return;routes=[r];order=s.order;showRoute(0);$('planmsg').textContent='Your last planned route is loaded.';drawBoard()}catch{routes=[];order=[]}}
 function metresBetween(a,b){const k=Math.PI/180,x=(b.lng-a.lng)*k*Math.cos((a.lat+b.lat)*k/2),y=(b.lat-a.lat)*k;return Math.hypot(x,y)*6371000}
 function thinPath(coords,minGap=800,max=120){const out=[];let last=null;for(const [lat,lng] of coords){const p={lat,lng};if(!last||metresBetween(last,p)>=minGap){out.push(p);last=p}}const end=coords.at(-1);if(end)out.push({lat:end[0],lng:end[1]});while(out.length>max){for(let i=out.length-2;i>0;i-=2)out.splice(i,1)}return out}
 function offRoute(p,path){let best=Infinity;const k=Math.PI/180;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],c=Math.cos(a.lat*k),ax=0,ay=0,bx=(b.lng-a.lng)*c,by=b.lat-a.lat,px=(p.lng-a.lng)*c,py=p.lat-a.lat,len=bx*bx+by*by,t=len?Math.max(0,Math.min(1,(px*bx+py*by)/len)):0;best=Math.min(best,Math.hypot(px-t*bx-ax,py-t*by-ay)*k*6371000)}return path.length===1?metresBetween(p,path[0]):best}
@@ -472,7 +511,6 @@ function renderLayerLegend() {
     b.append(paintSwatch(layer),el('span','',layer.name));
     return b;
   }));
-  writeDrivePins();
 }
 $('importlists').onclick=()=>{$('importmsg').textContent='';openDialog('importdialog')};
 $('readlists').onclick=async()=>{
@@ -662,23 +700,193 @@ async function restoreMatches(layer) {
   syncSavedPins(true);
 }
 
-function writeDrivePins(){
-  const visible=savedLayers.filter(l=>l.visible);
-  $('drivepins').textContent=savedPins.size+' saved pin'+(savedPins.size===1?'':'s')+
-    (visible.length?' · '+visible.length+' visible list'+(visible.length===1?'':'s'):'');
-}
+// ---- Driving guidance -------------------------------------------------------
+const DRIVE_PIVOT=.66; // the car sits two thirds of the way down, so more road ahead is visible
+let nav=null,course=null,courseFrom=null,mapTurn=0,recentFixes=[],followTimer=null,autoBoard=false;
+let voiceOn=true,headingUp=true; // saved choices are read once storage helpers exist
+const speechMark='<path d="M4 9v6h4l5 4V5L8 9z"/>';
 function driveStatus(message){if($('drivestatus').textContent!==message)$('drivestatus').textContent=message;}
+function goodStatus(accuracy){return accuracy>50?'Weak GPS · ±'+Math.round(accuracy)+' m':'';}
+function say(text,urgent=false){
+  if(!voiceOn||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  try{if(urgent)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en';speechSynthesis.speak(u);}catch{}
+}
+function spokenLength(m){if(m<1000)return Math.max(50,Math.round(m/50)*50)+' metres';const km=Math.round(m/100)/10;return km+(km===1?' kilometre':' kilometres');}
+function bearingTo(a,b){const k=Math.PI/180,x=(b.lng-a.lng)*Math.cos((a.lat+b.lat)*k/2),y=b.lat-a.lat;return (Math.atan2(x,y)/k+360)%360;}
+function angleGap(a,b){return Math.abs(((a-b)%360+540)%360-180);}
+function stopName(i){const n=order[i]||'';return !n||coordinatePair(n)?(i===order.length-1?'your destination':'stop '+i):n.split(',')[0].trim();}
+function styleLine(){line?.style(driveActive?{color:'#1b62c9',weight:10,opacity:.85}:{color:'#225c48',weight:5,opacity:.9});}
+function buildNav(r){
+  const path=[],cum=[],steps=[],ends=[];let total=0,time=0;
+  r.legs.forEach((l,li)=>{
+    const base=path.length;
+    l.coords.forEach(([lat,lng])=>{const p={lat,lng};if(path.length)total+=metresBetween(path.at(-1),p);path.push(p);cum.push(total);});
+    (l.steps||[]).forEach(s=>{const at=cum[Math.min(base+(s.i||0),cum.length-1)]??0;steps.push({...s,at,time,leg:li});time+=s.duration||0;});
+    ends.push(total);
+  });
+  if(path.length<2)return null;
+  // Passing straight on is not a manoeuvre, and leaving a roundabout belongs to its entry instruction.
+  const turns=steps.filter(s=>!['depart','exit roundabout','exit rotary','notification'].includes(s.type)&&!(['new name','continue'].includes(s.type)&&['','straight'].includes(s.mod)));
+  return {route:r,path,cum,steps,turns,ends,total,time,leg:0,along:null,max:0,joined:false,joinGap:null,miss:0,off:false,busy:false,nextTry:0,rerouted:false,arrived:false};
+}
+function projectOn(p,i,n){
+  const a=n.path[i],b=n.path[i+1],k=Math.PI/180,c=Math.cos(p.lat*k),bx=(b.lng-a.lng)*c,by=b.lat-a.lat,px=(p.lng-a.lng)*c,py=p.lat-a.lat,len=bx*bx+by*by;
+  if(!len)return null;
+  const t=Math.max(0,Math.min(1,(px*bx+py*by)/len));
+  return {gap:Math.hypot(px-t*bx,py-t*by)*k*6371000,along:n.cum[i]+t*(n.cum[i+1]-n.cum[i]),i};
+}
+function matchRoute(p,n,heading,from,to,spread=0){
+  let best=null;
+  for(let i=0;i<n.path.length-1;i++){
+    if(n.cum[i+1]<from)continue;if(n.cum[i]>to)break;
+    const m=projectOn(p,i,n);if(!m)continue;
+    // Prefer the carriageway in our direction where a route comes back along the same road.
+    m.score=m.gap+(heading!==null&&angleGap(heading,bearingTo(n.path[i],n.path[i+1]))>100?40:0)+spread*m.along/n.total;
+    if(!best||m.score<best.score)best=m;
+  }
+  return best;
+}
+function finishLeg(n){
+  if(n.leg<n.ends.length-1){say('You have reached '+stopName(n.leg+1)+'.',true);n.leg++;return;}
+  if(!n.arrived){n.arrived=true;say('You have arrived at '+stopName(n.ends.length)+'.',true);}
+}
+function guide(point,accuracy,speed){
+  const n=nav;if(!n)return;
+  if(n.arrived)return drawGuidance();
+  const limit=Math.max(45,Math.min(120,(accuracy??20)*1.5+25)),heading=speed>1.5?course:null,legEnd=()=>n.ends[n.leg];
+  let m=n.along===null?matchRoute(point,n,heading,0,n.total,30):matchRoute(point,n,heading,n.along-300,Math.min(n.along+3000,legEnd()));
+  if(n.along!==null&&(!m||m.gap>limit))m=matchRoute(point,n,heading,0,legEnd())||m;
+  if(!m)return;
+  n.gap=m.gap;n.near=n.path[m.i];
+  if(m.gap<=limit){
+    if(n.along===null)while(n.leg<n.ends.length-1&&m.along>n.ends[n.leg]+40)n.leg++;
+    n.joined=true;n.along=m.along;n.miss=0;
+    const wrongWay=speed>3&&course!==null&&angleGap(course,bearingTo(n.path[m.i],n.path[m.i+1]))>120&&n.along<n.max-120;
+    if(n.along>n.max){n.max=n.along;}
+    n.off=wrongWay;if(!wrongWay)n.told=n.failed=false;
+  }else if(!n.joined){
+    n.joinGap=Math.min(n.joinGap??m.gap,m.gap);
+    if((!n.rerouted&&m.gap>300)||m.gap>n.joinGap+150)n.off=true;
+  }else if(++n.miss>=3||m.gap>250)n.off=true;
+  const stop=n.route.legs[n.leg]?.endLocation;
+  if(stop&&((!n.off&&n.joined&&n.along>=legEnd()-35)||metresBetween(point,stop)<(n.off?120:35)))finishLeg(n);
+  if(n.off&&!n.arrived)newRoute(n,point,speed>1.5?course:null);
+  drawGuidance(speed);
+}
+async function newRoute(n,point,heading){
+  if(n.busy||Date.now()<n.nextTry)return;
+  if(!navigator.onLine){if(!n.told){n.told=true;say('You have left the route. There is no signal for a new one.',true);}return;}
+  n.busy=true;const run=driveVersion;
+  if(!n.told){n.told=true;say('Finding a new route.',true);}
+  const pts=[point,...n.route.legs.slice(n.leg).map(l=>l.endLocation)],q={overview:'full',geometries:'geojson',steps:'true'};
+  try{
+    let d;
+    // Ask first for a route that continues the way the car is already heading.
+    if(heading!==null)try{d=await osrm('route',pts,{...q,bearings:Math.round(heading)%360+',60'+';'.repeat(pts.length-1)});}catch{}
+    d??=await osrm('route',pts,q);
+    if(!driveActive||run!==driveVersion||nav!==n||(!n.off&&!n.arrived)||n.arrived)return;
+    const r=normRoute(d.routes[0]),next=buildNav(r);if(!next)throw Error('empty route');
+    order=[point.lat.toFixed(6)+', '+point.lng.toFixed(6),...order.slice(n.leg+1)];routes=[r];
+    nav=next;nav.rerouted=true;nav.nextTry=Date.now()+15000;showRoute(0);drawBoard();say('New route ready.');
+    if(lastPosition)guide(lastPosition.point,lastPosition.accuracy,0);
+  }catch{n.nextTry=Date.now()+30000;n.failed=true;}finally{n.busy=false;drawGuidance();}
+}
+function turnArrow(t){
+  if(t.type==='arrive')return '<svg viewBox="0 0 24 24"><path d="M6 22V3m0 1h12l-3 4 3 4H6"/></svg>';
+  if(['roundabout','rotary'].includes(t.type))return '<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M12 22v-5"/><text x="12" y="13.3">'+(Number(t.exit)||'')+'</text></svg>';
+  if(t.mod==='uturn')return '<svg viewBox="0 0 24 24"><path d="M17 21V9A5 5 0 0 0 7 9v9m-4-4 4 4 4-4"/></svg>';
+  const a={'slight right':45,right:90,'sharp right':135,'slight left':-45,left:-90,'sharp left':-135}[t.mod]||0,flat=Math.abs(a)>=90,cy=flat?9:12;
+  return '<svg viewBox="0 0 24 24"><path d="M12 22V'+cy+'"/><g transform="rotate('+a+' 12 '+cy+')"><path d="M12 '+cy+'V'+(cy-9.5)+'m-4 4 4-4 4 4"/></g></svg>';
+}
+function turnWords(t){return t.type==='arrive'?'Arrive at '+stopName(t.leg+1):t.text;}
+function putNav(arrow,dist,text,then='',off=false){$('navbox').hidden=false;$('navbox').classList.toggle('off',off);if($('navarrow').dataset.k!==arrow){$('navarrow').dataset.k=arrow;$('navarrow').innerHTML=arrow;}$('navdist').textContent=dist;$('navtext').textContent=text;$('navthen').textContent=then;}
+function drawGuidance(speed=0){
+  const n=nav;document.querySelector('.drive-titles').classList.toggle('guided',!!n);
+  if(!n){$('navbox').hidden=true;$('driveroute').textContent='Following your location';$('drivepins').textContent='Plan a route for turn guidance';return;}
+  if(n.arrived){putNav(turnArrow({type:'arrive'}),'Arrived',stopName(n.ends.length));$('driveroute').textContent='Trip complete';$('drivepins').textContent='';return;}
+  const at=n.along??0,left=Math.max(0,n.total-at);
+  let i=n.steps.length-1;while(i>0&&n.steps[i].at>at)i--;
+  const s=n.steps[i],used=s?s.time+(s.distanceMeters?Math.min(1,(at-s.at)/s.distanceMeters)*(s.duration||0):0):0,secs=Math.max(0,n.time-used);
+  if(n.off){
+    putNav(turnArrow({mod:'uturn'}),'Off route',n.busy?'Finding a new route…':!navigator.onLine?'No signal. The planned road is '+lengthText(n.gap)+' away.':n.failed?'No new route yet. Trying again shortly.':'Finding a new route…','',true);
+    $('driveroute').textContent='Off route';$('drivepins').textContent='';return;
+  }
+  $('driveroute').textContent='Arrive '+atTime(Date.now()+secs*1000);
+  $('drivepins').textContent=lengthText(left)+' · '+duration(secs)+(n.leg<n.ends.length-1?' · '+stopName(n.leg+1)+' in '+lengthText(Math.max(0,n.ends[n.leg]-at)):'');
+  if(!n.joined){putNav(turnArrow({}),n.gap===undefined?'Waiting for GPS':lengthText(n.gap),n.gap===undefined?'Guidance starts with your position':'Join the marked road, '+compass(bearingTo(lastPosition?.point||n.near,n.near)));return;}
+  const k=n.turns.findIndex(t=>t.at>at+5&&t.leg>=n.leg||t.type==='arrive'&&t.leg>=n.leg),t=n.turns[k];if(!t)return;
+  const dist=Math.max(0,t.at-at),after=n.turns[k+1],close=after&&after.at-t.at<250;
+  putNav(turnArrow(t),dist<20?'Now':lengthText(dist),turnWords(t),close?'Then: '+turnWords(after):'');
+  const far=Math.max(300,speed*30),near=Math.max(60,speed*7),line=turnWords(t);
+  if(dist<=near&&!t.saidNear){t.saidNear=t.saidFar=true;if(t.type!=='arrive')say(line+(close&&after.type!=='arrive'?', then '+turnWords(after).replace(/^./,c=>c.toLowerCase()):''),true);}
+  else if(dist<=far&&dist>near*1.4&&!t.saidFar){t.saidFar=true;say('In '+spokenLength(dist)+', '+line.replace(/^./,c=>c.toLowerCase()));}
+}
+function beginGuidance(){
+  course=null;courseFrom=null;recentFixes=[];placeAlerts();alertNearby();renderBreak();
+  nav=routes[ri]?buildNav(routes[ri]):null;styleLine();layoutDriveMap();setTurn(0);syncDriveTools();netNote();drawGuidance();
+  say(nav?'Guidance to '+stopName(order.length-1)+'.':'Driving view.',true);
+}
+function endGuidance(){nav=null;clearTimeout(followTimer);placeAlerts();alertNearby();$('navbox').hidden=true;styleLine();setTurn(0);window.speechSynthesis?.cancel();}
+function netNote(){const off=driveActive&&!navigator.onLine;$('drivenet').hidden=!off;$('drivenet').textContent=off?(nav?'No signal · using saved route':'No signal · showing your position only'):'';}
+// In Driving view the map is a square centred on the car and large enough to cover the screen at any angle.
+function layoutDriveMap(){
+  const g=$('gmap'),area=g.parentElement;if(!map)return;const lm=map.lm;
+  if(!driveActive){g.removeAttribute('style');lm.dragging.enable();lm.doubleClickZoom.enable();lm.options.touchZoom=lm.options.scrollWheelZoom=true;lm.invalidateSize({animate:false});return;}
+  const centre=lm.getCenter(),w=area.clientWidth,h=area.clientHeight,y=h*DRIVE_PIVOT,r=Math.ceil(Math.hypot(w/2,Math.max(y,h-y)));
+  Object.assign(g.style,{inset:'auto',left:w/2-r+'px',top:y-r+'px',width:2*r+'px',height:2*r+'px'});
+  lm.dragging.disable();lm.doubleClickZoom.disable();lm.options.touchZoom=lm.options.scrollWheelZoom='center';
+  lm.invalidateSize({animate:false,pan:false});if(geoFollow&&lastPosition)centerOnDriver();else lm.setView(centre,lm.getZoom(),{animate:false});
+}
+new ResizeObserver(()=>{if(driveActive)layoutDriveMap();}).observe($('gmap').parentElement);
+function setTurn(degrees){
+  mapTurn+=((degrees-mapTurn)%360+540)%360-180;
+  $('gmap').style.setProperty('--turn',mapTurn+'deg');$('drivenorth').style.setProperty('--needle',mapTurn+'deg');
+}
+let shownCourse=0;
+function turnMap(){
+  if(course===null)return;
+  shownCourse+=((course-shownCourse)%360+540)%360-180;$('gmap').style.setProperty('--course',shownCourse+'deg');
+  if(geoFollow&&angleGap(-course,mapTurn)>(headingUp?4:0))setTurn(headingUp?-course:0);
+}
+const fingers=new Map();let slip=[0,0];
+$('gmap').addEventListener('pointerdown',e=>{if(driveActive){fingers.set(e.pointerId,[e.clientX,e.clientY,false]);slip=[0,0];}});
+window.addEventListener('pointermove',e=>{
+  const f=fingers.get(e.pointerId);if(!f||!driveActive||!map)return;
+  const dx=e.clientX-f[0],dy=e.clientY-f[1];if(!f[2]&&Math.hypot(dx,dy)<8)return;
+  f[0]=e.clientX;f[1]=e.clientY;f[2]=true;pauseFollow();if(fingers.size>1)return;
+  // Undo the map's rotation so it moves with the finger.
+  const a=-mapTurn*Math.PI/180,x=slip[0]-(dx*Math.cos(a)-dy*Math.sin(a)),y=slip[1]-(dx*Math.sin(a)+dy*Math.cos(a)),rx=Math.round(x),ry=Math.round(y);
+  slip=[x-rx,y-ry];if(rx||ry)map.lm.panBy([rx,ry],{animate:false});
+});
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>fingers.delete(e.pointerId));
 function centerOnDriver(setZoom=false) {
-  if(!map||!lastPosition)return;
+  if(!map||!lastPosition||fingers.size)return;
   map.setCenter(lastPosition.point);
   if(setZoom && ((map.getZoom()||0)<15)) map.setZoom(16);
 }
 function pauseFollow() {
-  if(!driveActive || !geoFollow || !lastPosition)return;
-  geoFollow=false;
-  $('recenter').textContent='Resume follow';
-  driveStatus('Map follow paused');
+  if(!driveActive || !lastPosition)return;
+  clearTimeout(followTimer);followTimer=setTimeout(resumeFollow,10000);
+  if(!geoFollow)return;
+  geoFollow=false;$('recenter').hidden=false;$('recenter').textContent='Back to my car';
 }
+function resumeFollow(){
+  clearTimeout(followTimer);if(!driveActive||!lastPosition)return;
+  if(fingers.size||document.querySelector('dialog[open]')){followTimer=setTimeout(resumeFollow,3000);return;}
+  geoFollow=true;$('recenter').hidden=true;pinInfo?.close();map?.lm.closePopup();
+  if(course===null||!headingUp)setTurn(0);else turnMap();
+  centerOnDriver(true);drawBoard();
+}
+function syncDriveTools(){
+  $('drivevoice').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+speechMark+(voiceOn?'<path d="M16.5 9a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12"/>':'<path d="m17 9 5 6m0-6-5 6"/>')+'</svg>';
+  $('drivevoice').setAttribute('aria-label',voiceOn?'Mute voice guidance':'Turn on voice guidance');
+  $('drivenorth').setAttribute('aria-label',headingUp?'Keep north up':'Turn the map with the car');
+}
+$('drivevoice').onclick=()=>{voiceOn=!voiceOn;persist('driveVoice',voiceOn);if(voiceOn)say('Voice guidance on.',true);else window.speechSynthesis?.cancel();syncDriveTools();};
+$('drivenorth').onclick=()=>{headingUp=!headingUp;persist('driveHeadingUp',headingUp);syncDriveTools();if(headingUp)turnMap();else setTurn(0);drawBoard();notifyMessage(headingUp?'Map turns with the car':'North stays up');};
+$('driveplus').onclick=()=>{if(board)$('zoomIn').click();else map?.lm.zoomIn();};
+$('driveminus').onclick=()=>{if(board)$('zoomOut').click();else map?.lm.zoomOut();};
+function noteCourse(point,accuracy){if(!courseFrom)courseFrom=point;else if(metresBetween(courseFrom,point)>Math.max(15,Math.min(60,accuracy??20))){course=bearingTo(courseFrom,point);courseFrom=point;}}
 function updateDriveFix(fix) {
   if(!driveActive)return;
   const {coords:geo,timestamp}=fix;
@@ -686,15 +894,18 @@ function updateDriveFix(fix) {
   if(!point || Date.now()-timestamp>20000)return;
   const first=!lastPosition;
   const accuracy=Number.isFinite(geo.accuracy)?Math.max(0,geo.accuracy):null;
-  const prev=lastPosition;
   lastPosition={point,timestamp,accuracy};
-  showSpeed(geo.speed,prev,lastPosition);
-  deviceFix={...point,time:timestamp};alertNearby();
+  const speed=showSpeed(geo.speed,lastPosition);
+  if(Number.isFinite(geo.heading)&&speed>1.5){course=geo.heading;courseFrom=point;}
+  else noteCourse(point,accuracy);
+  turnMap();
+  deviceFix={...point,time:timestamp};
+  guide(point,accuracy,speed??0);alertNearby();
   drawBoard();
   if(map){if(!positionMarker){
     positionMarker=new MapMarker({
       map,position:point,title:'Your live position',clickable:false,zIndex:5000,
-      icon:carIcon(vehicle.color)
+      icon:carIcon(vehicle.color,true)
     });
     accuracyCircle=new MapCircle({map,center:point,radius:accuracy??0,clickable:false,
       fillColor:'#1a73e8',fillOpacity:.13,strokeColor:'#1a73e8',strokeOpacity:.26,strokeWeight:1});
@@ -704,24 +915,27 @@ function updateDriveFix(fix) {
   }
   positionMarker.setOpacity(1);}
   if(geoFollow)centerOnDriver(first);
-  $('recenter').disabled=false;
   clearTimeout(fixTimer);
   fixTimer=setTimeout(()=>{
     if(!driveActive || !lastPosition)return;
     positionMarker?.setOpacity(.55);
     driveStatus('GPS signal delayed · showing last position');
   },25000);
-  if(geoFollow) driveStatus(accuracy===null?'Following GPS':'Following GPS · ±'+Math.round(accuracy)+' m');
+  driveStatus(goodStatus(accuracy));
 }
-function showSpeed(speed,prev,now){
-  let kmh=Number.isFinite(speed)&&speed>=0?speed*3.6:null;
-  if(kmh===null&&prev&&now.timestamp-prev.timestamp>=1000){
-    const r=Math.PI/180,a=prev.point,b=now.point,dLat=(b.lat-a.lat)*r,dLng=(b.lng-a.lng)*r;
-    const h=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2;
-    const m=12742000*Math.asin(Math.sqrt(h));
-    if(m>(now.accuracy??30))kmh=m/((now.timestamp-prev.timestamp)/1000)*3.6;else kmh=0;
+// Speed in m/s, or null when unknown. Phones that do not report speed are measured over several seconds,
+// because one second of travel is shorter than the GPS error.
+function showSpeed(reported,now){
+  recentFixes=recentFixes.filter(f=>now.timestamp-f.timestamp<=8000&&f.timestamp<now.timestamp);
+  let v=Number.isFinite(reported)&&reported>=0?reported:null;
+  if(v===null&&recentFixes.length){
+    const from=recentFixes[0],secs=(now.timestamp-from.timestamp)/1000,m=metresBetween(from.point,now.point),noise=Math.max(8,Math.min(25,(now.accuracy??20)*.7));
+    if(m>noise)v=m/secs;else if(secs>=4)v=0;
   }
-  $('drivespeed').textContent=kmh===null||kmh>300?'–':String(Math.round(kmh<3?0:kmh));
+  recentFixes.push(now);
+  if(v!==null&&v*3.6>300)v=null;
+  $('drivespeed').textContent=v===null?'–':String(Math.round(v*3.6<3?0:v*3.6));
+  return v;
 }
 async function keepScreenAwake(run) {
   if(!driveActive || wakeLock || document.visibilityState!=='visible')return;
@@ -743,25 +957,24 @@ function inertForDrive(value){
   document.querySelectorAll('body > header, main > :not(.layout), .layout > :not(#mapcard)').forEach(n=>{n.inert=value;});
 }
 function startDriving(){
-  if(driveActive)return;focusedRoad=null;
-  beforeBoard=board;if(!map||!navigator.onLine)showBoard(true);
+  if(driveActive)return;
   if(!navigator.geolocation||!window.isSecureContext){$('planmsg').textContent='Driving view needs location access over HTTPS or localhost.';return;}
+  focusedRoad=null;beforeBoard=board&&!autoBoard;autoBoard=false;
   driveActive=true;
   const run=++driveVersion;
   driveOpener=document.activeElement;
   geoFollow=true;
   driveStatus('Waiting for GPS…');
-  $('recenter').textContent='Recenter';
-  $('recenter').disabled=true;
-  $('driveroute').textContent=routes[ri] ? lengthText(routes[ri].distanceMeters)+' planned route' : 'Following your location';
-  writeDrivePins();
+  $('recenter').hidden=true;
   $('drivespeed').textContent='–';$('drivewake').textContent='';
   document.body.classList.add('drive-mode');
   $('drivecontrols').hidden=$('drivebottom').hidden=false;
   enterFullscreen();
   inertForDrive(true);
-  $('drivedone').focus();
-  pinInfo?.close();
+  $('drivedone').focus({focusVisible:false});
+  pinInfo?.close();map?.lm.closePopup();
+  showBoard(!map||!navigator.onLine);
+  beginGuidance();
   try{
     watchId=navigator.geolocation.watchPosition(fix=>{
       if(run===driveVersion)updateDriveFix(fix);
@@ -780,6 +993,7 @@ function stopDriving(restoreFocus=true){
   driveVersion++;
   if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}
   clearTimeout(fixTimer);
+  endGuidance();
   lastPosition=null;
   positionMarker?.setMap(null);
   accuracyCircle?.setMap(null);
@@ -789,9 +1003,9 @@ function stopDriving(restoreFocus=true){
   document.body.classList.remove('drive-mode');
   $('drivecontrols').hidden=$('drivebottom').hidden=true;
   leaveFullscreen();
-  inertForDrive(false);
+  inertForDrive(false);layoutDriveMap();
   if(restoreFocus)driveOpener?.focus();
-  driveOpener=null;showBoard(beforeBoard||!navigator.onLine);refreshConvoy();
+  driveOpener=null;showBoard(beforeBoard||!navigator.onLine);autoBoard=board&&!beforeBoard;refreshConvoy();
 }
 $('drive').onclick=startDriving;
 $('phoneDrive').onclick=startDriving;$('phoneHelp').onclick=()=>openDialog('emergency');
@@ -801,16 +1015,7 @@ document.querySelectorAll('#phonebar [data-go]').forEach(b=>b.onclick=()=>{
 });
 $('drivedone').onclick=()=>stopDriving();
 $('drivehelp').onclick=()=>openDialog('emergency');
-$('recenter').onclick=()=>{
-  if(!lastPosition)return;
-  geoFollow=true;
-  $('recenter').textContent='Recenter';
-  pinInfo?.close();
-  centerOnDriver(true);drawBoard();
-  const stale=Date.now()-lastPosition.timestamp>25000;
-  driveStatus(stale?'GPS signal delayed · showing last position':'Following GPS'+
-    (lastPosition.accuracy===null?'':' · ±'+Math.round(lastPosition.accuracy)+' m'));
-};
+$('recenter').onclick=resumeFollow;
 document.addEventListener('keydown',e=>{
   if(driveActive&&e.key==='Escape'&&!document.querySelector('dialog[open]'))stopDriving();
 });
@@ -898,7 +1103,7 @@ function speakSpacing(text,test=false){
  const speech=new SpeechSynthesisUtterance(text);speech.lang='en';
  speech.onend=()=>result(test?'Voice test completed.':'');
  speech.onerror=event=>{if(event.error!=='interrupted'&&event.error!=='canceled')result('Voice could not play. Open Convoy spacing and test voice on this device.');};
- window.speechSynthesis.cancel();window.speechSynthesis.speak(speech);
+ if(!driveActive)window.speechSynthesis.cancel();window.speechSynthesis.speak(speech);
 }
 $('gapTest').onclick=()=>speakSpacing('Field Atlas convoy voice check.',true);
 function clearSpacingState(){alertMemory.clear();firstSeen.clear();lastSpacingKey='';spacingReady={meta:false,cars:false,fixes:false};}
@@ -961,7 +1166,7 @@ function rescheduleGps(immediate=false){
    if(run!==gpsRun||attempt!==gpsAttempt||!sharing||!connected||!activeRoom)return;
    const point=validPosition(fix.coords.latitude,fix.coords.longitude);
    if(!point||!Number.isFinite(fix.timestamp)||Date.now()-fix.timestamp>15000)return;
-   deviceFix={...point,time:Math.floor(fix.timestamp)};drawBoard();
+   deviceFix={...point,time:Math.floor(fix.timestamp)};if(!driveActive)noteCourse(point,fix.coords.accuracy);drawBoard();
    services.set(roomRef('fixes/'+uid),{...point,time:Math.floor(fix.timestamp+clockOffset)}).catch(e=>{
     if(run===gpsRun&&sharing){stopSharing(false);notices('GPS sharing paused. '+e.message);}
    });
@@ -974,7 +1179,7 @@ function rescheduleGps(immediate=false){
 
 const isHost=()=>activeRoom&&uid===meta.host;
 function notices(text){$('convoyMsg').textContent=text;}
-function carIcon(color){return symbol({path:'M-5 -10 Q-5 -12 0 -12 Q5 -12 5 -10 L7 -4 L7 9 Q7 12 4 12 H-4 Q-7 12 -7 9 L-7 -4 Z M-4 -5 L4 -5 L3 -8 H-3 Z',scale:1.1,fillColor:color||'#24705d',fillOpacity:1,strokeColor:'#fff',strokeWeight:1.5});}
+function carIcon(color,me=false){return symbol({cls:me?' me':'',path:'M-5 -10 Q-5 -12 0 -12 Q5 -12 5 -10 L7 -4 L7 9 Q7 12 4 12 H-4 Q-7 12 -7 9 L-7 -4 Z M-4 -5 L4 -5 L3 -8 H-3 Z',scale:me?1.7:1.1,size:me?52:40,fillColor:color||'#24705d',fillOpacity:1,strokeColor:'#fff',strokeWeight:1.5});}
 function atTime(ms){return new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 function age(ms){const sec=Math.max(0,Math.floor((Date.now()-ms)/1000));return sec<60?sec+' s ago':sec<3600?Math.floor(sec/60)+' min ago':Math.floor(sec/3600)+' h ago';}
 // Road reports are observations. Their lifetime starts at the observation time.
@@ -984,13 +1189,22 @@ const roadKinds = {
  flooding:{label:'Flooding',minutes:120,color:'#196c94'},
  policeClosure:{label:'Police-directed closure',minutes:60,color:'#475594'},
  roadworks:{label:'Roadworks',minutes:120,color:'#786026'},
- hazard:{label:'Road hazard',minutes:60,color:'#915218'}
+ hazard:{label:'Road hazard',minutes:60,color:'#915218'},
+ potholes:{label:'Potholes',minutes:1440,color:'#5d4a3a'},
+ animals:{label:'Animals on road',minutes:30,color:'#2f6f4f'},
+ mud:{label:'Impassable mud',minutes:720,color:'#6b3f1d'}
 };
+// Extra kinds travel as a "hazard" whose note starts with the label, so the convoy database rules
+// and cars still running an older version accept and show them.
+const extraKinds=['potholes','animals','mud'];
+function kindOf(r){if(r?.kind==='hazard')for(const k of extraKinds)if(r.note===roadKinds[k].label||r.note?.startsWith(roadKinds[k].label+' · '))return k;return r?.kind;}
+function noteOf(r){const k=kindOf(r);return k===r.kind?(r.note||''):r.note.slice(roadKinds[k].label.length+3);}
+function reportRow(kind,p,note=''){const extra=extraKinds.includes(kind);return {kind:extra?'hazard':kind,lat:p.lat,lng:p.lng,note:(extra?roadKinds[kind].label+(note?' · '+note:''):note).slice(0,140),seen:Date.now()};}
 let privateReports=stored('privateRoadReports',{}), groupReports=snapshot?.roadReports||{};
 let lastRoomFeed='', roadFeedError='',reportBusy=false,locationAttempt=0;
-const warnedReports=new Set();
+const warnedReports=new Map();
 function activeRoad(report,now=Date.now()){
- const kind=roadKinds[report?.kind];
+ const kind=roadKinds[kindOf(report)];
  return !!kind && Number.isFinite(report.seen) && report.seen<=now+60000 &&
    report.seen+60000*kind.minutes>now && !!validPosition(report.lat,report.lng);
 }
@@ -1009,25 +1223,216 @@ function recentFix(){
  if(deviceFix && Date.now()-deviceFix.time<30000)return deviceFix;
  return null;
 }
+// Full-colour pictures for reports and breaks, drawn on a 48 x 48 grid and shared by buttons, cards and maps.
+const carSide=(c,w='#cfe8f5')=>'<path d="M3 13c0-3 1-4 4-4l3-5c.5-1 1-1.500 2.500-1.500h7c1.500 0 2 .5 3 1.500l4 5c3 .3 4.500 1.500 4.500 4v2H3z" fill="'+c+'"/><path d="M12.500 4.500h3V9H10zM17 4.500h3l3.500 4.500H17z" fill="'+w+'"/>';
+const wheels='<g fill="#222" stroke="#ddd" stroke-width="1.500"><circle cx="9" cy="15.500" r="3.200"/><circle cx="24.500" cy="15.500" r="3.200"/></g>';
+const carBack=(x,y,k,c)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-9 4v-5l3-7c.3-1 1-1.500 2-1.500h8c1 0 1.700.5 2 1.500l3 7v5z" fill="'+c+'"/><path d="M-5.500-2l1.800-5h7.400l1.800 5z" fill="#cfe8f5"/><rect x="-8.500" y="4" width="4" height="4" rx="1" fill="#222"/><rect x="4.500" y="4" width="4" height="4" rx="1" fill="#222"/><rect x="-8" y="0" width="4" height="2.500" rx="1" fill="#ff3b2f"/><rect x="4" y="0" width="4" height="2.500" rx="1" fill="#ff3b2f"/></g>';
+const art={
+ potholes:'<path d="M14 4h20l12 40H2z" fill="#6d737a"/><path d="M24 6v5m0 5v5" stroke="#fff" stroke-width="2.500"/><path d="M9 33c1-5 7-6 11-7 5-1 9 0 13 1 5 1 7 4 6 7-1 4-8 6-15 6S8 38 9 33z" fill="#a8683a"/><path d="M12 34c1-3 6-4 10-5s8 0 11 1c3 .8 4 2 3 4-2 3-7 4-12 4-6 0-12-1-12-4z" fill="#1d1a18"/><path d="M9 32l-4-3m33 0 4-4M20 26l-2-4" stroke="#33363a" stroke-width="1.800" fill="none"/>',
+ animals:'<path d="M2 42h44" stroke="#5f9a4c" stroke-width="4"/><path d="M11 20c-4 1-5 5-5 11" stroke="#6b3517" stroke-width="2" fill="none"/><path d="M11 18h20c4 0 5 3 5 6v5c0 2-1 3-3 3H14c-3 0-5-2-5-6v-3c0-3 0-5 2-5z" fill="#a5542a"/><path d="M12 30v11m5-10v10m12-10v10m4.500-11v11" stroke="#7d3c1a" stroke-width="3.200"/><path d="M15 19c5-1 8 1 7 4s-6 4-8 2-2-5 1-6zM27 26c3-1 5 0 5 2s-4 3-6 2-1-3 1-4z" fill="#fff4e2"/><path d="M31 19l5-6h5l4 7c.7 2-1 3.500-3 3l-4-1-3 5z" fill="#a5542a"/><path d="M36 14C29 12 27 7 29 2m11 12c5-2 7-7 5-12" stroke="#8c7a5c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 14C29 12 27 7 29 2m11 12c5-2 7-7 5-12" stroke="#fdf3d8" stroke-width="2.500" fill="none" stroke-linecap="round"/><circle cx="39.500" cy="17" r="1.200" fill="#111"/>',
+ mud:'<g transform="translate(5 12) rotate(9 18 10) scale(1.150)">'+carSide('#e9b02e')+wheels+'</g><path d="M0 34c5-3 9 1 14-1s8-2 13 0 8-1 12 0 6 1 9 0v15H0z" fill="#7a4a22"/><path d="M4 40c4-2 7 1 11 0m8 3c4-2 8 1 12-1" stroke="#a56c3a" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#7a4a22"><circle cx="5" cy="24" r="2.300"/><circle cx="2.500" cy="17" r="1.500"/><circle cx="9" cy="18" r="1.300"/><circle cx="44" cy="27" r="1.800"/></g>',
+ flooding:'<path d="M9 3v5m9-5v3m10-3v4m10-4v5" stroke="#5aa9dd" stroke-width="2.200" stroke-linecap="round"/><g transform="translate(5 11) scale(1.150)">'+carSide('#d8443a')+'</g><path d="M0 29c4-4 8-4 12 0s8 4 12 0 8-4 12 0 8 4 12 0v19H0z" fill="#2f8fd3"/><path d="M0 37c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0" stroke="#bfe3fa" stroke-width="2.500" fill="none"/>',
+ crash:'<path d="M24 1l3 8 7-5-2 8 9-1-7 6 7 5-34 0 7-5-7-6 9 1-2-8 7 5z" fill="#ffb81f"/><path d="M24 8l2 5 4-3-1 5 5 0-4 5H18l-4-5 5 0-1-5 4 3z" fill="#f4511e"/><g transform="translate(-3 24) rotate(-6 15 10) scale(.860)">'+carSide('#2f6fc4')+wheels+'</g><g transform="translate(51 24) rotate(6 -15 10) scale(-.860 .860)">'+carSide('#c9332b')+wheels+'</g>',
+ traffic:'<path d="M15 2h18l13 44H2z" fill="#6d737a"/>'+carBack(17,12,.8,'#4a8f5f')+carBack(31,14,.85,'#e9b02e')+carBack(14,32,1.300,'#2f6fc4')+carBack(35,33,1.300,'#c9332b'),
+ roadworks:'<path d="M20 5h8l9 34H11z" fill="#f47b20"/><path d="M17.900 13h12.200l2.100 8H15.800zM13.700 29h20.600l1.800 7H11.900z" fill="#fff"/><rect x="5" y="38" width="38" height="6" rx="2" fill="#d9600a"/>',
+ policeClosure:'<path d="M9 22v22m30-22v22" stroke="#555" stroke-width="3.500"/><circle cx="24" cy="12" r="11" fill="#d5281f" stroke="#fff" stroke-width="1.500"/><rect x="16" y="9.800" width="16" height="4.500" rx="1" fill="#fff"/><rect x="2" y="26" width="44" height="10" rx="2" fill="#fff" stroke="#d5281f" stroke-width="1.500"/><path d="M6 36l7-10h7l-7 10zm15 0 7-10h7l-7 10zm15 0 7-10h3v6l-3 4z" fill="#d5281f"/>',
+ hazard:'<path d="M24 4 3 42h42z" fill="#ffcc1f" stroke="#1c1c1c" stroke-width="3.500" stroke-linejoin="round"/><path d="M24 17v12" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="36.500" r="2.800" fill="#1c1c1c"/>',
+ coffee:'<path d="M15 13c-3-4 3-5 0-9m9 9c-3-4 3-5 0-9m9 9c-3-4 3-5 0-9" stroke="#a89787" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M34 21h4a6 6 0 0 1 0 12h-5" stroke="#c9332b" stroke-width="4" fill="none"/><path d="M8 17h28v13c0 6-5 10-11 10h-6C13 40 8 36 8 30z" fill="#e14b3f"/><ellipse cx="22" cy="18" rx="14" ry="3.500" fill="#5a3219"/><rect x="4" y="41" width="36" height="4" rx="2" fill="#c9b8a4"/>',
+ food:'<circle cx="24" cy="25" r="15" fill="#fff" stroke="#c9ced3" stroke-width="2"/><path d="M15 27c0-6 4-9 9-9s9 3 9 9z" fill="#e8963a"/><path d="M14 27h20c0 4-4 6-10 6s-10-2-10-6z" fill="#5f9a4c"/><circle cx="21" cy="23" r="1.500" fill="#c9332b"/><circle cx="27" cy="22" r="1.500" fill="#c9332b"/><path d="M4 9v8c0 4 5 4 5 0V9M6.500 9v32M43 41V9c-4 2-5 9-4 16h4" stroke="#6d737a" stroke-width="2.500" fill="none" stroke-linecap="round"/>',
+ toilet:'<rect x="3" y="4" width="42" height="40" rx="6" fill="#2563b0"/><g fill="#fff"><circle cx="14" cy="12" r="3.500"/><path d="M9 17h10v12h-2v10h-6V29H9z"/><circle cx="34" cy="12" r="3.500"/><path d="M31 17h6l4 14h-3v8h-8v-8h-3z"/></g><path d="M24 9v30" stroke="#fff" stroke-width="2"/>',
+ fuel:'<rect x="7" y="5" width="23" height="38" rx="3" fill="#d8443a"/><rect x="11" y="10" width="15" height="10" rx="1.500" fill="#dff1fb"/><path d="M18.500 24c-3 4-4 5.500-4 7.500a4 4 0 0 0 8 0c0-2-1-3.500-4-7.500z" fill="#ffd23f"/><path d="M30 26h3c2 0 3 1 3 3v6a3.500 3.500 0 0 0 7 0V17l-7-8" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="42" width="29" height="4" rx="1.500" fill="#555"/>',
+ rest:'<circle cx="38" cy="9" r="5" fill="#ffcc1f"/><path d="M14 24v18" stroke="#7a4a22" stroke-width="4"/><circle cx="14" cy="16" r="11" fill="#4f9a53"/><circle cx="9" cy="20" r="6" fill="#3d8344"/><path d="M22 31h22m-22 5h22M25 36v7m16-7v7M24 26h18" stroke="#a5652f" stroke-width="3" stroke-linecap="round"/><path d="M2 44h44" stroke="#5f9a4c" stroke-width="3"/>'
+};
+function picture(k,size=48){return '<svg class="art" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 48 48">'+art[k]+'</svg>';}
+const badge=(k,color)=>'<circle cx="24" cy="24" r="22" fill="#fff" stroke="'+color+'" stroke-width="4"/><g transform="translate(8.500 8.500) scale(.645)">'+art[k]+'</g>';
+function reportIcon(k){return L.divIcon({className:'osm-sym',html:'<svg width="46" height="46" viewBox="0 0 48 48">'+badge(k,roadKinds[k].color)+'</svg>',iconSize:[46,46],iconAnchor:[23,23],popupAnchor:[0,-20]});}
+const boardArt={};
+function boardPicture(k){if(!boardArt[k]){const i=new Image();i.onload=()=>drawBoard();i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48">'+badge(k,roadKinds[k].color)+'</svg>');boardArt[k]=i;}return boardArt[k].complete&&boardArt[k].naturalWidth?boardArt[k]:null;}
+// Distance to a report still ahead of the car, or null when it is behind or on another road.
+function distanceAhead(p,own){
+ const fix=recentFix();if(!fix)return null;
+ const straight=metresBetween(fix,p);
+ if(nav?.joined&&!nav.off&&!nav.arrived){
+  for(let i=0;i<nav.path.length-1;i++){
+   if(nav.cum[i+1]<nav.along)continue;if(nav.cum[i]>nav.along+1500)break;
+   const m=projectOn(p,i,nav);if(m&&m.gap<=60&&m.along>nav.along+15&&m.along<=nav.along+1500)return m.along-nav.along;
+  }
+  return null;
+ }
+ if(straight>1000||straight<15)return null;
+ if(course===null)return own?null:straight;
+ return angleGap(bearingTo(fix,p),course)<=45?straight:null;
+}
+const ownFix=()=>recentFix()||(deviceFix&&Date.now()-deviceFix.time<180000?deviceFix:null);
+let planned=null,knownReports=null,news=null;
+// Where am I on a route: live guidance first, otherwise my planned route if I am on it.
+function onMyRoute(me){
+ if(nav?.joined&&!nav.off&&!nav.arrived)return {n:nav,along:nav.along};
+ const r=routes[ri];if(!r)return null;if(planned?.route!==r)planned=buildNav(r);
+ const m=planned&&matchRoute(me,planned,null,0,planned.total,30);return m&&m.gap<=100?{n:planned,along:m.along}:null;
+}
+// Is this car behind a report? true / false, or null when there is no position to judge from.
+function behindReport(r){
+ const me=ownFix();if(!me)return {behind:null,dist:null};
+ const dist=metresBetween(me,r),mine=onMyRoute(me);
+ if(mine){
+  let passed=false;
+  for(let i=0;i<mine.n.path.length-1;i++){const m=projectOn(r,i,mine.n);if(!m||m.gap>80)continue;if(m.along>mine.along+15)return {behind:true,dist:m.along-mine.along};passed=true;}
+  if(passed)return {behind:false,dist};
+ }
+ // Not on a shared route: compare with the direction of travel and the destination. When they disagree, warn.
+ const goal=coordinatePair(meta.coord||'')||(mine?null:routes[ri]?.legs.at(-1)?.endLocation)||coordinatePair(stops.at(-1)||''),says=[];
+ if(course!==null)says.push(angleGap(course,bearingTo(me,r))<90);
+ if(goal)says.push(metresBetween(me,goal)>metresBetween(r,goal));
+ return {behind:says.length?says.some(Boolean):null,dist};
+}
+function carsBehind(){
+ const me=ownFix();if(!me)return 0;const mine=onMyRoute(me);let n=0;
+ for(const id of Object.keys(roster)){
+  const f=fixes[id];if(id===uid||!freshConvoyFix(f,spacingPolicy(),convoyNow()))continue;
+  const m=mine&&matchRoute(f,mine.n,null,0,mine.n.total);
+  if(m&&m.gap<=100?m.along<mine.along-15:course!==null&&angleGap(course,bearingTo(me,f))>90)n++;
+ }
+ return n;
+}
+function sharedText(label){const n=carsBehind();return label+' shared'+(n?' · '+n+' car'+(n===1?'':'s')+' behind you':' with convoy');}
+// Tell this car straight away about a new convoy report, unless it has already passed that place.
+function announceReports(){
+ const ids=Object.keys(groupReports);
+ if(!knownReports){knownReports=new Set(ids);return;}
+ for(const id of ids){
+  if(knownReports.has(id))continue;knownReports.add(id);
+  const r=groupReports[id];if(r.from===uid||!activeRoad(r))continue;
+  const {behind,dist}=behindReport(r);if(behind===false)continue;
+  const label=roadKinds[kindOf(r)].label,from=roster[r.from]?.name||'a convoy car';
+  news={key:session.id+'/'+id,r,until:Date.now()+25000};
+  if(dist!==null&&dist<=1500)warnedReports.set(news.key,dist<=300?2:1);
+  say('Warning from '+from+'. '+label+(behind&&dist!==null?' ahead, in '+spokenLength(dist):'')+'.');navigator.vibrate?.([300,120,300]);
+  setTimeout(alertNearby,25100);
+ }
+}
+function hazardCard(key,r,title,extra){
+ const box=$('drivehazard'),kind=kindOf(r),note=noteOf(r),mins=Math.floor((Date.now()-r.seen)/60000);
+ if(box.dataset.kind!==kind){box.dataset.kind=kind;$('hazardpic').innerHTML=picture(kind,52);box.style.setProperty('--hazard',roadKinds[kind].color);}
+ $('hazardtitle').textContent=title.replace(/(\d) (k?m)$/,'$1\u00a0$2');$('hazardnote').textContent=extra+(mins<1?'just now':mins<60?mins+' min ago':Math.floor(mins/60)+' h ago')+(note?' · '+note:'');
+ $('hazardclose').hidden=news?.key!==key;box.hidden=false;hazardShown=key;
+}
+let hazardShown='';
 function alertNearby(){
- if(!driveActive)return;
- const fix=recentFix();if(!fix)return;
- const near=roadEntries().filter(({id,r,shared})=>shared&&r.from!==uid&&!warnedReports.has(session.id+'/'+id))
-   .map(row=>({...row,dist:roadDistance(fix,row.r)})).filter(row=>row.dist<=1000).sort((a,b)=>a.dist-b.dist)[0];
- if(!near)return;
- warnedReports.add(session.id+'/'+near.id);
- notifyMessage(roadKinds[near.r.kind].label+' reported nearby · '+Math.max(10,Math.round(near.dist/10)*10)+' m away · '+age(near.r.seen));
+ if(news&&(Date.now()>news.until||!session||!activeRoad(news.r)))news=null;
+ let best=null;const fix=recentFix();
+ if(driveActive)for(const {id,r,shared} of roadEntries()){
+  const key=(shared?session.id:'me')+'/'+id,dist=distanceAhead(r,!shared||r.from===uid);
+  if(dist===null){if(fix&&metresBetween(fix,r)>2500)warnedReports.delete(key);continue;}
+  if(!best||dist<best.dist)best={key,r,dist};
+ }
+ if(best){
+  const label=roadKinds[kindOf(best.r)].label,where=course===null&&!nav?.joined?' nearby':' ahead';
+  hazardCard(best.key,best.r,label+where+' · '+lengthText(best.dist),'Reported ');
+  const stage=best.dist<=300?2:1;
+  if((warnedReports.get(best.key)||0)<stage){warnedReports.set(best.key,stage);say(label+where+', '+spokenLength(best.dist)+'.');navigator.vibrate?.([200,100,200]);}
+  return;
+ }
+ if(news){
+  const {behind,dist}=behindReport(news.r);
+  if(behind!==false){hazardCard(news.key,news.r,roadKinds[kindOf(news.r)].label+(behind&&dist!==null?' ahead · '+lengthText(dist):' reported'),(roster[news.r.from]?.name||'Convoy car')+' · ');return;}
+  news=null;
+ }
+ $('drivehazard').hidden=true;hazardShown='';
+}
+$('hazardclose').onclick=()=>{news=null;alertNearby();};
+// Alerts sit on the map while driving and at the top of the page otherwise.
+function placeAlerts(){(driveActive?document.querySelector('.maparea'):document.body).append($('alertstack'));}
+
+// ---- Break vote. It travels as ordinary convoy messages, so no new database rules are needed
+// and cars on an older version can still read what is going on.
+const breakKinds={coffee:'Coffee',food:'Food',toilet:'Toilet',fuel:'Fuel',rest:'Rest'};
+const VOTE_MS=300000,breakCode=/ \[([a-z0-9]{4})\]$/;
+let breakBusy=false,breakHidden='',breakHeard=new Set(),breakTimer=null;
+function breakPart(text){
+ const code=breakCode.exec(text||'')?.[1];if(!code)return null;const t=text.replace(breakCode,'');
+ const start=/^Break vote: (\w+) stop\?$/.exec(t);
+ if(start){const kind=Object.keys(breakKinds).find(k=>breakKinds[k]===start[1]);return kind?{code,start:kind}:null;}
+ return t==='Yes to the break'?{code,vote:true}:t==='No break needed'?{code,vote:false}:t==='Break vote ended'?{code,end:true}:null;
+}
+function plainText(text){return breakPart(text)?text.replace(breakCode,''):text;}
+function currentBreak(){
+ const rows=Object.values(messages).map(m=>({m,p:breakPart(m.text)})).filter(x=>x.p).sort((a,b)=>a.m.time-b.m.time);
+ const first=rows.findLast(x=>x.p.start);if(!first)return null;
+ const b={code:first.p.code,kind:first.p.start,from:first.m.from,until:first.m.time+VOTE_MS,votes:{[first.m.from]:true},ended:false};
+ for(const {m,p} of rows){if(p.code!==b.code||m.time>b.until||b.ended)continue;if('vote' in p)b.votes[m.from]=p.vote;if(p.end&&(m.from===b.from||m.from===meta.host)){b.ended=true;b.endedAt=m.time;}}
+ const cars=Object.keys(roster);b.yes=cars.filter(id=>b.votes[id]===true);b.no=cars.filter(id=>b.votes[id]===false);b.wait=cars.filter(id=>!(id in b.votes));
+ b.lastVote=Math.max(...rows.filter(x=>x.p.code===b.code).map(x=>x.m.time));
+ b.done=b.ended||convoyNow()>b.until||!b.wait.length;b.doneAt=b.ended?b.endedAt:!b.wait.length?b.lastVote:b.until;
+ return b;
+}
+function breakResult(b){const y=b.yes.length,n=b.no.length;return y>n?['Break agreed',breakKinds[b.kind]+' stop · '+y+' yes, '+n+' no']:y===n?['Vote tied',y+' yes, '+n+' no · talk it over']:['No break now',y+' yes, '+n+' no'];}
+function renderBreak(){
+ const box=$('breakCard'),b=session?currentBreak():null;clearTimeout(breakTimer);
+ if(!b||(b.done&&convoyNow()-b.doneAt>30000)||breakHidden===b.code+(b.done?'!':'')){box.hidden=true;return;}
+ breakTimer=setTimeout(renderBreak,1000);
+ const own=uid||session.uid,name=roster[b.from]?.name||'A car',stop=breakKinds[b.kind].toLowerCase(),live=convoyOnline(),mine=b.votes[own];
+ if(!b.done&&!breakHeard.has(b.code)){breakHeard.add(b.code);if(b.from!==own){say(name+' asks for a '+stop+' stop. Vote yes or no.');navigator.vibrate?.([150,80,150]);}}
+ if(b.done&&!breakHeard.has(b.code+'!')){breakHeard.add(b.code+'!');const [t,d]=breakResult(b);say(t+'. '+d.replace(' · ',', ')+'.');navigator.vibrate?.(300);}
+ if(box.dataset.kind!==b.kind){box.dataset.kind=b.kind;$('breakpic').innerHTML=picture(b.kind,52);}
+ const left=Math.max(0,Math.ceil((b.until-convoyNow())/1000));
+ $('breaktitle').textContent=b.done?breakResult(b)[0]:breakKinds[b.kind]+' stop?';
+ $('breaknote').textContent=b.done?breakResult(b)[1]:(b.from===own?'You asked':name+' asks')+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' left'+(live?'':' · no signal');
+ $('breakvotes').hidden=b.done;$('breakyes').disabled=$('breakno').disabled=!live||breakBusy;
+ $('breakyes').setAttribute('aria-pressed',mine===true);$('breakno').setAttribute('aria-pressed',mine===false);
+ $('breakyes').textContent='Yes · '+b.yes.length;$('breakno').textContent='No · '+b.no.length;
+ $('breakwait').textContent=b.done||!b.wait.length?'':'Waiting for '+b.wait.map(id=>id===own?'you':roster[id].name).join(', ');
+ $('breakend').hidden=b.done||!live||(b.from!==own&&!isHost());box.hidden=false;
+}
+async function breakPost(text){
+ if(!convoyOnline()){notifyMessage('No signal. Your vote was not sent.');return false;}
+ if(breakBusy)return false;breakBusy=true;renderBreak();const room=session.id;
+ try{
+  // The database accepts one message every two seconds from each car.
+  try{await groupPost({},text);}catch(e){if(!tooFast(e))throw e;await new Promise(r=>setTimeout(r,2300));if(session?.id!==room||!convoyOnline())return false;await groupPost({},text);}
+  return true;
+ }catch(e){notifyMessage('Could not send. '+(tooFast(e)?'Wait two seconds and try again.':e.message));return false;}finally{breakBusy=false;renderBreak();}
+}
+function openBreak(){
+ const b=session?currentBreak():null;
+ if(b&&!b.done){breakHidden='';renderBreak();if(!driveActive)notifyMessage('A vote is already open.');return;}
+ const live=convoyOnline(),few=Object.keys(roster).length<2;
+ $('breakhint').textContent=!live?'No signal. Reconnect to start a vote.':few?'You need at least one other car in the convoy.':'Pick a reason. Every car can vote for five minutes, and your own vote counts as yes.';
+ $('breakgrid').replaceChildren(...Object.keys(breakKinds).map(k=>{const t=button('',async()=>{$('breakDialog').close();breakHidden='';await breakPost('Break vote: '+breakKinds[k]+' stop? ['+Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>(n%36).toString(36)).join('')+']');});t.innerHTML=picture(k,56);t.append(el('span','',breakKinds[k]));t.disabled=!live||few;return t;}));
+ openDialog('breakDialog');
+}
+$('driveBreak').onclick=$('groupBreak').onclick=openBreak;$('driveBreak').insertAdjacentHTML('beforeend',picture('coffee',38));
+for(const [id,text] of [['breakyes','Yes to the break'],['breakno','No break needed'],['breakend','Break vote ended']])$(id).onclick=()=>{const b=currentBreak();if(b&&!b.done&&$(id).getAttribute('aria-pressed')!=='true')breakPost(text+' ['+b.code+']');};
+$('breakhide').onclick=()=>{const b=currentBreak();if(b)breakHidden=b.code+(b.done?'!':'');renderBreak();};
+const kindOrder=['potholes','animals','mud','flooding','crash','traffic','roadworks','policeClosure','hazard'];
+let quickAt=null;
+function openQuickRoad(){
+ quickAt=recentFix();if(quickAt)quickAt={lat:quickAt.lat,lng:quickAt.lng};
+ const share=activeRoom&&connected&&navigator.onLine&&!roadFeedError;
+ $('quickscope').textContent=!quickAt?'Waiting for GPS. Try again in a moment.':share?'One tap saves it here and warns the cars behind you.':'One tap saves it here, on this device only.';
+ $('quickgrid').replaceChildren(...kindOrder.map(k=>{
+  const b=button('',()=>quickReport(k));b.innerHTML=picture(k,60);b.append(el('span','',k==='policeClosure'?'Road closed':roadKinds[k].label));b.style.setProperty('--k',roadKinds[k].color);b.disabled=!quickAt;return b;}));
+ openDialog('quickRoad');
+}
+async function quickReport(kind){
+ if(reportBusy||!quickAt)return;reportBusy=true;$('quickRoad').close();
+ const row=reportRow(kind,quickAt),label=roadKinds[kind].label;let shared=activeRoom&&connected&&navigator.onLine&&!roadFeedError,id,failed=false;
+ try{
+  if(shared)try{id=await saveReport(row,true);}catch{shared=false;failed=true;}
+  if(!shared)id=await saveReport(row,false);
+  refreshConvoy();notifyMessage((shared?sharedText(label):label+(failed?' saved here only, not shared':' saved')),{label:'Undo',run:()=>clearRoad(id,shared)});
+ }finally{reportBusy=false;}
 }
 function refreshRoads(){
  const rows=roadEntries();
  $('roadSummary').textContent=rows.length?rows.length+' active report'+(rows.length===1?'':'s'):'No active reports';
  const display=$('roadList');display.replaceChildren();
  for(const {id,r,shared} of rows){
-  const category=roadKinds[r.kind],card=el('article','roadCard'),head=el('div','heading');
+  const category=roadKinds[kindOf(r)],card=el('article','roadCard'),head=el('div','heading');
   card.style.setProperty('--road-color',category.color);
-  head.append(el('b','',category.label),el('small','',age(r.seen)));
+  head.innerHTML=picture(kindOf(r),44);head.append(el('b','',category.label),el('small','',age(r.seen)));
   card.append(head,el('small','',shared?(connected?'Convoy report':'Cached convoy report'):'Only on this device'));
-  if(r.note)card.append(el('p','',r.note));
+  if(noteOf(r))card.append(el('p','',noteOf(r)));
   const count=Object.keys(r.confirmations||{}).length;
   card.append(el('small','',(count?count+' other car'+(count===1?'':'s')+' confirmed':'Unconfirmed')+' · expires '+atTime(r.seen+category.minutes*60000)));
   const actions=el('div','actions');
@@ -1050,8 +1455,9 @@ function focusRoad(r){
  else {focusedRoad={lat:r.lat,lng:r.lng};boardScale=1;showBoard(true);}
  $('mapcard').scrollIntoView({block:'center'});
 }
+function pickKind(k){$('roadKind').value=k;for(const b of $('kindPick').children)b.setAttribute('aria-pressed',b.dataset.kind===k);}
 function openRoad(){
- $('roadForm').reset();$('roadFormStatus').textContent='';
+ $('roadForm').reset();if(!$('kindPick').children.length)for(const k of kindOrder){const b=button('',()=>pickKind(k));b.dataset.kind=k;b.innerHTML=picture(k,48);b.append(el('span','',roadKinds[k].label));b.style.setProperty('--k',roadKinds[k].color);$('kindPick').append(b);}pickKind('potholes');$('roadFormStatus').textContent='';
  const p=recentFix();$('roadCoord').value=p?p.lat.toFixed(6)+', '+p.lng.toFixed(6):'';
  const canShare=activeRoom&&connected&&navigator.onLine&&!roadFeedError;
  $('roadAudience').value=canShare?'group':'local';
@@ -1060,7 +1466,7 @@ function openRoad(){
    'This report will stay on this device. Connect to an active convoy to share new reports.';
  openDialog('roadDialog');
 }
-$('openRoad').onclick=$('driveRoad').onclick=openRoad;
+$('openRoad').onclick=openRoad;$('driveRoad').onclick=openQuickRoad;
 $('roadDialog').addEventListener('close',()=>{locationAttempt++;$('roadGPS').disabled=false;});
 $('roadGPS').onclick=async()=>{
  const attempt=++locationAttempt;$('roadGPS').disabled=true;$('roadFormStatus').textContent='Getting your position…';
@@ -1068,6 +1474,16 @@ $('roadGPS').onclick=async()=>{
  catch(e){if(attempt===locationAttempt)$('roadFormStatus').textContent=e.message;}
  finally{if(attempt===locationAttempt)$('roadGPS').disabled=false;}
 };
+async function saveReport(row,shared){
+ if(shared){
+  if(!activeRoom||!connected||!navigator.onLine||roadFeedError)throw Error('Convoy reporting is unavailable. Choose Only on this device to save locally.');
+  const key=services.push(roomRef('reports')).key;
+  await services.update(roomRef(''),{['reports/'+key]:{...row,from:uid},['rate/'+uid]:services.serverTimestamp()});return key;
+ }
+ const id=inviteCode();privateReports=Object.fromEntries(Object.entries(privateReports).filter(([,value])=>activeRoad(value)));privateReports[id]=row;
+ if(!persist('privateRoadReports',privateReports))$('roadActionStatus').textContent='Saved for this session. Device storage is unavailable.';
+ return id;
+}
 $('roadForm').onsubmit=async e=>{
  e.preventDefault();if(reportBusy)return;
  const pos=coordinatePair($('roadCoord').value), kind=$('roadKind').value;
@@ -1075,15 +1491,8 @@ $('roadForm').onsubmit=async e=>{
  const shared=$('roadAudience').value==='group', room=session?.id;
  reportBusy=true;$('saveRoad').disabled=true;
  try{
-  const row={kind,lat:pos.lat,lng:pos.lng,note:$('roadNote').value.trim(),seen:Date.now()};
-  if(shared){
-   if(!activeRoom||!connected||!navigator.onLine||roadFeedError)throw Error('Convoy reporting is unavailable. Choose Only on this device to save locally.');
-   row.from=uid;await services.update(roomRef(''),{['reports/'+services.push(roomRef('reports')).key]:row,['rate/'+uid]:services.serverTimestamp()});
-  }else{
-   const id=inviteCode();privateReports=Object.fromEntries(Object.entries(privateReports).filter(([,value])=>activeRoad(value)));privateReports[id]=row;
-   if(!persist('privateRoadReports',privateReports)){$('roadActionStatus').textContent='Saved for this session. Device storage is unavailable.';}
-  }
-  $('roadDialog').close();if(!shared||session?.id===room){refreshConvoy();notifyMessage(shared?'Road report shared with convoy':'Road report added to this device');}
+  await saveReport(reportRow(kind,pos,$('roadNote').value.trim()),shared);
+  $('roadDialog').close();if(!shared||session?.id===room){refreshConvoy();notifyMessage(shared?sharedText('Road report'):'Road report added to this device');}
  }catch(err){$('roadFormStatus').textContent=err.message;}finally{reportBusy=false;$('saveRoad').disabled=false;}
 };
 async function confirmRoad(id){
@@ -1097,9 +1506,9 @@ async function clearRoad(id,shared){
  }catch(err){$('roadActionStatus').textContent=err.message;}
 }
 function subscribeRoads(s,version){
- roadFeedError='';if(lastRoomFeed!==session.id){warnedReports.clear();lastRoomFeed=session.id;}
+ roadFeedError='';if(lastRoomFeed!==session.id){warnedReports.clear();news=null;knownReports=snapshot?.room===session.id?new Set(Object.keys(groupReports)):null;lastRoomFeed=session.id;}
  subscriptions.push(s.onValue(s.query(roomRef('reports'),s.orderByKey(),s.limitToLast(100)),snap=>{
-  if(version!==generation)return;groupReports=snap.val()||{};roadFeedError='';saveSnapshot();refreshConvoy();alertNearby();
+  if(version!==generation)return;groupReports=snap.val()||{};roadFeedError='';saveSnapshot();announceReports();refreshConvoy();alertNearby();
  },()=>{
   if(version!==generation)return;roadFeedError='Live reports unavailable. Check the connection and deploy the updated Firebase database rules.';refreshRoads();
  }));
@@ -1107,7 +1516,7 @@ function subscribeRoads(s,version){
 for(const [id,type] of Object.entries(roadKinds))option($('roadKind'),id,type.label);
 
 function saveSnapshot(){if(session)persist('snapshot',{room:session.id,roster,fixes,meta,messages,suggestions:ideas,roadReports:groupReports,savedAt:Date.now()});}
-function notifyMessage(text){$('convoyToast').textContent=text;$('convoyToast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('convoyToast').hidden=true,7500);}
+function notifyMessage(text,action){$('convoyToast').textContent=text;if(action)$('convoyToast').append(button(action.label,()=>{$('convoyToast').hidden=true;action.run();}));$('convoyToast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('convoyToast').hidden=true,7500);}
 function itineraryGoal(){const name=stops.at(-1).trim(), p=routes[ri]?.legs?.at(-1)?.endLocation;return {name,coord:coordinatePair(name)?name:p?p.lat.toFixed(6)+', '+p.lng.toFixed(6):''};}
 function editCar(){for(const [k,id] of Object.entries({name:'cName',make:'cMake',driver:'cDriver',people:'cPeople',color:'cColor',dest:'cDest',coord:'cCoord'}))$(id).value=vehicle[k]||'';$('carErr').textContent='';openDialog('carDialog');}
 $('editCar').onclick=editCar;
@@ -1152,7 +1561,7 @@ function roomDialog(action){
 }
 $('createRoom').onclick=()=>roomDialog('create');$('joinRoom').onclick=()=>roomDialog('join');$('inviteRoom').onclick=()=>roomDialog('invite');
 function detach(){clearSpacingState();generation++;for(const off of subscriptions)off();subscriptions=[];activeRoom=false;connected=false;messageKeys=null;}
-function discardRoom(){if(session){persist('draft.'+session.id,null);sweepExpired(session.id);}stopSharing(false);detach();for(const id of ['stopsDialog','ideaDialog','chatDialog'])if($(id).open)$(id).close();
+function discardRoom(){if(session){persist('draft.'+session.id,null);sweepExpired(session.id);}stopSharing(false);detach();for(const id of ['stopsDialog','ideaDialog','chatDialog','breakDialog'])if($(id).open)$(id).close();
  session=null;ideas={};ideaFeedError='';unreadChat=0;roster={};fixes={};meta={};messages={};groupReports={};roadFeedError="";lastRoomFeed="";warnedReports.clear();persist('session',null);persist('snapshot',null);refreshConvoy();}
 async function enterRoom(id,creating,destination){
  const s=await cloud(),base='convoys/'+id;
@@ -1174,8 +1583,8 @@ async function enterRoom(id,creating,destination){
  subscribeRoads(s,version);subscribeSuggestions(s,version);
  listen(s.query(roomRef('chat'),s.orderByKey(),s.limitToLast(60)),v=>{
    messages=v||{};
-   if(messageKeys)for(const [id,m] of Object.entries(messages)){if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&!$('chatDialog').open){unreadChat++;notifyMessage((roster[m.from]?.name||'Convoy car')+' · '+m.text);}}
-   messageKeys=new Set(Object.keys(messages));saveSnapshot();renderChat();chatLabels();
+   if(messageKeys)for(const [id,m] of Object.entries(messages)){if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&!breakPart(m.text)&&!$('chatDialog').open){unreadChat++;notifyMessage((roster[m.from]?.name||'Convoy car')+' · '+m.text);}}
+   messageKeys=new Set(Object.keys(messages));saveSnapshot();renderChat();chatLabels();renderBreak();
  });
  refreshConvoy();notices('Joined the convoy. Turn on Share my GPS when you are ready.');
 }
@@ -1296,7 +1705,7 @@ function chatLabels(){
 }
 function renderChat(){
  const history=$('chatHistory');history.replaceChildren();const ordered=Object.entries(messages).sort((a,b)=>a[1].time-b[1].time);
- for(const [id,m] of ordered){const row=el('p',m.from===(uid||session?.uid)?'mine':'');row.append(el('small','',(roster[m.from]?.name||'Former member')+' · '+atTime(m.time)),document.createTextNode(m.text));if(isHost()&&connected){const del=el('button','linkbtn','Delete');del.type='button';del.onclick=()=>deleteMessage(id);row.append(' ',del);}history.append(row);}
+ for(const [id,m] of ordered){const row=el('p',m.from===(uid||session?.uid)?'mine':'');row.append(el('small','',(roster[m.from]?.name||'Former member')+' · '+atTime(m.time)),document.createTextNode(plainText(m.text)));if(isHost()&&connected){const del=el('button','linkbtn','Delete');del.type='button';del.onclick=()=>deleteMessage(id);row.append(' ',del);}history.append(row);}
  if(!ordered.length)history.append(el('small','','No messages yet.'));
  history.scrollTop=history.scrollHeight;
 }
@@ -1328,7 +1737,7 @@ function mapObjects(){
  }
  for(const v of Object.values(ideas))add(validPosition(v.lat,v.lng),v.name,'suggestion',v.kind==='stay'?'#734d80':'#9a592a',(v.kind==='stay'?'Overnight stay':'Suggested stop')+' · '+(roster[v.from]?.name||'Former member'));
  if(!session&&vehicle.dest)add(coordinatePair(vehicle.coord),vehicle.dest,'goal',vehicle.color,'My destination');
- for(const {r,shared} of roadEntries()){const k=roadKinds[r.kind];add({lat:r.lat,lng:r.lng},k.label,'report',k.color,(shared?'Convoy':'Device')+' report · '+age(r.seen)+(r.note?' · '+r.note:''));}
+ for(const {r,shared} of roadEntries()){const k=roadKinds[kindOf(r)];add({lat:r.lat,lng:r.lng},k.label,'report',k.color,(shared?'Convoy':'Device')+' report · '+age(r.seen)+(noteOf(r)?' · '+noteOf(r):''));points.at(-1).kind=kindOf(r);}
  if(meta.name)add(coordinatePair(meta.coord),meta.name,'goal','#1e493a','Group destination');
  return points;
 }
@@ -1337,15 +1746,15 @@ function syncConvoyMap(){
  for(const o of mapObjects()){
    if(o.extra==='Your device'&&driveActive)continue;
    const marker=new MapMarker({map,position:o.p,title:o.name+' · '+o.extra,opacity:o.stale?.55:1,zIndex:o.type==='car'?600:180,
-    icon:o.type==='car'?carIcon(o.color):symbol(o.type==='suggestion'?{circle:7,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:2}:o.type==='report'?{path:'M0 -13 L12 8 H-12 Z',scale:1,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:2}:{path:'M0 1 V-23 L15 -19 L1 -14',strokeColor:o.color,strokeWeight:3,fillColor:o.color,fillOpacity:1})});
+    icon:o.type==='car'?carIcon(o.color):o.type==='report'?reportIcon(o.kind):symbol(o.type==='suggestion'?{circle:7,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:2}:o.type==='report'?{path:'M0 -13 L12 8 H-12 Z',scale:1,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:2}:{path:'M0 1 V-23 L15 -19 L1 -14',strokeColor:o.color,strokeWeight:3,fillColor:o.color,fillOpacity:1})});
    marker.addListener('click',()=>{if(!pinInfo)pinInfo=new MapPopup();const d=el('div','pin-info');d.append(el('b','',o.name),el('p','',o.extra+(o.stale?' · last known':'')));pinInfo.setContent(d);pinInfo.open({map,anchor:marker});});markerLayer.push(marker);
  }
- if(positionMarker)positionMarker.setIcon(carIcon(vehicle.color));
+ if(positionMarker)positionMarker.setIcon(carIcon(vehicle.color,true));
 }
 function refreshConvoy(){
  $('myCarLabel').textContent=vehicle.name?vehicle.name+' · '+vehicle.make+' · '+vehicle.driver:'Register your car';
  $('groupState').textContent=session?(connected?'Convoy connected':'Convoy offline · last known'):'Solo trip';
- for(const id of ['inviteRoom','leaveRoom','groupTools','driveChat','driveStops','driveStopCar'])$(id).hidden=!session;
+ for(const id of ['inviteRoom','leaveRoom','groupTools','driveChat','driveStops','driveStopCar','driveBreak'])$(id).hidden=!session;
  $('createRoom').hidden=$('joinRoom').hidden=!!session;$('retryRoom').hidden=!session||activeRoom;
  $('groupDest').hidden=!isHost();$('endRoom').hidden=!isHost();$('forgetRoom').hidden=!session||connected;$('shareGps').textContent=sharing?'Stop sharing GPS':'Share my GPS';
  $('groupGoal').textContent=meta.name?'Group destination · '+meta.name+(meta.coord?'':' · no pin set'):'';
@@ -1355,7 +1764,7 @@ function refreshConvoy(){
    card.append(el('small','','To · '+(c.dest||meta.name||'Undecided')),el('small','',f?((connected&&freshConvoyFix(f,spacingPolicy(),convoyNow()))?'Recent GPS · ':'Last known · ')+age(f.time):'GPS not shared'));const destination=c.dest||meta.name,coord=c.dest?c.coord:meta.coord;
    if(destination)card.append(link('Directions to destination ↗',osmDirURL('',coord||destination),'linkbtn'));if(isHost()&&connected&&id!==uid){const rm=el('button','linkbtn','Remove car');rm.type='button';rm.onclick=()=>removeCar(id);card.append(rm);}box.append(card);
  }
- renderSpacing();renderStops();syncChatControls();chatLabels();refreshRoads();syncConvoyMap();drawBoard();
+ renderSpacing();renderStops();syncChatControls();chatLabels();refreshRoads();syncConvoyMap();drawBoard();renderBreak();alertNearby();
 }
 function allBoardPoints(){
  const all=mapObjects();for(const layer of savedLayers)if(layer.visible)for(const e of layer.entries){const p=entryPoint(e);if(p)all.push({p,name:e.name,color:layer.color,type:'pin'});}
@@ -1373,28 +1782,32 @@ function drawBoard(){
  function bounds(p){south=Math.min(south,p.lat);north=Math.max(north,p.lat);west=Math.min(west,p.lng);east=Math.max(east,p.lng);}
  all.forEach(bounds);if(!all.length)roadLines.forEach(l=>l.forEach(v=>bounds({lat:v[1],lng:v[0]})));
  const empty=north<south,lat=follow?.lat??(empty?0:(south+north)/2),lng=follow?.lng??(empty?0:(west+east)/2),cos=Math.max(.02,Math.cos(lat*Math.PI/180));
- const scale=boardScale*(follow?Math.min(w,h)/.048:Math.min((w-80)/Math.max(.018,(east-west)*cos),(h-78)/Math.max(.018,north-south)));
- const xy=p=>[w/2+(p.lng-lng)*cos*scale,h/2-(p.lat-lat)*scale];
+ const scale=boardScale*(follow?Math.min(w,h)/(driveActive?.025:.048):Math.min((w-80)/Math.max(.018,(east-west)*cos),(h-78)/Math.max(.018,north-south)));
+ const led=driveActive&&geoFollow&&follow,turnRad=led?mapTurn*Math.PI/180:0,ct=Math.cos(turnRad),st=Math.sin(turnRad),py=led?h*DRIVE_PIVOT:h/2;
+ const xy=p=>{const dx=(p.lng-lng)*cos*scale,dy=(lat-p.lat)*scale;return [w/2+dx*ct-dy*st,py+dx*st+dy*ct];};
  ctx.strokeStyle='#d5dece';ctx.lineWidth=1;
  for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
  for(let y=0;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
  ctx.strokeStyle='#a49980';ctx.lineWidth=2;
  for(const line of roadLines){ctx.beginPath();line.forEach(([x,y],i)=>{const p=xy({lat:y,lng:x});if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);});ctx.stroke();}
+ const planned=routes[ri]?.coords;if(planned?.length>1){ctx.lineJoin=ctx.lineCap='round';for(const [color,width] of [['#fff',driveActive?12:7],['#1b62c9',driveActive?8:4]]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();planned.forEach(([a,b],i)=>{const q=xy({lat:a,lng:b});if(i)ctx.lineTo(...q);else ctx.moveTo(...q);});ctx.stroke();}}
  const labels=[];
  for(const o of points.sort((a,b)=>Number(a.type==='car')-Number(b.type==='car'))){
    const [x,y]=xy(o.p);if(x<0||x>w||y<0||y>h)continue;
+   if(o.type==='report'&&boardPicture(o.kind)){ctx.drawImage(boardArt[o.kind],x-19,y-19,38,38);labels.push({x:x+12,y,text:o.name});continue;}
    ctx.globalAlpha=o.stale?.58:1;ctx.fillStyle=o.color;ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();
+   if(o.type==='car'&&driveActive&&o.extra==='Your device'){const a=((course??0)+(led?mapTurn:0))*Math.PI/180,q=(u,v)=>[x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a)];ctx.moveTo(...q(0,-19));ctx.lineTo(...q(13,14));ctx.lineTo(...q(0,7));ctx.lineTo(...q(-13,14));ctx.closePath();ctx.fill();ctx.stroke();ctx.globalAlpha=1;continue;}
    if(o.type==='car'){ctx.roundRect(x-6,y-10,12,20,4);}else if(o.type==='report'){ctx.moveTo(x,y-10);ctx.lineTo(x+10,y+7);ctx.lineTo(x-10,y+7);ctx.closePath();}else if(o.type==='goal'){ctx.moveTo(x,y+5);ctx.lineTo(x,y-13);ctx.lineTo(x+11,y-9);ctx.lineTo(x,y-5);}else ctx.arc(x,y,4,0,Math.PI*2);
    ctx.fill();ctx.stroke();ctx.globalAlpha=1;
    if(o.type!=='pin'||points.length<80)labels.push({x,y,text:o.name+(o.stale?' · last known':'')});
  }
  ctx.font='12px system-ui';for(const o of labels){const x=Math.max(4,Math.min(w-ctx.measureText(o.text).width-5,o.x+9)),y=Math.min(h-5,Math.max(16,o.y-8));ctx.strokeStyle='#f9faf2';ctx.lineWidth=3;ctx.strokeText(o.text,x,y);ctx.fillStyle='#244635';ctx.fillText(o.text,x,y);}
  if(empty){ctx.fillStyle='#31523a';ctx.fillText('Add pins, load a road file or start GPS to see positions.',12,h/2);}
- $('boardCaption').textContent='Offline map · north up · '+(roadLines.length?'imported roads':'coordinate view')+' · '+points.length+' pins';
+ $('boardCaption').textContent='Offline map · north up · '+(roadLines.length?'imported roads':routes.length?'planned route':'coordinate view')+' · '+points.length+' pins';
 }
 function showBoard(value){board=value;$('board').hidden=$('boardBar').hidden=!value;if(value){$('tag').hidden=true;drawBoard();}else syncMapCaption();}
-$('openBoard').onclick=()=>{showBoard(true);$('mapcard').scrollIntoView({block:'center'});};
-$('closeBoard').onclick=()=>{if(!map&&driveActive){stopDriving();}showBoard(false);};
+$('openBoard').onclick=()=>{autoBoard=false;showBoard(true);$('mapcard').scrollIntoView({block:'center'});};
+$('closeBoard').onclick=()=>{autoBoard=false;if(!map&&driveActive){stopDriving();}showBoard(false);};
 $('zoomIn').onclick=()=>{boardScale=Math.min(boardScale*1.7,2000);drawBoard();};
 $('zoomOut').onclick=()=>{boardScale=Math.max(boardScale/1.7,.15);drawBoard();};
 $('boardFit').onclick=()=>{focusedRoad=null;boardScale=1;if(driveActive)pauseFollow();drawBoard();};
@@ -1418,11 +1831,12 @@ setInterval(()=>{if(activeRoom&&connected)renderSpacing();},2000);
 const restoredTrip=stored('trip',null);
 if(Array.isArray(restoredTrip)&&restoredTrip.length>=2&&restoredTrip.length<=10&&restoredTrip.every(x=>typeof x==='string'&&x.length<=180))stops=restoredTrip;
 refreshConvoy();if(session)resumeConvoy();
-if(!navigator.onLine)showBoard(true);
-window.addEventListener('offline',()=>{showBoard(true);refreshConvoy();});
+if(!navigator.onLine){autoBoard=true;showBoard(true);}
+window.addEventListener('offline',()=>{if(!board){autoBoard=true;showBoard(true);}refreshConvoy();netNote();});
+window.addEventListener('online',()=>{if(map&&(autoBoard||driveActive)){autoBoard=false;showBoard(false);if(driveActive)centerOnDriver();}netNote();});
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
  navigator.serviceWorker.register('./field-atlas-sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('cacheStatus').textContent='App available offline on this device.';}).catch(()=>{$('cacheStatus').textContent='Use the downloaded HTML or the Firebase hosting package for offline reopening.';});
 }
 
-var convoyReady=true;function netStatus(){$('offline').hidden=navigator.onLine}window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);netStatus();renderFields();syncMapCaption();startMap();
+var convoyReady=true;function netStatus(){$('offline').hidden=navigator.onLine}window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);netStatus();renderFields();syncMapCaption();voiceOn=stored('driveVoice',true);headingUp=stored('driveHeadingUp',true);startMap();restoreRoute();
 </script></body></html>
