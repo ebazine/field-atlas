@@ -535,7 +535,7 @@ function enableMap(){
  lm.on('contextmenu',e=>{if(!driveActive)mapMenu(e.latlng)});
  lm.on('dragstart',pauseFollow);
  lm.on('popupopen',e=>{if(driveActive){pauseFollow();setTurn(0);lm.setView(e.popup.getLatLng(),lm.getZoom(),{animate:false})}});
- clean();restoreRoute();drawRoads();syncSavedPins(true);syncConvoyMap();
+ clean();map.setCenter([-1.95,29.95]);restoreRoute();drawRoads();syncSavedPins(true);syncConvoyMap();
 }
 // Press and hold (or right-click) anywhere on the map.
 function mapMenu(ll){
@@ -556,7 +556,7 @@ function startMap(){if(map)return;if(window.L){try{enableMap();$('setupmsg').tex
 $('usekey').onclick=()=>{if(map){tileLayer.redraw();$('settings').close();return}if(window.L){startMap();return}$('setupmsg').textContent='Loading the map…';const s=document.createElement('script');s.src='leaflet/leaflet.js';s.onload=()=>{startMap();if(map)$('settings').close()};s.onerror=()=>{$('setupmsg').textContent='Could not load the map. Check your connection and try again.'};document.head.append(s)};
 window.addEventListener('online',()=>{if(tileLayer)tileLayer.redraw();});
 $('mapin').onclick=()=>map?.lm.zoomIn();$('mapout').onclick=()=>map?.lm.zoomOut();
-$('mapfit').onclick=()=>{if(!map)return;const b=new MapBounds();const r=routes[ri];if(r)r.coords.forEach(p=>b.extend(p));else mapObjects().forEach(o=>b.extend(o.p));if(b.b)map.fitBounds(b,44);else map.lm.setView([-1.95,29.95],8,{animate:false})};
+$('mapfit').onclick=()=>{if(!map)return;const b=new MapBounds();const r=routes[ri];if(r)r.coords.forEach(p=>b.extend(p));else mapObjects().forEach(o=>b.extend(o.p));if(b.b)map.fitBounds(b,44);else{map.setZoom(8);map.setCenter([-1.95,29.95])}};
 let hereMark=null,hereRing=null;
 $('maplocate').onclick=async()=>{$('maplocate').disabled=true;try{const g=await gps(),p={lat:g.latitude,lng:g.longitude};if(!map||driveActive)return;
  hereMark?.setMap(null);hereRing?.setMap(null);hereRing=new MapCircle({map,center:p,radius:g.accuracy||0,fillColor:'#1a73e8',fillOpacity:.13,strokeColor:'#1a73e8',strokeOpacity:.3,strokeWeight:1});hereMark=new MapMarker({map,position:p,title:'You are here',clickable:false,zIndex:900,icon:symbol({circle:8,fillColor:'#1a73e8',strokeWeight:3})});
@@ -681,7 +681,10 @@ async function findPlaces(kinds,path,token,note=()=>{}){
  const radius=path.length>1?2000:12000,circle='(around:'+radius+','+path.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join(',')+')';let items,stale=false;
  if(navigator.onLine)try{
   let els;try{els=await overpass('[out:json][timeout:25];('+kinds.flatMap(c=>c.q).map(f=>f+circle+';').join('')+');out center tags '+(kinds.length>1?300:120)+';')}
-  catch(e){if(kinds.length>1||(token!==null&&token!==searchRevision))throw e;note('The main search is busy. Trying another way…');els=await placesByBoxes(kinds[0].word,path,token);els.forEach(x=>x.only=kinds[0].id)}
+  catch{
+   els=[];const alive=()=>token===null||token===searchRevision;
+   for(const c of kinds){if(!alive())break;const found=await placesByBoxes(c.word,path,alive,(i,n)=>note('Searching'+(kinds.length>1?' for '+c.label.toLowerCase():'')+'… '+i+' of '+n));found.forEach(x=>x.only=c.id);els.push(...found)}
+  }
   items=els.map(x=>{const i=tidy(x);if(i&&x.only)i.cats=[x.only];return i}).filter(Boolean);storePlaces(items);
  }catch(e){items=null}
  if(!items){stale=true;const ids=kinds.map(c=>c.id);items=Object.values(stored('nearby',{})).filter(i=>i.cats?.some(c=>ids.includes(c)))}
@@ -722,9 +725,29 @@ function restoreRoute(){if(routes.length||routeBusy)return;const s=stored('route
 function metresBetween(a,b){const k=Math.PI/180,x=(b.lng-a.lng)*k*Math.cos((a.lat+b.lat)*k/2),y=(b.lat-a.lat)*k;return Math.hypot(x,y)*6371000}
 function thinPath(coords,minGap=800,max=120){const out=[];let last=null;for(const [lat,lng] of coords){const p={lat,lng};if(!last||metresBetween(last,p)>=minGap){out.push(p);last=p}}const end=coords.at(-1);if(end)out.push({lat:end[0],lng:end[1]});while(out.length>max){for(let i=out.length-2;i>0;i-=2)out.splice(i,1)}return out}
 function offRoute(p,path){let best=Infinity;const k=Math.PI/180;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],c=Math.cos(a.lat*k),ax=0,ay=0,bx=(b.lng-a.lng)*c,by=b.lat-a.lat,px=(p.lng-a.lng)*c,py=p.lat-a.lat,len=bx*bx+by*by,t=len?Math.max(0,Math.min(1,(px*bx+py*by)/len)):0;best=Math.min(best,Math.hypot(px-t*bx-ax,py-t*by-ay)*k*6371000)}return path.length===1?metresBetween(p,path[0]):best}
-async function overpass(query){let last;for(const url of OSM.overpass){try{const d=await getJSON(url,'OpenStreetMap place search',{method:'POST',body:new URLSearchParams({data:query})});if(Array.isArray(d.elements)&&!(d.remark&&/error/i.test(d.remark)))return d.elements;last=new Error('OpenStreetMap place search is busy.')}catch(e){last=e}}throw last}
-// Backup when Overpass is busy: Nominatim searches boxes along the road, one request per second.
-async function placesByBoxes(word,path,token){const boxes=[];let cur=null;for(const p of path){if(!cur||metresBetween(cur.start,p)>25000){cur={start:p,s:p.lat,n:p.lat,w:p.lng,e:p.lng};boxes.push(cur)}cur.s=Math.min(cur.s,p.lat);cur.n=Math.max(cur.n,p.lat);cur.w=Math.min(cur.w,p.lng);cur.e=Math.max(cur.e,p.lng)}const pad=.02,out=[];for(const b of boxes.slice(0,8)){if(token!==searchRevision)break;$('placemsg').textContent='Searching along this driving leg… ('+(boxes.indexOf(b)+1)+' of '+Math.min(boxes.length,8)+')';const list=await nominatim(word,40,{viewbox:[b.w-pad,b.n+pad,b.e+pad,b.s-pad].map(v=>v.toFixed(4)).join(','),bounded:'1',layer:'poi',extratags:'1'});for(const x of list)out.push({type:x.osm_type,id:x.osm_id,lat:Number(x.lat),lon:Number(x.lon),tags:{...(x.extratags||{}),name:x.name||'',fallbackAddress:String(x.display_name||'').split(', ').slice(1,4).join(', ')}})}return out}
+// The public Overpass servers are shared and often overloaded. After a refusal, leave that server alone for a while.
+async function overpass(query){
+ const rest=stored('searchRest',{});let last=new Error('The main place search is resting.');
+ for(const url of OSM.overpass){
+  if((rest[url]||0)>Date.now())continue;
+  try{const d=await getJSON(url,'OpenStreetMap place search',{method:'POST',body:new URLSearchParams({data:query})});if(Array.isArray(d.elements)&&!(d.remark&&/error/i.test(d.remark)))return d.elements;last=new Error('OpenStreetMap place search is busy.')}catch(e){last=e}
+  rest[url]=Date.now()+1800000;persist('searchRest',rest);
+ }
+ throw last;
+}
+// Backup: Nominatim searches boxes along the road, one request per second.
+async function placesByBoxes(word,path,alive,note){
+ const boxes=[],out=[],pad=path.length>1?.02:.11;let cur=null;
+ for(const p of path){if(!cur||metresBetween(cur.start,p)>25000){cur={start:p,s:p.lat,n:p.lat,w:p.lng,e:p.lng};boxes.push(cur)}cur.s=Math.min(cur.s,p.lat);cur.n=Math.max(cur.n,p.lat);cur.w=Math.min(cur.w,p.lng);cur.e=Math.max(cur.e,p.lng)}
+ const use=boxes.slice(0,8);
+ for(const [i,b] of use.entries()){
+  if(!alive())break;if(use.length>1)note(i+1,use.length);
+  const list=await nominatim(word,40,{viewbox:[b.w-pad,b.n+pad,b.e+pad,b.s-pad].map(v=>v.toFixed(4)).join(','),bounded:'1',layer:'poi',extratags:'1'});
+  for(const x of list)out.push({type:x.osm_type,id:x.osm_id,lat:Number(x.lat),lon:Number(x.lon),tags:{...(x.extratags||{}),name:x.name||'',fallbackAddress:String(x.display_name||'').split(', ').slice(1,4).join(', ')}});
+ }
+ return out;
+}
+
 const libraryColors = ['#825620','#6b4792','#086c83','#a53448','#2e683d','#334f90'];
 const savedStorageKey = 'field-atlas.saved-places.v1';
 const maxLayerPlaces = 1500;
@@ -2341,7 +2364,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 $('tripPack').onclick=async()=>{
  const r=routes[ri];if(!r)return;if(!navigator.onLine){notifyMessage('No signal. Do this before you leave.');return}
  $('tripPack').disabled=true;notifyMessage('Saving help and fuel along the route…');
- try{const kinds=cats.filter(c=>['hospital','nurse','pharmacy','police','fuel'].includes(c.id)),res=await findPlaces(kinds,thinPath(r.coords),null);
+ try{const kinds=cats.filter(c=>['hospital','nurse','police','fuel'].includes(c.id)),res=await findPlaces(kinds,thinPath(r.coords),null,notifyMessage);
   if(res.stale)throw Error('The place search is busy. Try again in a minute.');
   const n=k=>res.items.filter(i=>i.cats.some(c=>k.includes(c))).length;notifyMessage('Saved on this phone: '+n(['hospital','nurse'])+' hospitals and clinics, '+n(['fuel'])+' fuel stations, '+n(['police'])+' police.');
  }catch(e){notifyMessage(e.message)}finally{$('tripPack').disabled=false}
@@ -2484,7 +2507,7 @@ async function findAhead(c){
  if(!me){$('findmsg').textContent='Waiting for GPS. Try again in a moment.';return}$('findmsg').textContent='Searching…';
  const n=nav?.joined&&!nav.off&&!nav.arrived?nav:null;let path=[{lat:me.lat,lng:me.lng}];
  if(n){const p=[];for(let i=0;i<n.path.length;i++)if(n.cum[i]>=n.along&&n.cum[i]<=n.along+60000)p.push([n.path[i].lat,n.path[i].lng]);if(p.length>1)path=thinPath([[me.lat,me.lng],...p])}
- const res=await findPlaces([c],path,null);if(token!==findToken)return;
+ const res=await findPlaces([c],path,null,t=>{if(token===findToken)$('findmsg').textContent=t});if(token!==findToken)return;
  let list=res.items.map(i=>({...i,dist:n?(matchRoute(i,n,null,n.along,n.total)?.along??n.along)-n.along:metresBetween(me,i)})).sort((a,b)=>a.dist-b.dist).slice(0,6);
  $('findmsg').textContent=list.length?(res.stale?'From this phone, because there is no connection to the search.':''):res.stale?'No connection, and nothing is stored on this phone near here.':'Nothing mapped '+(n?'in the next 60 km of your route.':'within 12 km.');
  $('findlist').replaceChildren(...list.map(i=>{const r=el('div','contact'),w=el('span');w.append(el('b','',placeName(i,c)),el('small','',(n?'In ':'')+lengthText(i.dist)+(n?(i.off<150?', on the road':', '+lengthText(i.off)+' off the road'):' away, straight line')+(i.hours?'. '+i.hours:'')));r.append(w);if(i.phone)r.append(link('Call','tel:'+i.phone,'btn'));r.append(button('Go',()=>{$('findDialog').close();driveVia(i,placeName(i,c))},'primary'));return r}));
