@@ -1,13 +1,13 @@
 {
-  "name": "Field Atlas · Trip planner",
+  "name": "Field Atlas",
   "short_name": "Field Atlas",
-  "description": "Convoy trip planner with a driving view for the car.",
+  "description": "Trip planner and convoy app with a driving view, for field travel in Rwanda.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f8f8f2",
-  "theme_color": "#183e34",
+  "background_color": "#ffffff",
+  "theme_color": "#00573f",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

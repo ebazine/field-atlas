@@ -1,6 +1,6 @@
 # Field Atlas
 
-Convoy trip planner, served with GitHub Pages at https://ebazine.github.io/field-atlas/
+Trip planner, convoy app and driving view for field travel in Rwanda, served with GitHub Pages at https://ebazine.github.io/field-atlas/
 
 The app uses the Firebase project `field-trip-ce509` (Anonymous sign-in + Realtime Database).
 Its public web configuration is built into `index.html` (`BUILT_IN_CONFIG`), because GitHub Pages
@@ -11,3 +11,20 @@ Maps use OpenStreetMap (no API key): map tiles from tile.openstreetmap.org via L
 (bundled in `leaflet/`, BSD-2 licence), driving routes from OSRM (routing.openstreetmap.de, with
 router.project-osrm.org as a backup), and place lookups from Nominatim and Overpass. These are free
 community services: keep the attribution visible and keep traffic light.
+
+## What is in it
+
+- **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, printed trip sheet, checklist, fuel estimate.
+- **Places**: fuel, care, police, food and more along the route. "Offline" stores care, police and fuel for the trip.
+- **Drive**: turn guidance, find ahead, skip a stop, speed warning, drive log with CSV export.
+- **Convoy** and **Road**: live positions, chat, break vote, road reports.
+
+## Data and storage
+
+Trips, contacts, the drive log and stored places stay in the browser (`localStorage`). A shared trip link carries the trip
+in the part after `#`, which is not sent to the server. The service worker keeps the page itself and up to about 2,500 map
+tiles that have already been viewed. It never downloads tiles ahead of time, because OpenStreetMap's tile policy forbids it.
+When you release a change to `index.html`, raise the number in `cacheName` in `field-atlas-sw.js`.
+
+Third-party files: Leaflet (BSD-2), Overpass font (SIL OFL 1.1, `fonts/LICENSE`), qrcode-generator (MIT). Town positions in the
+suggestions come from GeoNames (CC BY 4.0).
