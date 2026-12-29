@@ -80,7 +80,7 @@ label{display:grid;gap:4px;font-size:15px;font-weight:600}.check{display:flex;al
 /* Convoy and road */
 #groupState{font-size:14px;font-weight:650;padding:5px 12px;border-radius:20px;background:var(--soft)}.in-convoy #groupState{background:var(--sign);color:#fff}
 .rowbtn{width:100%;justify-content:flex-start;text-align:left;gap:14px;min-height:62px;padding:8px 14px}.rowbtn b,.rowbtn small{display:block}#shareGps{min-height:52px;background:var(--yellow);border-color:var(--yellow);color:#1b2422}
-.convoycars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0}.convoycar{border:1px solid var(--line);border-top:7px solid var(--paint);border-radius:8px;padding:10px 12px}.convoycar small,.convoycar b{display:block}.stopSignal{background:var(--yellow);color:#1b2422;border-radius:6px;padding:4px 8px;margin:4px 0;font-weight:650}#groupGoal{margin-top:12px;font-weight:650}#groupGoal:empty{display:none}
+.convoycars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0}.convoycar{border:1px solid var(--line);border-top:7px solid var(--paint);border-radius:8px;padding:10px 12px}.convoycar small,.convoycar b{display:block}.convoycar .linkbtn{display:flex;min-height:40px;align-items:center}.stopSignal{background:var(--yellow);color:#1b2422;border-radius:6px;padding:4px 8px;margin:4px 0;font-weight:650}#groupGoal{margin-top:12px;font-weight:650}#groupGoal:empty{display:none}
 #spacingStatus>small{display:block}.gapRow{padding:3px 0;font-size:15px}.gapWarn{font-weight:750;color:var(--note)}.minor{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}#spacingFields{border:0;padding:0;margin:0;min-width:0}
 .roadCard .heading{display:flex;align-items:center;gap:12px}.roadCard .heading b{flex:1;font-size:17px}.roadCard>small{display:block}.art{display:block;flex:none}
 .picgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}.picgrid button{flex-direction:column;gap:6px;min-height:100px;padding:8px 4px;font-size:15px;border:2px solid var(--k,var(--line));background:#fff;color:#1b2422}.picgrid button[aria-pressed=true]{background:#fff0c2;border-width:4px}.picgrid .icon{width:34px;height:34px;color:var(--k)}#findgrid button{min-height:80px}#roadKind{display:none}
@@ -102,7 +102,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 
 /* Alerts */
 #convoyToast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(var(--tabs) + var(--safe-b) + 12px);max-width:460px;margin:auto;background:#1b2422;color:#fff;border-radius:10px;padding:13px 16px;font-weight:600;box-shadow:0 4px 20px #0007;border:1px solid #ffffff40}#convoyToast button{float:right;margin:-4px -6px -4px 12px;background:#fff;color:#1b2422}
-#alertstack{position:fixed;z-index:25;top:calc(10px + var(--safe-t));left:12px;right:12px;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}#alertstack>*{pointer-events:auto}
+#alertstack{position:fixed;z-index:25;top:calc(66px + var(--safe-t));left:12px;right:12px;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}#alertstack>*{pointer-events:auto}
 #drivehazard,#arriveCard,.breaktop{display:flex;align-items:center;gap:12px}#drivehazard,#arriveCard,#breakCard{border-radius:14px;padding:10px 12px;box-shadow:0 4px 20px #0006}#drivehazard{background:var(--hazard,#a33b39);color:#fff;border:2px solid #fff}#arriveCard,#breakCard{background:#fff;color:#1b2422;border:3px solid #1f7a48}#breakCard{border-color:#1b2422}#alertstack .words{flex:1;min-width:0;overflow-wrap:anywhere}#alertstack b{display:block;font-size:20px;line-height:1.2}#alertstack small{font-size:15px;color:#46554f}#drivehazard small{color:#fff}#hazardpic{background:#fff;border-radius:12px;padding:5px;flex:none}
 #alertstack .shut{flex:none;width:46px;min-height:46px;padding:0;font-size:22px;border:0;background:#0002;color:inherit;align-self:flex-start}#breakvotes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#breakyes,#breakno{min-height:58px;font-size:20px;font-weight:800;color:#fff;border:3px solid transparent;background:#1f7a48}#breakno{background:#b3362b}#breakvotes [aria-pressed=true]{border-color:var(--yellow);box-shadow:0 0 0 2px #1b2422}.breakfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}#breakend{border:0;background:none;color:#8a2a20;text-decoration:underline;font-size:15px;padding:4px 8px}
 
@@ -138,6 +138,23 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 .drive-mode #driveTurns:not([hidden]){display:flex!important;position:absolute;z-index:6;left:10px;top:10px;min-height:50px;padding:6px 16px 6px 12px;background:#0f1614e6;color:#fff;border:1.500px solid #ffffff66;border-radius:12px;font-size:17px;font-weight:750}.drive-mode #navbox{cursor:pointer}
 #turnsDialog .move .what b{font-size:19px;font-weight:700}#turnsDialog .move .when{font-size:19px;font-weight:800}#turnsDialog .move .tile{width:52px;height:52px}#turnsDialog .gap{margin-left:25px;font-size:16px}#turnsDialog .now .move{background:var(--soft);padding:8px;margin:0 -8px;width:calc(100% + 16px)}
 
+/* Control room */
+.has-desk #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.has-desk #tabs button{font-size:12px}#controlTab{position:relative}#controlTab.alarm{background:var(--red);color:#fff}#controlTab[data-count]::after{content:attr(data-count);position:absolute;top:3px;left:calc(50% + 6px);min-width:19px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;line-height:19px;box-shadow:0 0 0 2px var(--bg)}
+.controlling:not(.drive-mode) .leaflet-overlay-pane,.controlling:not(.drive-mode) .leaflet-marker-pane{display:none}
+#deskIntro .note{padding-left:20px}#deskIntro p{margin-bottom:8px}#deskState{font-size:15px;color:var(--muted);text-align:right}#deskAlerts h2,#deskFeed h2{margin:20px 0 6px}
+.deskcar{width:100%;min-height:56px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 10px;margin:6px 0 0;border:1px solid var(--line);border-radius:10px;text-align:left;font-weight:400}.deskcar .paint{flex:none;width:14px;height:36px;border-radius:5px;background:var(--paint);box-shadow:0 0 0 1px #0003}.deskcar .what{flex:1;min-width:0}.deskcar .what b,.deskcar .what small{display:block;line-height:1.25;overflow-wrap:anywhere}.deskcar .what b{font-size:17px;font-weight:700}.deskcar .seen{flex:none;font-size:14px;color:var(--muted)}
+.deskcar.emerg,.deskstatus.emerg{background:var(--red);border-color:var(--red);color:#fff}.deskcar.emerg small,.deskcar.emerg .seen{color:#fff}.deskcar.bad,.deskstatus.bad{background:#ffe1dc;border-color:#c4261d;color:#1b2422}.deskcar.care,.deskstatus.care{background:#fff0c2;border-color:#b98700;color:#1b2422}.deskcar.bad small,.deskcar.bad .seen,.deskcar.care small,.deskcar.care .seen{color:#3f3a35}
+[data-theme=dark] .deskcar.bad,[data-theme=dark] .deskstatus.bad{background:#4a201b;color:#fff}[data-theme=dark] .deskcar.care,[data-theme=dark] .deskstatus.care{background:#443509;color:#fff}[data-theme=dark] :is(.deskcar.bad,.deskcar.care) :is(small,.seen){color:#f0e6df}
+.deskalert{margin-bottom:14px}.deskalert .actions,.deskroom .actions{margin-top:8px}.deskroom .actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:6px}.deskroom .actions button{padding:8px 6px;font-size:15px}.deskstatus{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;font-weight:700;margin:4px 0 12px}
+.deskfacts{margin:14px 0 0}.deskfacts div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.deskfacts dt{color:var(--muted);font-size:15px}.deskfacts dd{margin:0;overflow-wrap:anywhere}
+.feedrow{border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}.feedrow small{display:block}.feedrow .tally{font-weight:700;color:var(--link)}.feedrow .linkbtn{min-height:36px;padding:2px 0}.feedrow.emerg{border-left:6px solid var(--red);padding-left:10px}
+#watchers{font-size:15px;margin:12px 0}#watchers:empty{display:none}#watchers p{margin:2px 0}#watchers .linkbtn{display:inline;min-height:0;padding:0}#sosConvoyBox{margin-top:12px}#sosConvoy{min-height:58px;font-size:18px;font-weight:800}
+.deskmark{background:none;border:0}.deskpin{position:absolute;transform:translate(-20px,-20px);display:flex;align-items:center;white-space:nowrap;cursor:pointer}.deskpin .icon{box-sizing:border-box;width:40px;height:40px;padding:8px;border-radius:50%;background:var(--paint);color:#fff;border:3px solid #fff;box-shadow:0 1px 6px #0007}.deskpin span{margin-left:-4px;padding:3px 9px 3px 10px;border-radius:0 8px 8px 0;background:#fff;color:#1b2422;font:700 14px/1.2 Overpass,sans-serif;box-shadow:0 1px 6px #0005}
+.deskpin.care .icon{border-color:#ffc72c}.deskpin.care span{background:#ffc72c}.deskpin.bad{opacity:.95}.deskpin.bad .icon{border-color:#c4261d}.deskpin.bad span{background:#ffe1dc}.deskpin.emerg .icon,.deskpin.emerg span{background:var(--red);color:#fff}.deskpin.emerg .icon{animation:sosring 1.2s infinite}.deskpin.picked .icon{outline:4px solid #2b7de9}@keyframes sosring{from{box-shadow:0 0 0 0 #c4261dcc}to{box-shadow:0 0 0 24px #c4261d00}}
+.deskgoal{background:none;border:0}.deskgoal svg{width:30px;height:30px;fill:#1b2422;stroke:#fff;stroke-width:1.500;stroke-linejoin:round}
+#controlCard{background:#fff;color:#1b2422;border:3px solid #1b2422;border-radius:14px;padding:10px 12px;box-shadow:0 4px 20px #0006}#controlCard.alarm{background:var(--red);border-color:#fff;color:#fff}#controlCard.alarm small{color:#fff}#controlpic{flex:none;width:52px;height:52px;border-radius:10px;background:#1b2422;color:#fff;padding:10px;align-self:flex-start}#controlpic .icon{width:32px;height:32px}#controlCard.alarm #controlpic{background:#fff;color:var(--red)}#controltext{font-size:17px!important;line-height:1.3}
+#controlbuttons{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}#controlbuttons:empty,#controlmore:empty{display:none}#controlbuttons button{min-height:58px;font-size:19px;font-weight:800;background:#fff;color:#1b2422;border:2px solid #1b2422}#controlbuttons .yes{background:#1f7a48;border-color:#1f7a48;color:#fff}#controlbuttons .help{background:var(--red);border-color:var(--red);color:#fff}#controlmore{display:block;margin-top:6px}
+
 /* The security sheet: two A4 pages, the same on screen and on paper. Sizes follow --s, which shrinks a page that is too full. */
 #printsheet{display:none}#printsheet.open,#printsheet.measure{display:block;position:fixed;inset:0;z-index:40;overflow:auto;background:#5d6965}#printsheet.measure{visibility:hidden;z-index:-1}.sheetbar{position:sticky;top:0;left:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--bg);padding:calc(8px + var(--safe-t)) 10px 8px;border-bottom:1px solid var(--line)}#sheetHint{flex:1 1 100%;text-align:center;font-size:15px;color:var(--note)}#sheetHint:empty{display:none}
 #sheetpaper{zoom:var(--fit,1);width:210mm;margin:16px auto;color:#111;color-scheme:light;font-size:13px}.paper{background:#fff;padding:14mm 12mm 12mm;margin-bottom:16px}
@@ -162,7 +179,9 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  #tabs{top:0;right:auto;height:auto;width:calc(var(--rail) + env(safe-area-inset-left));grid-template-columns:1fr;grid-auto-rows:minmax(0,72px);align-content:center;gap:6px;padding:72px 8px 72px calc(8px + env(safe-area-inset-left));border:0;border-right:1px solid var(--line)}#tabs button{min-height:0}
  #panel{top:0;bottom:0;right:auto;left:calc(var(--rail) + env(safe-area-inset-left));width:var(--pw);height:auto!important;border-radius:0;box-shadow:none;border-right:1px solid var(--line);z-index:7}#grip{display:none}#views{padding:16px 18px 30px;overflow-y:auto!important}
  #turncard{bottom:26px}.leaflet-bottom{bottom:0}#topbar::before{display:none}#topbar{left:calc(var(--rail) + var(--pw) + env(safe-area-inset-left) + 12px);right:12px;top:12px}#maptools{top:66px;right:12px}.wideonly{display:inline-flex}#convoyToast{bottom:18px;left:calc(var(--rail) + var(--pw))}
+ .has-desk #tabs{grid-template-columns:1fr}.controlling #tabs button{font-size:13px}
 }
+@media (min-width:1200px){.controlling{--pw:480px!important}}
 @media (orientation:landscape) and (max-height:560px){
  #turncard{padding:6px 10px 8px;max-width:400px}#turncardnext{display:none}.turnnav{margin-top:4px}.turnnav button{min-height:44px}
  #app{--rail:76px}#tabs{padding-top:4px;padding-bottom:4px;grid-auto-rows:minmax(0,1fr);align-content:stretch}#tabs button{font-size:12px;gap:0}#tabs .icon{width:22px;height:22px}#maptools .wideonly{display:none}
@@ -171,7 +190,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  #navbox{padding:10px 14px}.navmain{min-height:50px;gap:10px}#navlane{font-size:15px;margin-top:6px;gap:8px}.lanes>span{width:28px;height:32px;padding:1px 3px}#navnext{font-size:15px;margin-top:6px;padding-top:6px}#navnextarrow{width:22px;height:22px}#navnexttext{-webkit-line-clamp:1}#navarrow{width:48px;height:48px}#navdist{font-size:28px}#navtext{font-size:18px}.drivespeed b{font-size:34px}.drivespeed{min-width:60px}#driveroute{font-size:19px}#drivepins{font-size:15px}.drivefacts{gap:8px;padding-bottom:6px}.drive-bottom .actions{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);gap:6px}.drive-bottom .actions:has(#driveChat:not([hidden])){grid-template-columns:repeat(3,1fr)}.drive-bottom .actions button{min-height:52px;font-size:14px;gap:1px;padding:4px 2px}.drive-bottom .icon{width:22px;height:22px}
  .drive-mode #drivetools{flex-direction:row}#drivetools button{width:50px;height:50px}.drive-mode #recenter,.drive-mode #drivenet{bottom:74px}.drive-mode #convoyToast{bottom:74px;left:auto;right:12px;width:min(50vw,420px);margin:0}.picgrid{grid-template-columns:repeat(5,1fr)}.picgrid button{min-height:84px;font-size:14px}.picgrid .art{width:42px;height:42px}#quickRoad,#breakDialog,#findDialog{width:min(760px,100%)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @page{size:A4;margin:12mm 12mm 10mm}
 @media print{html,body{height:auto;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#app,dialog,#alertstack,#convoyToast,.sheetbar{display:none!important}#printsheet.open{display:block;position:static;overflow:visible;background:none}#sheetpaper{zoom:1;width:186mm;margin:0 auto}.paper{padding:0;margin:0;break-inside:avoid}.paper+.paper{break-before:page}}
 </style></head>
@@ -240,7 +259,19 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  <div class="pairbtn"><button id="retryRoom" class="primary" hidden>Reconnect</button></div>
  <div class="iconrow big"><button id="groupChat"><span data-icon="chat"></span><i id="groupChatLabel">Chat</i></button><button type="button" id="groupBreak"><span data-icon="cafe"></span>Vote on a break</button><button id="groupStops"><span data-icon="pin"></span>Stops</button></div>
  <div id="groupTools" hidden><button id="shareGps" class="wide">Share my GPS</button><p id="groupGoal"></p><div id="cars" class="convoycars"></div><div id="spacingStatus"></div><small id="voiceStatus" role="status"></small></div>
- <div class="actions minor"><button id="inviteRoom" hidden>Invite cars</button><button id="groupDest" hidden>Group destination</button><button id="spacingOpen">Convoy spacing</button><button id="leaveRoom" class="danger" hidden>Leave convoy</button><button id="endRoom" class="danger" hidden>End convoy</button><button id="forgetRoom" class="danger" hidden>Forget offline convoy</button></div></div>
+ <div id="watchers"></div>
+ <div class="actions minor"><button id="inviteRoom" hidden>Invite cars</button><button type="button" id="shareControl" hidden>Share with control room</button><button id="groupDest" hidden>Group destination</button><button id="spacingOpen">Convoy spacing</button><button id="leaveRoom" class="danger" hidden>Leave convoy</button><button id="endRoom" class="danger" hidden>End convoy</button><button id="forgetRoom" class="danger" hidden>Forget offline convoy</button></div>
+ <button type="button" id="deskOpen" class="rowbtn"><span data-icon="shield"></span><span><b>Control room</b><small>For a security officer or manager: follow several convoys and reach every car</small></span></button></div>
+</section>
+
+<section class="view" id="view-control" aria-labelledby="h-control" hidden>
+ <div class="viewhead"><h1 id="h-control">Control room</h1><span id="deskState" role="status"></span></div>
+ <div id="deskIntro"><p>For a security officer or manager. See every car in several convoys on one map, get an alert when one sends an SOS or goes silent, and message all of them at once.</p><ul class="note"><li>You follow a convoy with the same invitation its cars use.</li><li>Drivers can see that a control room follows them, and who it is.</li><li>A car shows its position only while “Share my GPS” is on and Field Atlas is open.</li></ul><button type="button" id="deskStart" class="primary wide">Set up the control room</button></div>
+ <div id="deskBody" hidden>
+  <div class="iconrow"><button type="button" id="deskAll"><span data-icon="chat"></span>Message all</button><button type="button" id="deskAsk"><span data-icon="clock"></span>Check in all</button><button type="button" id="deskAdd"><span data-icon="plus"></span>Add convoy</button><button type="button" id="deskLogOpen"><span data-icon="log"></span>Log</button></div>
+  <div id="deskAlerts" aria-live="polite"></div><div id="deskRooms"></div><div id="deskFeed"></div>
+  <div class="actions minor"><button type="button" id="deskShare">Share with a colleague</button><button type="button" id="deskSettings">Alert settings</button><button type="button" id="deskClose" class="danger">Close control room</button></div>
+ </div>
 </section>
 
 <section class="view" id="view-road" aria-labelledby="h-road" hidden>
@@ -251,7 +282,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 </section>
 </div></main>
 
-<nav id="tabs" aria-label="Sections"><button type="button" data-view="trip"><span data-icon="route"></span>Trip</button><button type="button" data-view="places"><span data-icon="pin"></span>Places</button><button type="button" id="phoneDrive" class="drivebtn"><span data-icon="wheel"></span>Drive</button><button type="button" data-view="convoy"><span data-icon="convoy"></span><i id="convoyTabLabel">Convoy</i></button><button type="button" data-view="road"><span data-icon="warn"></span>Road</button></nav>
+<nav id="tabs" aria-label="Sections"><button type="button" data-view="trip"><span data-icon="route"></span>Trip</button><button type="button" data-view="places"><span data-icon="pin"></span>Places</button><button type="button" id="phoneDrive" class="drivebtn"><span data-icon="wheel"></span>Drive</button><button type="button" data-view="convoy"><span data-icon="convoy"></span><i id="convoyTabLabel">Convoy</i></button><button type="button" data-view="road"><span data-icon="warn"></span>Road</button><button type="button" data-view="control" id="controlTab" hidden><span data-icon="shield"></span><i id="controlTabLabel">Control</i></button></nav>
 </div>
 <div id="printsheet" role="dialog" aria-label="Field trip security sheet"><div class="sheetbar"><button type="button" id="sheetClose">Close</button><button type="button" id="sheetEdit">Edit</button><button type="button" id="sheetPrint" class="primary"><span data-icon="print"></span>Print or save as PDF</button><p id="sheetHint" role="status"></p></div><div id="sheetpaper"></div></div>
 <dialog id="sheetDialog" aria-labelledby="shh"><div class="heading"><h2 id="shh">Field trip security sheet</h2><button data-close>Close</button></div><p class="note">Two pages. Fill in what you know. Empty fields print as blank lines to complete by hand. What you type stays on this phone.</p>
@@ -263,7 +294,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <div class="sheetgo"><p id="shMsg" class="notice" role="status"></p><button id="shGo" class="primary wide">Create the sheet</button></div><button type="button" class="linkbtn" id="shClear">Clear the form</button></form></dialog>
 
 <dialog id="menu" aria-labelledby="menuh"><div class="heading"><h2 id="menuh">Field Atlas</h2><button data-close>Close</button></div>
- <div class="menulist"><button type="button" id="mTrips"><span data-icon="folder"></span>My trips</button><button type="button" id="mLog"><span data-icon="log"></span>Drive log</button><button type="button" id="mContacts"><span data-icon="phone"></span>Emergency contacts</button><button type="button" id="guide"><span data-icon="book"></span>Field guide</button><button type="button" id="connect"><span data-icon="layers"></span>About the map</button></div>
+ <div class="menulist"><button type="button" id="mTrips"><span data-icon="folder"></span>My trips</button><button type="button" id="mControl"><span data-icon="shield"></span>Control room</button><button type="button" id="mLog"><span data-icon="log"></span>Drive log</button><button type="button" id="mContacts"><span data-icon="phone"></span>Emergency contacts</button><button type="button" id="guide"><span data-icon="book"></span>Field guide</button><button type="button" id="connect"><span data-icon="layers"></span>About the map</button></div>
  <h3>Display and voice</h3>
  <div class="pair"><label>Colours<select id="setTheme"><option value="auto">Automatic, dark at night</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label><label>Speed warning<select id="setSpeed"><option value="0">Off</option><option value="40">Above 40 km/h</option><option value="60">Above 60 km/h</option><option value="80">Above 80 km/h</option><option value="100">Above 100 km/h</option></select></label></div>
  <h3>Offline</h3>
@@ -288,7 +319,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <label class="check"><input type="checkbox" id="gapVoice">Spoken warning in every car</label>
 </fieldset><p class="note" id="gapExplanation"></p><p class="note">Distances are straight-line separations. A GPS report becomes overdue one reporting interval plus 15 seconds after the last fix. Each car turns on Share my GPS before departure.</p>
 <div class="actions"><button class="primary" id="gapSave">Save convoy rules</button><button type="button" id="gapTest">Test voice on this device</button></div><p role="status" id="gapError"></p></form></dialog>
-<dialog id="carDialog"><div class="heading"><h2>My car</h2><button data-close aria-label="Close">Close</button></div><form id="carForm"><div class="cargrid"><label>Car name<input id="cName" maxlength="45" required placeholder="e.g. Kivu One"></label><label>Brand and model<input id="cMake" maxlength="65" required placeholder="e.g. Toyota RAV4"></label><label>Driver<input id="cDriver" maxlength="60" required></label><label>Map color<input id="cColor" type="color" value="#24705d"></label></div><label>Passengers (optional)<input id="cPeople" maxlength="180" placeholder="Names or nicknames, separated by commas"></label><label>Destination for this car<input id="cDest" maxlength="140" placeholder="Leave blank to follow the group"></label><label>Destination pin (latitude, longitude)<input id="cCoord" placeholder="-1.94, 30.06"></label><button type="button" id="useCarTrip">Use itinerary destination</button><p class="note">Joining shares these details with the convoy. GPS sharing has a separate on/off switch.</p><p id="carErr" role="status"></p><button class="primary">Save car</button></form></dialog>
+<dialog id="carDialog"><div class="heading"><h2>My car</h2><button data-close aria-label="Close">Close</button></div><form id="carForm"><div class="cargrid"><label>Car name<input id="cName" maxlength="45" required placeholder="e.g. Kivu One"></label><label>Brand and model<input id="cMake" maxlength="65" required placeholder="e.g. Toyota RAV4"></label><label>Driver<input id="cDriver" maxlength="60" required></label><label>Driver’s phone (optional)<input id="cPhone" type="tel" maxlength="20" placeholder="+250 788 123 456"></label><label>Map color<input id="cColor" type="color" value="#24705d"></label></div><label>Passengers (optional)<input id="cPeople" maxlength="180" placeholder="Names or nicknames, separated by commas"></label><label>Destination for this car<input id="cDest" maxlength="140" placeholder="Leave blank to follow the group"></label><label>Destination pin (latitude, longitude)<input id="cCoord" placeholder="-1.94, 30.06"></label><button type="button" id="useCarTrip">Use itinerary destination</button><p class="note">Joining shares these details with the convoy. GPS sharing has a separate on/off switch.</p><p id="carErr" role="status"></p><button class="primary">Save car</button></form></dialog>
 <dialog id="cloudDialog"><div class="heading"><h2>Firebase setup</h2><button data-close>Close</button></div><p>Use the supplied hosting package for your new project. Enable Anonymous sign-in, create a Realtime Database and deploy the included rules. Firebase Hosting supplies the web configuration automatically, or paste your project's public web configuration here.</p><label>Firebase web config (JSON)<textarea id="fbConfig" rows="6" placeholder='{"apiKey":"…","projectId":"…","databaseURL":"https://…","appId":"…"}'></textarea></label><p id="configMsg" role="status"></p><button class="primary" id="saveConfig">Save configuration</button></dialog>
 <dialog id="roomDialog"><div class="heading"><h2 id="roomTitle">Join convoy</h2><button data-close>Close</button></div><p id="roomHint"></p><label id="roomLabel">Invitation code or link<input id="roomInput" maxlength="1600" autocomplete="off" spellcheck="false"></label><p id="roomErr" role="status"></p><div class="actions"><button id="roomAccept" class="primary">Join</button><button type="button" id="roomShare" hidden>Share</button></div><div id="roomQr" class="qr"></div></dialog>
 <dialog id="goalDialog"><div class="heading"><h2>Group destination</h2><button data-close>Close</button></div><label>Destination name<input id="goalName" maxlength="140"></label><label>Map pin (latitude, longitude)<input id="goalCoord" placeholder="-1.94, 30.06"></label><button id="useGoalTrip">Use itinerary destination</button><p class="note">Cars with their own destination keep their individual pin.</p><p id="goalErr" role="status"></p><button id="saveGoal" class="primary">Share destination</button></dialog>
@@ -318,6 +349,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <dialog id="emergency" aria-labelledby="sosh"><div class="heading"><h2 id="sosh">Emergency help</h2><button data-close>Close</button></div>
  <div class="soscalls"><a class="btn sosbtn" href="tel:912"><b>912</b>Ambulance</a><a class="btn sosbtn" href="tel:112"><b>112</b>Emergency</a></div>
  <p class="note">Numbers for Rwanda. Elsewhere, use the local emergency number. <a href="https://www.gov.rw/emergency" rel="noopener" target="_blank">Rwanda emergency directory</a></p>
+ <div id="sosConvoyBox" hidden><button type="button" id="sosConvoy" class="wide sosbtn"></button><p id="sosConvoyState" class="note" role="status"></p></div>
  <div id="sosContacts"></div>
  <h3>Where you are</h3><p id="gpsmsg" class="emcoords" role="status"></p><p id="sosNear" class="note"></p>
  <div class="actions"><button type="button" id="gpshelp"><span data-icon="loc"></span>Get my position</button><button type="button" id="sosShare" disabled>Send my position</button><button type="button" id="sosCopy" disabled>Copy</button></div>
@@ -329,7 +361,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <h3>Find places</h3><p>Pick a kind of place to list what is mapped within about 2 km of your route, in the order you will pass it. OpenStreetMap is made by volunteers, so call ahead before you rely on a clinic, fuel station or charger.</p>
 <h3>Turn by turn</h3><p>A planned trip lists every turn to the destination, with the distance and time of each. Tap one, or “Step through on the map”, to see it on the map. “2nd road on the right” counts only roads that are on the map since the turn before, so small tracks can be missing: trust the distance first.</p><h3>Driving view</h3><p>You get the next turn on screen and by voice, the turn after it, and which lane to use. Tap the sign, or “turns left” on the map, for every turn still ahead with its distance. Lane arrows appear where the map holds the painted lanes. Elsewhere you get a general reminder such as “Keep right”: signs and road markings always come first. You also get your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
 <h3>Convoy</h3><p>Create a convoy and share the invitation or its QR code. Cars see each other when “Share my GPS” is on. A new road report warns every car that has not passed that place. When a car reaches a planned stop or the destination, the others are told.</p>
-<h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a two-page document to print or save as PDF for a security clearance. It holds the route on a map with backup roads, daylight and weather, up to three hospitals or doctors, police and fuel stations, your partners and local contacts, risks and space for a decision. The QR code on it opens the route with directions. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
+<h3>Control room</h3><p>A security officer or manager can follow several convoys at once. Open “Control room” in the menu, enter who you are, and add each convoy with its invitation link. The list shows cars that need attention first: an SOS, no contact, a missed check-in or a long unplanned stop. Tap a car to see where it is, call the driver or send a message. A message to one car pops up only there, but the whole convoy can read it. In the car, an answer takes one tap.</p><p>Keep the control room open on screen: alerts and automatic check-ins stop when it is closed. A silent car can also mean no signal, a locked phone or a closed app, so call before you act. Anyone with the invitation can open a control room for that convoy, so share it only with people you trust.</p><h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a two-page document to print or save as PDF for a security clearance. It holds the route on a map with backup roads, daylight and weather, up to three hospitals or doctors, police and fuel stations, your partners and local contacts, risks and space for a decision. The QR code on it opens the route with directions. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
 <div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div></dialog>
 <dialog id="importdialog">
   <div class="heading"><h2>Import saved lists</h2><button class="close" aria-label="Close" data-close>Close</button></div>
@@ -354,8 +386,17 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
   <input id="manualpin" autocomplete="off" placeholder="-1.9441, 30.0619">
   <div class="actions review-actions"><button id="savepin">Use these coordinates</button></div>
 </dialog>
-<div id="alertstack"><div id="drivehazard" role="alert" hidden><span id="hazardpic"></span><div class="words"><b id="hazardtitle"></b><small id="hazardnote"></small></div><button type="button" class="shut" id="hazardclose" aria-label="Dismiss warning">×</button></div><div id="arriveCard" role="status" hidden><span id="arrivepic"></span><div class="words"><b id="arrivetitle"></b><small id="arrivenote"></small></div><button type="button" class="shut" id="arrivehide" aria-label="Dismiss">×</button></div><section id="breakCard" aria-label="Break vote" hidden><div class="breaktop"><span id="breakpic"></span><div class="words"><b id="breaktitle"></b><small id="breaknote"></small></div><button type="button" class="shut" id="breakhide" aria-label="Hide vote">×</button></div><div id="breakvotes"><button type="button" id="breakyes">Yes</button><button type="button" id="breakno">No</button></div><div class="breakfoot"><small id="breakwait"></small><button type="button" id="breakend">End vote</button></div></section></div>
-<div id="convoyToast" hidden role="status"></div><script src="leaflet/leaflet.js"></script><script>
+<div id="alertstack"><div id="controlCard" role="alert" hidden><div class="breaktop"><span id="controlpic" aria-hidden="true"></span><div class="words"><b id="controltitle"></b><small id="controltext"></small></div><button type="button" class="shut" id="controlhide" aria-label="Hide this message">×</button></div><div id="controlbuttons"></div><small id="controlmore"></small></div><div id="drivehazard" role="alert" hidden><span id="hazardpic"></span><div class="words"><b id="hazardtitle"></b><small id="hazardnote"></small></div><button type="button" class="shut" id="hazardclose" aria-label="Dismiss warning">×</button></div><div id="arriveCard" role="status" hidden><span id="arrivepic"></span><div class="words"><b id="arrivetitle"></b><small id="arrivenote"></small></div><button type="button" class="shut" id="arrivehide" aria-label="Dismiss">×</button></div><section id="breakCard" aria-label="Break vote" hidden><div class="breaktop"><span id="breakpic"></span><div class="words"><b id="breaktitle"></b><small id="breaknote"></small></div><button type="button" class="shut" id="breakhide" aria-label="Hide vote">×</button></div><div id="breakvotes"><button type="button" id="breakyes">Yes</button><button type="button" id="breakno">No</button></div><div class="breakfoot"><small id="breakwait"></small><button type="button" id="breakend">End vote</button></div></section></div>
+<div id="convoyToast" hidden role="status"></div><dialog id="deskSetupDialog" aria-labelledby="deskSetupH"><div class="heading"><h2 id="deskSetupH">Who runs the control room?</h2><button data-close>Close</button></div><form id="deskSetupForm"><label>Your name<input id="deskWho" maxlength="60" required autocomplete="name"></label><label>Role<input id="deskRole" maxlength="45" required list="deskRoles"></label><datalist id="deskRoles"><option value="Security officer"><option value="Manager"><option value="Duty officer"></datalist><p class="note">The drivers see this name and role.</p><p id="deskSetupState" role="status"></p><button class="primary">Continue</button></form></dialog>
+<dialog id="deskAddDialog" aria-labelledby="deskAddH"><div class="heading"><h2 id="deskAddH">Add a convoy</h2><button data-close>Close</button></div><label>Follow with an invitation<textarea id="deskAddText" rows="3" spellcheck="false" placeholder="Paste one or more convoy links or codes"></textarea></label><button type="button" id="deskAddGo" class="primary wide">Follow</button><h3>Or create one here</h3><label>Name or destination<input id="deskNewName" maxlength="140" placeholder="e.g. Kayonza field visit"></label><button type="button" id="deskNewGo" class="wide">Create and invite cars</button><p class="note">You become the host. A convoy lasts seven days.</p><p id="deskAddState" role="status"></p></dialog>
+<dialog id="deskMsgDialog" aria-labelledby="deskMsgH"><div class="heading"><h2 id="deskMsgH">Send a message</h2><button data-close>Close</button></div><label>To<select id="deskTo"></select></label><div id="deskQuick" class="actions"><button type="button">Stop at the next safe place and wait</button><button type="button">Call me when you have stopped</button><button type="button">Turn back to the last town</button><button type="button">Close up, keep the cars together</button><button type="button">Continue as planned</button></div><label>Message<textarea id="deskText" rows="3" maxlength="280"></textarea></label><label class="check"><input type="checkbox" id="deskUrgent">Urgent: ask each car to confirm</label><p class="note" id="deskMsgNote"></p><p id="deskMsgState" role="status"></p><button type="button" id="deskSend" class="primary">Send</button></dialog>
+<dialog id="deskCarDialog" aria-labelledby="deskCarName"><div class="heading"><h2 id="deskCarName"></h2><button data-close>Close</button></div><p id="deskCarStatus" class="deskstatus" role="status"></p><div id="deskCarActs" class="actions"></div><dl id="deskCarFacts" class="deskfacts"></dl><div id="deskCarCare"></div><div id="deskCarSaid"></div></dialog>
+<dialog id="meetDialog" aria-labelledby="meetH"><div class="heading"><h2 id="meetH">Send a meeting point</h2><button data-close>Close</button></div><label>Convoy<select id="meetTo"></select></label><label>Place<input id="meetName" maxlength="90" placeholder="e.g. Rwamagana police station"></label><button type="button" id="meetFind">Find its position</button><label>Position (latitude, longitude)<input id="meetPin" placeholder="-1.94870, 30.43470"></label><label>Note (optional)<input id="meetNote" maxlength="180"></label><p class="note">Every car gets an urgent message, and can add the place to its route under Stops. You can also press and hold the map to pick the spot.</p><p id="meetState" role="status"></p><button type="button" id="meetSend" class="primary">Send to the convoy</button></dialog>
+<dialog id="deskLinkDialog" aria-labelledby="deskLinkTitle"><div class="heading"><h2 id="deskLinkTitle"></h2><button data-close>Close</button></div><p id="deskLinkHint" class="note"></p><label>Link<input id="deskLinkUrl" readonly></label><div class="actions"><button type="button" id="deskLinkShare" class="primary">Share</button><button type="button" id="deskLinkCopy">Copy link</button></div><p id="deskLinkState" role="status"></p><div id="deskQr" class="qr"></div></dialog>
+<dialog id="roomMoreDialog" aria-labelledby="roomMoreTitle"><div class="heading"><h2 id="roomMoreTitle"></h2><button data-close>Close</button></div><p id="roomMoreInfo" class="note"></p><label>Automatic check-in<select id="roomAuto"><option value="0">Off</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option><option value="120">Every 2 hours</option></select></label><p class="note">Asks every car if it is OK. It runs only while this control room is open.</p><div id="roomGoalBox"><h3>Group destination</h3><label>Name<input id="roomGoal" maxlength="140"></label><label>Position (optional)<input id="roomGoalPin" placeholder="-1.94, 30.06"></label><div class="actions"><button type="button" id="roomGoalFind">Find its position</button><button type="button" id="roomGoalSave">Save destination</button></div></div><p id="roomMoreState" role="status"></p><div class="actions"><button type="button" id="roomInvite">Invite cars</button><button type="button" id="roomShow">Show on the map</button><button type="button" id="roomStop" class="danger">Stop following</button><button type="button" id="roomEnd" class="danger">End convoy</button></div></dialog>
+<dialog id="deskSettingsDialog" aria-labelledby="deskSetH"><div class="heading"><h2 id="deskSetH">Alert settings</h2><button data-close>Close</button></div><label>No contact after<select id="deskLost"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label><label>Standing still for<select id="deskStill"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select></label><label>Unanswered check-in after<select id="deskAnswer"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label><label class="check"><input type="checkbox" id="deskDark">Driving in the dark</label><div class="actions"><button type="button" id="deskSound">Test the sound</button><button type="button" id="deskNotify">Notify me when this tab is hidden</button><button type="button" id="deskRename">Change name or role</button></div><p id="deskNoteState" class="note" role="status"></p></dialog>
+<dialog id="deskLogDialog" aria-labelledby="deskLogH"><div class="heading"><h2 id="deskLogH">Control room log</h2><button data-close>Close</button></div><label>Convoy<select id="deskLogRoom"></select></label><div class="actions"><button type="button" id="deskLogCsv">Download as CSV</button><button type="button" id="deskLogClear" class="danger">Delete log</button></div><p class="note" id="deskLogNote"></p><div id="deskLogList"></div></dialog>
+<script src="leaflet/leaflet.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
@@ -371,6 +412,7 @@ const paths={
  folder:'<path d="M3 19V5h6l2 2.500h10V19z"/>',save:'<path d="M6 3h12v18l-6-4.500L6 21z"/>',share:'<path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/>',
  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 20h16"/>',print:'<path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/>',
  search:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',chat:'<path d="M4 4h16v12h-9l-4 4v-4H4z"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',
  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.2M4 12h.2M4 18h.2"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
  log:'<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/>',phone:'<path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/>',
@@ -404,6 +446,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 // Tapping the dimmed area outside a dialog closes it.
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)d.close();}));
 const example=['Kigali','Kayonza, Rwanda','Ruzizi Tented Lodge, Rwanda'];
+const DESK_MARK='Control room';let desks={};
 let movesFor=null,moves=[],moveAt=-1,moveLayers=[],movesAll=false,moveSheet='mid';
 const FEW_MOVES=6;
 let stops=['',''],map=null,line=null,altLines=[],pins=[],routes=[],ri=0,order=[],revision=0,searchRevision=0,routeBusy=false;
@@ -418,6 +461,7 @@ function showView(name,size){
  closeMove(false);
  view=name;for(const v of document.querySelectorAll('.view'))v.hidden=v.id!=='view-'+name;
  for(const b of document.querySelectorAll('#tabs [data-view]')){if(b.dataset.view===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ $('app').classList.toggle('controlling',name==='control');if(convoyReady)drawDesk(),drawDeskMap();
  $('views').scrollTop=0;if(size)setSheet(size);else if(sheet==='low')setSheet('mid');
  drawFinds();
 }
@@ -578,7 +622,7 @@ function enableMap(){
   fitBounds(b,pad){const bb=b instanceof MapBounds?b.b:b;if(!bb||!bb.isValid())return;const top=wide.matches?pad:pad+44;lm.fitBounds(bb,{paddingTopLeft:[pad,top],paddingBottomRight:[Math.max(pad,72),Math.min(pad+sheetCover(),$('gmap').clientHeight-top-60)],maxZoom:16,animate:false})}};
  new ResizeObserver(()=>lm.invalidateSize()).observe($('gmap'));
  lm.on('click',e=>{if(driveActive||picking===null)return;const i=picking;endPick();setSheet('mid');setStop(i,e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6))});
- lm.on('contextmenu',e=>{if(!driveActive)mapMenu(e.latlng)});
+ lm.on('contextmenu',e=>{if(driveActive)return;if(view==='control'&&rooms.size)openMeet(null,e.latlng);else mapMenu(e.latlng)});
  lm.on('dragstart',pauseFollow);
  lm.on('popupopen',e=>{if(driveActive){pauseFollow();setTurn(0);lm.setView(e.popup.getLatLng(),lm.getZoom(),{animate:false})}});
  clean();map.setCenter([-1.95,29.95]);restoreRoute();drawRoads();syncSavedPins(true);syncConvoyMap();
@@ -1570,7 +1614,7 @@ const BUILT_IN_CONFIG={"apiKey":"AIzaSyDIS8JzdKo-uqDA39r8qEpv9pCJlNDUNBk","appId
 let vehicle={...blankCar,...stored('car',{})}, firebaseConfig=stored('config',null), services=null, initializing=null;
 let session=stored('session',null), snapshot=stored('snapshot',null);
 if(!session||snapshot?.room!==session.id||Date.now()-(snapshot?.savedAt||0)>86400000){snapshot=null;persist('snapshot',null);}
-let roster=snapshot?.roster||{},fixes=snapshot?.fixes||{},meta=snapshot?.meta||{},messages=snapshot?.messages||{};
+desks=snapshot?.desks||{};let roster=snapshot?.roster||{},fixes=snapshot?.fixes||{},meta=snapshot?.meta||{},messages=snapshot?.messages||{};
 let uid='',connected=false,subscriptions=[],generation=0,sharing=false,lastPush=0,deviceFix=null;
 let board=false,boardScale=1,roadLines=stored('roads',[]),toastTimer,roomAction='',pending=false,activeRoom=false,markerLayer=[],messageKeys=null;
 let ideas=snapshot?.suggestions||{},ideaFeedError='',stopBusy=false,unreadChat=0;
@@ -1924,7 +1968,7 @@ function breakPart(text){
  if(start){const kind=Object.keys(breakKinds).find(k=>breakKinds[k]===start[1]);return kind?{code,start:kind}:null;}
  return t==='Yes to the break'?{code,vote:true}:t==='No break needed'?{code,vote:false}:t==='Break vote ended'?{code,end:true}:null;
 }
-function plainText(text){return breakPart(text)?text.replace(breakCode,''):text;}
+function plainText(text){return breakPart(text)?text.replace(breakCode,''):ctl(text)?.body??text;}
 function currentBreak(){
  const rows=Object.values(messages).map(m=>({m,p:breakPart(m.text)})).filter(x=>x.p).sort((a,b)=>a.m.time-b.m.time);
  const first=rows.findLast(x=>x.p.start);if(!first)return null;
@@ -2087,16 +2131,18 @@ function subscribeRoads(s,version){
 }
 for(const [id,type] of Object.entries(roadKinds))option($('roadKind'),id,type.label);
 
-function saveSnapshot(){if(session)persist('snapshot',{room:session.id,roster,fixes,meta,messages,suggestions:ideas,roadReports:groupReports,savedAt:Date.now()});}
+function saveSnapshot(){if(session)persist('snapshot',{room:session.id,desks,roster,fixes,meta,messages,suggestions:ideas,roadReports:groupReports,savedAt:Date.now()});}
 function notifyMessage(text,action){$('convoyToast').textContent=text;if(action)$('convoyToast').append(button(action.label,()=>{$('convoyToast').hidden=true;action.run();}));$('convoyToast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('convoyToast').hidden=true,7500);}
 function itineraryGoal(){const name=stops.at(-1).trim(), p=routes[ri]?.legs?.at(-1)?.endLocation;return {name,coord:coordinatePair(name)?name:p?p.lat.toFixed(6)+', '+p.lng.toFixed(6):''};}
-function editCar(){for(const [k,id] of Object.entries({name:'cName',make:'cMake',driver:'cDriver',people:'cPeople',color:'cColor',dest:'cDest',coord:'cCoord'}))$(id).value=vehicle[k]||'';$('carErr').textContent='';openDialog('carDialog');}
+function editCar(){for(const [k,id] of Object.entries({name:'cName',make:'cMake',driver:'cDriver',people:'cPeople',color:'cColor',dest:'cDest',coord:'cCoord'}))$(id).value=vehicle[k]||'';{const m=/^(.*?)\s*\(?(\+?\d[\d -]{6,}\d)\)?$/.exec(vehicle.driver||'');$('cPhone').value=m?m[2]:'';if(m)$('cDriver').value=m[1];}$('carErr').textContent='';openDialog('carDialog');}
 let afterCar='';$('editCar').onclick=()=>{afterCar='';editCar();};$('carDialog').addEventListener('close',()=>{if(!vehicle.name)afterCar='';});
 $('useCarTrip').onclick=()=>{const d=itineraryGoal();$('cDest').value=d.name;$('cCoord').value=d.coord;};
 $('carForm').onsubmit=async e=>{
  e.preventDefault();
  const p={name:$('cName').value.trim(),make:$('cMake').value.trim(),driver:$('cDriver').value.trim(),people:$('cPeople').value.trim(),color:$('cColor').value,dest:$('cDest').value.trim(),coord:$('cCoord').value.trim()};
  if(!p.name||!p.make||!p.driver||(p.coord&&(!coordinatePair(p.coord)||!p.dest))){$('carErr').textContent='Enter a car name, brand and driver. A destination pin also needs a destination name and valid coordinates.';return;}
+ const phone=$('cPhone').value.trim();if(phone&&!/^\+?\d[\d -]{6,}\d$/.test(phone)){$('carErr').textContent='Enter the phone number with digits only, for example +250 788 123 456.';return;}
+ if(phone)p.driver=p.driver.slice(0,59-phone.length)+' '+phone;
  vehicle=p;const saved=persist('car',p),next=afterCar;afterCar='';$('carDialog').close();refreshConvoy();if(next){roomDialog(next);return;}
  if(activeRoom&&connected){try{await services.update(roomRef('cars/'+uid),vehicle);notices('Car updated for the convoy.');}catch(e){notices('Car saved locally. Group update failed: '+e.message);}}
  else notices(saved?'Car saved on this device.':'Car available for this session. Storage is unavailable.');
@@ -2134,7 +2180,7 @@ function roomDialog(action){
 $('roomShare').onclick=()=>sendLink('Field Atlas convoy','Join our convoy',inviteText(),$('roomErr'));$('createRoom').onclick=()=>roomDialog('create');$('joinRoom').onclick=()=>roomDialog('join');$('inviteRoom').onclick=()=>roomDialog('invite');
 function detach(){clearSpacingState();generation++;for(const off of subscriptions)off();subscriptions=[];activeRoom=false;connected=false;messageKeys=null;}
 function discardRoom(){if(session){persist('draft.'+session.id,null);sweepExpired(session.id);}stopSharing(false);detach();for(const id of ['stopsDialog','ideaDialog','chatDialog','breakDialog'])if($(id).open)$(id).close();
- session=null;ideas={};ideaFeedError='';unreadChat=0;roster={};fixes={};meta={};messages={};groupReports={};roadFeedError="";lastRoomFeed="";warnedReports.clear();persist('session',null);persist('snapshot',null);refreshConvoy();}
+ session=null;ideas={};ideaFeedError='';unreadChat=0;roster={};desks={};fixes={};meta={};messages={};groupReports={};roadFeedError="";lastRoomFeed="";warnedReports.clear();persist('session',null);persist('snapshot',null);refreshConvoy();}
 async function enterRoom(id,creating,destination){
  const s=await cloud(),base='convoys/'+id;
  const mRef=s.ref(s.database,base+'/meta'), cRef=s.ref(s.database,base+'/cars/'+uid);
@@ -2150,13 +2196,13 @@ async function enterRoom(id,creating,destination){
  listen(s.ref(s.database,'.info/serverTimeOffset'),v=>{clockOffset=Number(v)||0;});
  listen(s.ref(s.database,'.info/connected'),v=>{connected=!!v;if(!connected)lastPush=0;rescheduleGps(true);refreshConvoy();});
  listen(mRef,v=>{const oldSec=spacingPolicy().reportSec;meta=v||{};spacingReady.meta=true;if(oldSec!==spacingPolicy().reportSec)rescheduleGps();saveSnapshot();refreshConvoy();});
- listen(roomRef('cars'),v=>{roster=v||{};spacingReady.cars=true;saveSnapshot();refreshConvoy();});
+ listen(roomRef('cars'),v=>{roster=splitCars(v);spacingReady.cars=true;saveSnapshot();refreshConvoy();});
  listen(roomRef('fixes'),v=>{fixes=v||{};spacingReady.fixes=true;saveSnapshot();refreshConvoy();});
  subscribeRoads(s,version);subscribeSuggestions(s,version);
  listen(s.query(roomRef('chat'),s.orderByKey(),s.limitToLast(60)),v=>{
    messages=v||{};
-   if(messageKeys)for(const [id,m] of Object.entries(messages)){if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&arrivalPart(m.text))showArrival(m);else if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&!breakPart(m.text)&&!$('chatDialog').open){unreadChat++;notifyMessage((roster[m.from]?.name||'Convoy car')+' · '+m.text);}}
-   messageKeys=new Set(Object.keys(messages));saveSnapshot();renderChat();chatLabels();renderBreak();
+   if(messageKeys)for(const [id,m] of Object.entries(messages)){if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&arrivalPart(m.text))showArrival(m);else if(!messageKeys.has(id)&&m.from!==uid&&m.time>=subscribedAt-3000&&!breakPart(m.text)&&!ctl(m.text)&&!$('chatDialog').open){unreadChat++;notifyMessage(memberName(m.from,'Convoy car')+' · '+m.text);}}
+   messageKeys=new Set(Object.keys(messages));saveSnapshot();renderChat();chatLabels();renderBreak();renderControl();
  });
  refreshConvoy();notices('Joined the convoy. Turn on Share my GPS when you are ready.');
 }
@@ -2187,7 +2233,7 @@ $('shareGps').onclick=()=>{
  sharing=true;$('convoyMsg').textContent='';rescheduleGps(true);refreshConvoy();
 };
 function tooFast(e){return /permission.denied/i.test(e?.code||e?.message||'');}
-async function removeCar(id){const c=roster[id];if(!isHost()||!connected||id===uid||!confirm('Remove '+(c?.name||'this car')+' from the convoy? They will not be able to rejoin with the invitation.'))return;
+async function removeCar(id){const c=roster[id]||desks[id];if(!isHost()||!connected||id===uid||!confirm('Remove '+(c?.name||'this car')+' from the convoy? They will not be able to rejoin with the invitation.'))return;
  try{await services.update(roomRef(''),{['cars/'+id]:null,['fixes/'+id]:null,['banned/'+id]:true});notices('Car removed from the convoy.');}catch(e){notices(e.message);}}
 async function deleteMessage(id){if(!isHost()||!connected||!confirm('Delete this message for everyone?'))return;try{await services.remove(roomRef('chat/'+id));}catch(e){notices(e.message);}}
 function sweepExpired(id){if(id&&services&&meta?.until&&meta.until<=convoyNow())services.remove(services.ref(services.database,'convoys/'+id)).catch(()=>{});}
@@ -2215,7 +2261,7 @@ function renderStops(){
  if(!Object.keys(ideas).length){if(session&&!ideaFeedError)list.append(el('p','note','No places suggested yet.'));return;}
  for(const [id,v] of Object.entries(ideas).sort((a,b)=>b[1].time-a[1].time)){
   const card=el('article','ideaCard'),actions=el('div','actions'),kind=v.kind==='stay'?'Overnight stay':'Trip stop';
-  card.append(el('small','',kind+' · '+(roster[v.from]?.name||'Former member')+' · '+atTime(v.time)),el('h3','',v.name));
+  card.append(el('small','',kind+' · '+memberName(v.from)+' · '+atTime(v.time)),el('h3','',v.name));
   if(v.address)card.append(el('div','',v.address));
   if(v.note)card.append(el('p','',v.note));
   const pin=validPosition(v.lat,v.lng),target=pin?pin.lat+', '+pin.lng:(v.address||v.name);
@@ -2279,7 +2325,7 @@ function chatLabels(){
 }
 function renderChat(){
  const history=$('chatHistory');history.replaceChildren();const ordered=Object.entries(messages).sort((a,b)=>a[1].time-b[1].time);
- for(const [id,m] of ordered){const row=el('p',m.from===(uid||session?.uid)?'mine':'');row.append(el('small','',(roster[m.from]?.name||'Former member')+' · '+atTime(m.time)),document.createTextNode(plainText(m.text)));if(isHost()&&connected){const del=el('button','linkbtn','Delete');del.type='button';del.onclick=()=>deleteMessage(id);row.append(' ',del);}history.append(row);}
+ for(const [id,m] of ordered){const row=el('p',m.from===(uid||session?.uid)?'mine':'');row.append(el('small','',memberName(m.from)+' · '+atTime(m.time)),document.createTextNode(plainText(m.text)));if(isHost()&&connected){const del=el('button','linkbtn','Delete');del.type='button';del.onclick=()=>deleteMessage(id);row.append(' ',del);}history.append(row);}
  if(!ordered.length)history.append(el('small','','No messages yet.'));
  history.scrollTop=history.scrollHeight;
 }
@@ -2309,7 +2355,7 @@ function mapObjects(){
    const f=fixes[id];if(f&&!(id===own&&ownPos))add(validPosition(f.lat,f.lng),car.name+(car.stopping?' · stopping':''),'car',car.color,car.driver+' · fix '+age(f.time),!connected||!freshConvoyFix(f,spacingPolicy(),convoyNow()));
    if(car.dest)add(coordinatePair(car.coord),car.dest,'goal',car.color,car.name+' destination');
  }
- for(const v of Object.values(ideas))add(validPosition(v.lat,v.lng),v.name,'suggestion',v.kind==='stay'?'#734d80':'#9a592a',(v.kind==='stay'?'Overnight stay':'Suggested stop')+' · '+(roster[v.from]?.name||'Former member'));
+ for(const v of Object.values(ideas))add(validPosition(v.lat,v.lng),v.name,'suggestion',v.kind==='stay'?'#734d80':'#9a592a',(v.kind==='stay'?'Overnight stay':'Suggested stop')+' · '+memberName(v.from));
  if(!session&&vehicle.dest)add(coordinatePair(vehicle.coord),vehicle.dest,'goal',vehicle.color,'My destination');
  for(const {r,shared} of roadEntries()){const k=roadKinds[kindOf(r)];add({lat:r.lat,lng:r.lng},k.label,'report',k.color,(shared?'Convoy':'Device')+' report · '+age(r.seen)+(noteOf(r)?' · '+noteOf(r):''));points.at(-1).kind=kindOf(r);}
  if(meta.name)add(coordinatePair(meta.coord),meta.name,'goal','#1e493a','Group destination');
@@ -2338,7 +2384,7 @@ function refreshConvoy(){
    card.append(el('small','','To · '+(c.dest||meta.name||'Undecided')),el('small','',f?((connected&&freshConvoyFix(f,spacingPolicy(),convoyNow()))?'Recent GPS · ':'Last known · ')+age(f.time):'GPS not shared'));const destination=c.dest||meta.name,coord=c.dest?c.coord:meta.coord;
    if(destination)card.append(link('Directions to destination',osmDirURL('',coord||destination),'linkbtn'));if(isHost()&&connected&&id!==uid){const rm=el('button','linkbtn','Remove car');rm.type='button';rm.onclick=()=>removeCar(id);card.append(rm);}box.append(card);
  }
- renderSpacing();renderStops();syncChatControls();chatLabels();refreshRoads();syncConvoyMap();drawBoard();renderBreak();alertNearby();sendArrivals();
+ renderSpacing();renderStops();syncChatControls();chatLabels();refreshRoads();syncConvoyMap();drawBoard();renderBreak();alertNearby();sendArrivals();if(convoyReady)renderControl();
 }
 function allBoardPoints(){
  const all=mapObjects();for(const layer of savedLayers)if(layer.visible)for(const e of layer.entries){const p=entryPoint(e);if(p)all.push({p,name:e.name,color:layer.color,type:'pin'});}
@@ -2502,7 +2548,7 @@ function renderSos(){
 function showSosFix(p,accuracy){sosAt=p;$('gpsmsg').textContent=p.lat.toFixed(5)+', '+p.lng.toFixed(5)+(Number.isFinite(accuracy)?' (within '+Math.round(accuracy)+' m)':'');
  const town=towns.filter(t=>t[1]!==undefined).map(t=>({n:t[0],d:metresBetween(p,{lat:t[1],lng:t[2]}),b:bearingTo({lat:t[1],lng:t[2]},p)})).sort((a,b)=>a.d-b.d)[0];$('sosNear').textContent=town&&town.d<60000?'About '+(town.d/1000).toFixed(town.d<10000?1:0)+' km '+compass(town.b)+' of '+town.n+', straight line.':'';renderSos()}
 $('gpshelp').onclick=async()=>{$('gpshelp').disabled=true;$('gpsmsg').textContent='Finding your position…';try{const g=await gps();showSosFix({lat:g.latitude,lng:g.longitude},g.accuracy)}catch(e){$('gpsmsg').textContent=e.message}finally{$('gpshelp').disabled=false}};
-function openSos(){openDialog('emergency');const fix=recentFix();if(fix)showSosFix({lat:fix.lat,lng:fix.lng},lastPosition?.accuracy);else{sosAt=null;$('sosNear').textContent='';renderSos();$('gpshelp').click()}}
+function openSos(){openDialog('emergency');renderSosState();const fix=recentFix();if(fix)showSosFix({lat:fix.lat,lng:fix.lng},lastPosition?.accuracy);else{sosAt=null;$('sosNear').textContent='';renderSos();$('gpshelp').click()}}
 $('help').onclick=$('drivehelp').onclick=openSos;
 $('sosShare').onclick=async()=>{const t=sosText();if(navigator.share)try{await navigator.share({title:'My position',text:t});return}catch(e){if(e.name==='AbortError')return}location.href='sms:?body='+encodeURIComponent(t)};
 $('sosCopy').onclick=async()=>{try{await navigator.clipboard.writeText(sosText());$('sosCopy').textContent='Copied'}catch{$('sosCopy').textContent='Not copied'}setTimeout(()=>$('sosCopy').textContent='Copy',2500)};
@@ -2702,6 +2748,359 @@ function liveTurns(){
 }
 function openLive(){if(!nav||nav.arrived)return;liveKey=null;openDialog('turnsDialog');liveTurns();$('turnsDialog').scrollTop=0}
 $('driveTurns').onclick=openLive;$('navbox').onclick=openLive;
+// ---- Control room -----------------------------------------------------------------
+// A security officer or manager joins each convoy with its normal invitation, but as a control room instead of a car.
+// Everything travels as ordinary convoy messages with a short tag, so no new database rules are needed
+// and cars on an older version can still read the words.
+const ctlTag=/ \[ctl:(\w+):([a-z0-9]{4}):(\w{1,40})\]$/;
+function ctl(text){const m=ctlTag.exec(text||'');return m?{kind:m[1],code:m[2],to:m[3],body:text.slice(0,m.index)}:null}
+const ctlCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>(n%36).toString(36)).join(''),ctlText=(body,kind,code=ctlCode(),to='all')=>body.slice(0,340)+' [ctl:'+kind+':'+code+':'+to+']',shortId=id=>(id||'').replace(/\W/g,'').slice(0,8);
+const isDesk=c=>c?.make===DESK_MARK;
+function splitCars(all){const cars={};desks={};for(const [id,c] of Object.entries(all||{}))(isDesk(c)?desks:cars)[id]=c;return cars}
+function memberName(id,none='Former member'){return roster[id]?.name||desks[id]?.name||none}
+const posIn=text=>{const m=/(-?\d{1,2}\.\d{3,}), ?(-?\d{1,3}\.\d{3,})/.exec(text||'');return m?validPosition(m[1],m[2]):null};
+const minutesText=ms=>{const m=Math.max(0,Math.round(ms/60000));return m<1?'less than a minute':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+
+// ---- In the car: answer the control room, warn about an SOS from another car
+const ctlHidden=new Set(stored('ctlHidden',[])),ctlHeard=new Set();let ctlBusy=false,ctlShown=null;
+const ctlLife={say:15,urgent:60,ask:30,gps:30,sos:120};
+function hideCtl(id){ctlHidden.add(id);persist('ctlHidden',[...ctlHidden].slice(-80));renderControl()}
+function controlItems(){
+ const own=uid||session?.uid,me=shortId(own),now=convoyNow(),all=Object.entries(messages).map(([id,m])=>({id,m,c:ctl(m.text)})).filter(x=>x.c).sort((a,b)=>a.m.time-b.m.time),open=new Map(),done=new Set();
+ for(const x of all){const k=x.c.kind,from=x.m.from;
+  if(from===own&&['ok','ack','sos'].includes(k))done.add(x.c.code);if(from===own&&['ok','sos','safe'].includes(k))open.delete('ask');
+  if(k==='sos')open.set('sos'+from,x);else if(k==='safe')open.delete('sos'+from);else if(k==='clear')for(const key of [...open.keys()])if(key.startsWith('sos')&&(x.c.to==='all'||shortId(key.slice(3))===x.c.to))open.delete(key);
+  if(['say','urgent','ask','gps'].includes(k)&&(x.c.to==='all'||x.c.to===me)&&from!==own)open.set(['ask','gps'].includes(k)?k:x.id,x);
+ }
+ const mine=open.get('sos'+own)||null;open.delete('sos'+own);const rank={sos:0,urgent:1,ask:2,gps:3,say:4};
+ return {mine,list:[...open.values()].filter(x=>!ctlHidden.has(x.id)&&now-x.m.time<ctlLife[x.c.kind]*60000&&(x.c.kind==='sos'||!done.has(x.c.code))&&!(x.c.kind==='gps'&&sharing)).sort((a,b)=>rank[a.c.kind]-rank[b.c.kind]||b.m.time-a.m.time)};
+}
+function renderControl(){
+ const box=$('controlCard'),{mine,list}=session?controlItems():{mine:null,list:[]},x=list[0];renderSosState(mine);
+ const watch=session?Object.entries(desks):[],sign=JSON.stringify([watch,isHost()&&connected]);
+ if($('watchers').dataset.sign!==sign){$('watchers').dataset.sign=sign;$('watchers').replaceChildren(...(watch.length?[el('b','','Followed by a control room'),...watch.map(([id,d])=>{const p=el('p','',d.name+(d.driver?', '+d.driver:''));if(isHost()&&connected)p.append(' ',button('Remove',()=>removeCar(id),'linkbtn'));return p}),el('small','','It sees positions, messages and road reports.')]:[]))}
+ $('shareControl').hidden=!session;ctlShown=x||null;if(!x){box.hidden=true;return}
+ const k=x.c.kind,name=memberName(x.m.from,k==='sos'?'A car':'Control room'),live=convoyOnline(),pos=k==='sos'?posIn(x.c.body):null,words=x.c.body.replace(/^(URGENT\. )?Control(?: to [^:]{1,60})?: /,'');
+ box.className=k==='sos'||k==='urgent'?'alarm':'';$('controlpic').innerHTML=icon(k==='sos'?'cross':k==='gps'?'loc':k==='ask'?'clock':'shield');
+ $('controltitle').textContent=k==='sos'?name+' needs help':k==='urgent'?'Urgent from '+name:k==='ask'?name+' asks: are you OK?':k==='gps'?name+' asks for your position':'From '+name;
+ $('controltext').textContent=k==='sos'?(pos&&ownFix()?lengthText(metresBetween(ownFix(),pos))+' '+compass(bearingTo(ownFix(),pos))+' of you, straight line. ':'')+'Sent '+atTime(x.m.time):k==='ask'||k==='gps'?(live?'':'No signal. ')+'Asked '+atTime(x.m.time):words;
+ const row=$('controlbuttons');row.replaceChildren();const add=(t,fn,cls)=>{const b=button(t,fn,cls);b.disabled=ctlBusy||(!live&&cls!=='always');row.append(b)};
+ if(k==='sos'&&pos)add('Show on the map',()=>{hideCtl(x.id);if(driveActive)pauseFollow();focusRoad(pos)},'always');
+ if(k==='urgent')add('Understood',()=>ctlReply('Understood.','ack',x));
+ if(k==='ask'){add('I’m OK',()=>ctlReply('All OK.','ok',x),'yes');add('I need help',()=>{openSos();sendSos(x.c.code)},'help')}
+ if(k==='gps')add('Share my position',()=>{if(!sharing)$('shareGps').click();hideCtl(x.id)},'yes');
+ $('controlmore').textContent=list.length>1?list.length-1+' more waiting':'';box.hidden=false;
+ if(!ctlHeard.has(x.id)){ctlHeard.add(x.id);if(convoyNow()-x.m.time<300000){say(k==='sos'?name+' needs help.':k==='ask'?'Control room asks: are you OK?':k==='gps'?'Control room asks you to share your position.':(k==='urgent'?'Urgent message from the control room. ':'Message from the control room. ')+words,k==='sos'||k==='urgent');navigator.vibrate?.(k==='sos'||k==='urgent'?[400,150,400,150,400]:[200,100,200])}}
+}
+async function carPost(text){
+ if(!convoyOnline())throw Error('No signal. Not sent.');const room=session.id;
+ for(let i=0;;i++)try{await groupPost({},text);return}catch(e){if(!tooFast(e)||i>1||session?.id!==room)throw tooFast(e)?Error('Could not send. Wait a few seconds and try again.'):e;await new Promise(r=>setTimeout(r,2300))}
+}
+async function ctlReply(body,kind,x){if(ctlBusy)return;ctlBusy=true;renderControl();try{await carPost(ctlText(body,kind,x.c.code));ctlHidden.add(x.id);notifyMessage('Sent: '+body)}catch(e){notifyMessage(e.message)}finally{ctlBusy=false;renderControl()}}
+$('controlhide').onclick=()=>{if(ctlShown)hideCtl(ctlShown.id)};
+
+// ---- SOS to the convoy and the control room. Without signal it keeps trying while the app is open.
+let sosQueue=stored('sosQueue',null),sosBusy=false,sosNote='';
+function renderSosState(mine=session?controlItems().mine:null){
+ $('sosConvoyBox').hidden=!session;if(!session)return;const waiting=sosQueue?.room===session.id,b=$('sosConvoy');
+ b.textContent=waiting?'Stop trying':mine?'I am safe now':'Alert my convoy'+(Object.keys(desks).length?' and control room':'');b.classList.toggle('sosbtn',!waiting&&!mine);b.disabled=sosBusy;
+ $('sosConvoyState').textContent=waiting?(convoyOnline()?'Sending…':'No signal. It is sent as soon as there is signal, while Field Atlas is open. Call if you can.'):mine?'SOS sent '+atTime(mine.m.time)+'. '+(sosNote||'The other cars'+(Object.keys(desks).length?' and the control room':'')+' see it with your position.'):sosNote||(Object.keys(desks).length?'':'No control room follows this convoy, so only the other cars see it. ')+'Sends your position and turns on “Share my GPS”.';
+}
+function sendSos(code=ctlCode()){if(!session)return;sosNote='';sosQueue={room:session.id,code,at:Date.now()};persist('sosQueue',sosQueue);if(!sharing&&convoyOnline())$('shareGps').click();trySos()}
+async function trySos(){
+ const q=sosQueue;if(!q||sosBusy)return;if(q.room!==session?.id||Date.now()-q.at>7200000){sosQueue=null;persist('sosQueue',null);renderSosState();return}
+ renderSosState();if(!convoyOnline())return;sosBusy=true;const f=sosAt||recentFix();
+ try{await carPost(ctlText('SOS. I need help. '+(f?'Position '+f.lat.toFixed(5)+', '+f.lng.toFixed(5)+'.':'Position not known yet.'),'sos',q.code));if(sosQueue===q){sosQueue=null;persist('sosQueue',null)}navigator.vibrate?.(300)}catch(e){sosNote=e.message}finally{sosBusy=false;renderControl()}
+}
+$('sosConvoy').onclick=async()=>{
+ if(sosQueue){sosQueue=null;persist('sosQueue',null);renderSosState();return}
+ const mine=controlItems().mine;if(!mine){sendSos();return}
+ sosBusy=true;renderSosState(mine);try{await carPost(ctlText('I am safe now.','safe',mine.c.code));sosNote='The others know you are safe.'}catch(e){sosNote=e.message}finally{sosBusy=false;renderControl()}
+};
+setInterval(()=>{if(sosQueue)trySos()},5000);setInterval(()=>{if(session&&!document.hidden)renderControl()},15000);
+$('shareControl').onclick=()=>deskLink('Follow our convoy as control room',[session.id],'Send this to your security officer or manager. They see every car, its position and all messages in this convoy. The others can see that a control room is following.');
+// ---- Control room: many convoys on one screen
+let desk={me:null,rooms:[],lost:10,still:30,answer:10,dark:true,...stored('desk',{})},deskLog=stored('deskLog',[]);const rooms=new Map();
+desk.rooms=(Array.isArray(desk.rooms)?desk.rooms:[]).filter(r=>/^[0-9a-f]{48}$/.test(r?.id));if(!Array.isArray(deskLog))deskLog=[];
+let deskOnline=false,deskNet=[],deskAcks=new Set(stored('deskAcks',[])),deskStates=new Map(),deskDrawTimer=null,deskPick=null,deskLayer=null,deskFitted=false,audio=null,deskAfter=null,deskTries=0;
+const deskNow=()=>Date.now()+clockOffset,saveDesk=()=>persist('desk',desk),carKey=(room,id)=>room.id+'/'+id;
+const roomName=room=>room.meta.name||room.label||'Convoy',roomCars=room=>Object.entries(room.cars),hostOf=room=>!!uid&&room.meta.host===uid;
+const allCars=()=>[...rooms.values()].flatMap(room=>roomCars(room).map(([id,car])=>({room,id,car}))),plural=(n,one,many=one+'s')=>n+' '+(n===1?one:many);
+const deskCard=()=>({name:desk.me.role.slice(0,45),make:DESK_MARK,driver:desk.me.name.slice(0,60),people:'',color:'#1b2422',dest:'',coord:''});
+const phoneOf=car=>{const m=/\+?\d[\d ()-]{6,}\d/.exec((car.driver||'')+' '+(car.people||''));return m?tel(m[0]):''},driverOf=car=>(car.driver||'').replace(/\s*\(?\+?\d[\d ()-]{6,}\d\)?/,'').trim();
+const deny=e=>/permission.denied/i.test(e?.code||e?.message||'');
+
+function deskWrite(kind,room,id,text,at=deskNow(),key=''){
+ if(at<(desk.logFrom||0)||key&&deskLog.some(l=>l.k===key))return;const f=room.fixes[id],c=room.cars[id]||room.desks[id];
+ deskLog.push({k:key||undefined,t:at,kind,room:roomName(room),car:c?.name||'',who:c?driverOf(c):'',text,lat:f?.lat,lng:f?.lng});if(deskLog.length>1500)deskLog=deskLog.slice(-1500);persist('deskLog',deskLog);
+}
+async function deskConnect(){
+ const s=await cloud();if(deskNet.length)return s;
+ deskNet=[s.onValue(s.ref(s.database,'.info/serverTimeOffset'),v=>{clockOffset=Number(v.val())||0}),s.onValue(s.ref(s.database,'.info/connected'),v=>{deskOnline=!!v.val();deskDraw()})];return s;
+}
+async function deskFollow(id){
+ if(rooms.get(id)?.state==='live')return rooms.get(id);
+ const saved=desk.rooms.find(r=>r.id===id),room={id,label:saved?.label||'',meta:{},cars:{},desks:{},fixes:{},reports:{},info:{},asks:{},trail:{},still:{},seen:new Map(),offs:[],state:'connecting',err:'',ready:0,last:0,queue:Promise.resolve()};
+ rooms.set(id,room);deskDraw();
+ try{
+  if(!navigator.onLine)throw Error('No connection.');const s=await deskConnect(),base='convoys/'+id,at=p=>s.ref(s.database,base+'/'+p);
+  // In a convoy where this device already travels as a car, it keeps its place as a car.
+  if(session?.id!==id)try{await s.update(at('cars/'+uid),deskCard())}catch(e){throw deny(e)?Object.assign(Error('This convoy has ended, or the invitation is not valid.'),{gone:true}):e}
+  if(rooms.get(id)!==room)return room;
+  const listen=(ref,fn)=>room.offs.push(s.onValue(ref,v=>{if(rooms.get(id)!==room)return;fn(v.val()||{});deskDraw()},e=>{if(rooms.get(id)!==room)return;roomOff(room);room.state='ended';room.err=deny(e)?'This convoy has ended, or the host removed the control room.':e.message;deskDraw()}));
+  listen(at('meta'),v=>{room.meta=v;if(v.name&&saved&&saved.label!==v.name){saved.label=v.name;saveDesk()}});
+  listen(at('cars'),v=>{const cars={},others={};for(const [k,c] of Object.entries(v))(isDesk(c)?others:cars)[k]=c;
+   if(room.gotCars){for(const k in cars)if(!room.cars[k]){room.cars[k]=cars[k];deskWrite('joined',room,k,'Joined the convoy')}for(const k in room.cars)if(!cars[k])deskWrite('left',room,k,'Left the convoy')}room.cars=cars;room.desks=others;room.gotCars=true;readChat(room)});
+  listen(at('fixes'),v=>{room.fixes=v;for(const [k,f] of Object.entries(v))trackFix(room,k,f)});
+  listen(s.query(at('chat'),s.orderByKey(),s.limitToLast(60)),v=>{room.chat=v;readChat(room)});
+  room.offs.push(s.onValue(s.query(at('reports'),s.orderByKey(),s.limitToLast(100)),v=>{room.reports=v.val()||{};deskDraw()},()=>{}));
+  room.state='live';deskTries=0;
+ }catch(e){room.state=e.gone?'ended':'offline';room.err=e.message;if(!e.gone)setTimeout(deskRetry,Math.min(60000,5000*2**deskTries++))}
+ deskDraw();return room;
+}
+function deskRetry(){if(navigator.onLine)for(const r of [...rooms.values()])if(r.state==='offline'){rooms.delete(r.id);deskFollow(r.id)}}
+addEventListener('online',()=>setTimeout(deskRetry,800));
+function roomOff(room){for(const off of room.offs)off();room.offs=[]}
+function trackFix(room,id,f){
+ if(!validPosition(f?.lat,f?.lng)||!Number.isFinite(f.time))return;const t=room.trail[id]??=[],last=t.at(-1);if(last&&f.time<=last.time)return;
+ t.push({lat:f.lat,lng:f.lng,time:f.time});if(t.length>600)t.splice(0,t.length-600);
+ const a=room.still[id];if(!a||metresBetween(a,f)>80)room.still[id]={lat:f.lat,lng:f.lng,since:f.time};
+}
+function carSpeed(room,id){
+ const t=room.trail[id]||[],b=t.at(-1);if(!b)return null;const a=t.findLast(p=>b.time-p.time>=20000)||t[0],s=(b.time-a.time)/1000;if(s<4||s>180)return null;const d=metresBetween(a,b);return d<15?0:d/s>60?null:d/s*3.6;
+}
+// Wait for the car list, so the log knows who said what.
+function readChat(room){if(room.gotCars&&room.chat)for(const [k,m] of Object.entries(room.chat).sort((a,b)=>a[1].time-b[1].time))if(room.seen.get(k)?.time!==m.time){room.seen.set(k,m);deskRead(room,k,m)}}
+function deskRead(room,key,m){
+ const c=ctl(m.text),id=m.from,i=room.info[id]??={},own=id===uid;
+ if(c?.kind==='sos'){i.sos={time:m.time,code:c.code,pos:posIn(c.body),key}}else if(c?.kind==='safe')i.sos=null;
+ else if(c?.kind==='clear'){for(const k in room.info)if(c.to==='all'||shortId(k)===c.to)room.info[k].sos=null}
+ else if(c?.kind==='ok')i.ok={time:m.time,code:c.code};else if(c?.kind==='ask')room.asks[c.to]={time:m.time,code:c.code};
+ if(['ok','sos','safe'].includes(c?.kind))i.alive=m.time;if(c&&['ok','ack','sos'].includes(c.kind))(i.codes??=new Set()).add(c.code);if(arrivalPart(m.text))i.arrived={time:m.time,place:arrivalPart(m.text).place};
+ deskWrite({sos:'SOS',safe:'safe',clear:'resolved',ok:'check-in',ask:'asked',ack:'understood'}[c?.kind]||(own||isDesk(room.desks[id])?'sent':'message'),room,id,plainText(m.text),m.time,room.id.slice(0,6)+key);
+ if(!own&&!c&&!breakPart(m.text)&&room.gotCars&&m.time>deskNow()-20000&&view!=='control')notifyMessage((room.cars[id]?.name||room.desks[id]?.name||'Convoy')+': '+m.text);
+}
+
+// What matters about one car, most serious first
+function carStatus(room,id){
+ const car=room.cars[id],f=room.fixes[id],i=room.info[id]||{},now=deskNow(),old=f?now-f.time:null,seen=f?(old<60000?'now':minutesText(old)+' ago'):'';
+ const ask=[room.asks.all,room.asks[shortId(id)]].filter(Boolean).sort((a,b)=>b.time-a.time)[0],waiting=ask&&now-ask.time<7200000&&!(i.alive>=ask.time)&&!i.codes?.has(ask.code);
+ const goal=coordinatePair(car.dest?car.coord||'':room.meta.coord||''),there=!!f&&(goal&&metresBetween(goal,f)<400||i.arrived&&f.time-i.arrived.time<7200000&&i.arrived.time-(room.still[id]?.since??0)>-600000&&now-i.arrived.time<43200000);
+ const speed=old<90000?carSpeed(room,id):null,still=f&&room.still[id]?f.time-room.still[id].since:0,out=(level,kind,text,since)=>({level,kind,text,since,f,old,speed,seen});
+ if(i.sos)return out(5,'sos',now-i.sos.time<60000?'SOS just now':'SOS '+minutesText(now-i.sos.time)+' ago',i.sos.time);
+ if(waiting&&now-ask.time>desk.answer*60000)return out(3,'answer','No answer to the check-in after '+minutesText(now-ask.time),ask.time);
+ if(!f)return out(1,'nogps','Not sharing its position',0);
+ if(there&&old>desk.lost*60000)return out(0,'arrived','Arrived. Last seen '+atTime(f.time),f.time);
+ if(old>desk.lost*60000)return out(3,'lost','No contact for '+minutesText(old)+(car.stopping?'. Said it was stopping':''),f.time);
+ if(!there&&still>desk.still*60000&&old<desk.lost*60000)return out(2,'still',(car.stopping?'Said it was stopping. ':'')+'Standing still for '+minutesText(now-room.still[id].since),room.still[id].since);
+ if(desk.dark&&speed>5&&isDark(now,f))return out(2,'dark','Driving in the dark, '+Math.round(speed)+' km/h',0);
+ const base=there?'At the destination':car.stopping?'Stopping since '+atTime(car.stopping):speed===null?'Sharing its position':speed>3?'Driving, about '+Math.round(speed)+' km/h':'Standing still';
+ return out(waiting?1:0,waiting?'waiting':'fine',base+(waiting?'. Waiting for an answer':''),0);
+}
+const ackKey=(room,id,s)=>carKey(room,id)+':'+s.kind+':'+Math.round((s.since||0)/1000);
+function ackCar(room,id,s){deskAcks.add(ackKey(room,id,s));persist('deskAcks',[...deskAcks].slice(-300))}
+function deskAlarms(){return allCars().map(c=>({...c,s:carStatus(c.room,c.id)})).filter(c=>c.s.level>=2&&(c.s.level===5||!deskAcks.has(ackKey(c.room,c.id,c.s)))).sort((a,b)=>b.s.level-a.s.level||a.s.since-b.s.since)}
+function beep(serious){
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();const t=audio.currentTime;for(const [i,f] of (serious?[880,660,880,660,880]:[660,880]).entries()){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type=serious?'square':'sine';g.gain.setValueAtTime(serious?.16:.12,t+i*.22);g.gain.exponentialRampToValueAtTime(.001,t+i*.22+.2);o.connect(g).connect(audio.destination);o.start(t+i*.22);o.stop(t+i*.22+.21)}}catch{}
+}
+async function systemNote(title,body,tag){if(!('Notification' in window)||Notification.permission!=='granted'||document.visibilityState==='visible')return;try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification(title,{body,tag,icon:'icons/icon-192.png',requireInteraction:true});else new Notification(title,{body,tag})}catch{}}
+let alarmAt=0;
+function deskTick(){
+ if(!rooms.size)return;
+ for(const c of allCars()){
+  if(!c.room.gotCars||c.room.state!=='live'||!deskOnline)continue;const s=carStatus(c.room,c.id),k=carKey(c.room,c.id),before=deskStates.get(k);deskStates.set(k,s.kind+(s.kind==='sos'?s.since:''));if(before===deskStates.get(k))continue;
+  if(s.level>=2&&(before!==undefined||s.level===5)){if(s.level<5)deskWrite('alert',c.room,c.id,s.text);if(!deskAcks.has(ackKey(c.room,c.id,s))){beep(s.level===5);if(s.level===5)alarmAt=Date.now();const t=c.car.name+': '+s.text;if(view!=='control'||s.level===5)notifyMessage(t,{label:'Open',run:()=>openDeskCar(c.room,c.id)});systemNote(s.level===5?'SOS from '+c.car.name:'Field Atlas control room',t+' ('+roomName(c.room)+')',k);if(s.level===5)navigator.vibrate?.([500,200,500,200,500])}}
+ }
+ // An SOS keeps sounding until somebody says they are handling it.
+ if(Date.now()-alarmAt>8000&&allCars().some(c=>{const s=carStatus(c.room,c.id);return s.level===5&&!deskAcks.has(ackKey(c.room,c.id,s))})){alarmAt=Date.now();beep(true)}
+ for(const room of rooms.values()){const every=desk.rooms.find(r=>r.id===room.id)?.auto;if(!every||room.state!=='live'||!deskOnline||!roomCars(room).length||!room.gotCars)continue;const last=Math.max(room.asks.all?.time||0,room.since??=deskNow());if(deskNow()-last>=every*60000&&!room.asking){room.asking=true;deskPost(room,ctlText('Control: Please confirm that you are OK.','ask')).catch(()=>{}).finally(()=>room.asking=false)}}
+}
+setInterval(deskTick,3000);setInterval(()=>{if(view==='control')deskDraw()},10000);
+
+// ---- Sending. The database takes one message every two seconds per convoy, so messages queue up.
+function deskPost(room,text,changes={}){
+ const job=room.queue.then(async()=>{
+  if(!deskOnline||room.state!=='live')throw Error('No connection to '+roomName(room)+'.');
+  const wait=room.last+2300-Date.now();if(wait>0)await new Promise(r=>setTimeout(r,wait));const s=services,at=s.ref(s.database,'convoys/'+room.id);
+  for(let i=0;;i++){room.last=Date.now();try{const key=s.push(s.ref(s.database,'convoys/'+room.id+'/chat')).key;await s.update(at,{...changes,['chat/'+key]:{from:uid,text,time:s.serverTimestamp()},['rate/'+uid]:s.serverTimestamp()});return}catch(e){if(!deny(e)||i>1)throw deny(e)?Error('The convoy did not accept the message. Wait a few seconds and try again.'):e;await new Promise(r=>setTimeout(r,2400))}}
+ });room.queue=job.catch(()=>{});return job;
+}
+// target: 'all', a room id, or room id + '/' + car id
+function deskTargets(target){const live=[...rooms.values()].filter(r=>r.state==='live');if(target==='all')return live.filter(r=>roomCars(r).length).map(room=>({room,to:'all'}));const [rid,id]=target.split('/'),room=live.find(r=>r.id===rid);return room?[{room,to:id?shortId(id):'all',car:id?room.cars[id]:null}]:[]}
+async function deskSend(target,kind,text){
+ const list=deskTargets(target);if(!list.length)throw Error('No connected convoy with cars to send to.');const code=ctlCode();
+ const done=await Promise.allSettled(list.map(({room,to,car})=>deskPost(room,ctlText((kind==='urgent'?'URGENT. ':'')+'Control'+(car?' to '+car.name:'')+': '+text,kind,code,to))));
+ const failed=done.map((d,i)=>d.status==='rejected'?roomName(list[i].room)+' ('+d.reason.message+')':'').filter(Boolean);if(failed.length)throw Error((failed.length<list.length?'Sent, except to ':'Not sent to ')+failed.join(', '));
+ return list[0].car?list[0].car.name:list.length>1?plural(list.length,'convoy'):roomName(list[0].room);
+}
+const askCheck=target=>deskSend(target,'ask','Please confirm that you are OK.');
+async function deskDo(job,say){try{const to=await job();notifyMessage(say.replace('%',to))}catch(e){notifyMessage(e.message)}deskDraw()}
+
+// ---- Screens
+function deskDraw(){if(deskDrawTimer)return;deskDrawTimer=setTimeout(()=>{deskDrawTimer=null;drawDesk()},150)}
+const shade=s=>s.level===5?'emerg':s.level===3?'bad':s.level===2?'care':s.kind==='nogps'?'none':'good';
+function carRow(room,id,s=carStatus(room,id)){
+ const car=room.cars[id],b=button('',()=>openDeskCar(room,id),'deskcar '+shade(s)),w=el('span','what');b.dataset.key=carKey(room,id);b.style.setProperty('--paint',car.color);
+ w.append(el('b','',car.name),el('small','',s.text));b.append(el('i','paint'),w,el('span','seen',s.f?(s.old<60000?'now':minutesText(s.old)):''));return b;
+}
+function drawDesk(){
+ $('controlTab').hidden=!desk.me;$('app').classList.toggle('has-desk',!!desk.me);$('deskIntro').hidden=!!desk.me;$('deskBody').hidden=!desk.me;
+ const alarms=desk.me?deskAlarms():[];if(alarms.length)$('controlTab').dataset.count=alarms.length;else delete $('controlTab').dataset.count;$('controlTab').setAttribute('aria-label','Control room'+(alarms.length?', '+plural(alarms.length,'alert'):''));$('controlTab').classList.toggle('alarm',alarms.some(a=>a.s.level===5));
+ if(view!=='control')return;const cars=allCars(),live=[...rooms.values()].filter(r=>r.state==='live');
+ $('deskState').textContent=!desk.me?'':!rooms.size?'':!deskOnline?'No connection, last known':plural(live.length,'convoy')+', '+plural(cars.length,'car');
+ const focus=document.activeElement?.dataset?.key;
+ const box=$('deskAlerts');box.replaceChildren();if(rooms.size&&cars.length)box.append(el('h2','',alarms.length?'Needs attention':'All clear'));
+ if(rooms.size&&cars.length&&!alarms.length)box.append(el('p','note',deskOnline?'No SOS, lost contact or missed check-in.':'This device is offline, so this may be out of date.'));
+ for(const {room,id,s} of alarms){const r=el('div','deskalert '+shade(s)),acts=el('div','actions'),handled=deskAcks.has(ackKey(room,id,s));r.append(carRow(room,id,s));
+  if(s.kind==='sos'){if(!handled)acts.append(button('I’m handling it',()=>{ackCar(room,id,s);deskDo(()=>deskSend(carKey(room,id),'say','We have your SOS and are acting on it.'),'% knows you are handling it.')},'primary'));acts.append(button('Mark as resolved',()=>resolveSos(room,id)))}
+  else{if(s.kind!=='answer')acts.append(button('Ask to check in',()=>deskDo(()=>askCheck(carKey(room,id)),'Check-in request sent to %.')));acts.append(button('Noted',()=>{ackCar(room,id,s);deskWrite('noted',room,id,s.text);deskDraw()}))}
+  const n=phoneOf(room.cars[id]);if(n)acts.append(link('Call','tel:'+n,'btn'));r.append(acts);box.append(r)}
+ const list=$('deskRooms');list.replaceChildren();if(!rooms.size)list.append(el('p','note','No convoys yet. Add one with the invitation link the drivers use, or create a convoy here and invite the cars.'));
+ for(const room of rooms.values())list.append(roomBlock(room));
+ $('deskAll').disabled=$('deskAsk').disabled=!live.some(r=>roomCars(r).length)||!deskOnline;drawFeed();drawDeskMap();
+ if(focus)document.querySelector('#view-control [data-key="'+focus+'"]')?.focus({preventScroll:true});
+}
+function roomBlock(room){
+ const saved=desk.rooms.find(r=>r.id===room.id),d=el('details','block deskroom'),s=el('summary'),n=roomCars(room).length;d.open=saved?.open!==false;s.dataset.key='room'+room.id;d.ontoggle=()=>{if(saved&&saved.open!==d.open){saved.open=d.open;saveDesk()}};
+ s.append(el('span','',roomName(room)),el('span','count',room.state==='live'?plural(n,'car'):room.state==='ended'?'Ended':room.state==='offline'?'No connection':'Connecting'));d.append(s);
+ if(room.state==='ended'){d.append(el('p','notice',room.err),button('Remove from the list',()=>deskDrop(room)));return d}
+ if(room.state==='offline'&&!n){d.append(el('p','notice',room.err+' Trying again.'));return d}
+ const rows=roomCars(room).map(([id])=>({id,s:carStatus(room,id)})).sort((a,b)=>b.s.level-a.s.level||room.cars[a.id].name.localeCompare(room.cars[b.id].name));for(const r of rows)d.append(carRow(room,r.id,r.s));
+ if(!n&&room.gotCars)d.append(el('p','note','No cars yet. Invite them with the link or QR code.'),button('Invite cars',()=>deskInvite(room),'primary wide'));
+ const marks=Object.values(room.reports).filter(r=>activeRoad(r));if(marks.length)d.append(el('p','note','Road reports: '+marks.sort((a,b)=>b.seen-a.seen).slice(0,4).map(r=>roadKinds[kindOf(r)].label+' '+atTime(r.seen)).join(', ')+'.'));
+ const acts=el('div','actions');acts.append(button('Message',()=>openDeskMsg(room.id)),button('Check in',()=>deskDo(()=>askCheck(room.id),'Check-in request sent to %.')),button('Meeting point',()=>openMeet(room.id)),button('More',()=>openRoomMore(room)));acts.querySelectorAll('button').forEach((b,i)=>{b.dataset.key='act'+i+room.id;if(i<3)b.disabled=!n||!deskOnline});d.append(acts);return d;
+}
+function drawFeed(){
+ const rows=[...rooms.values()].flatMap(room=>[...room.seen].map(([key,m])=>({room,key,m,c:ctl(m.text)}))).filter(x=>!breakPart(x.m.text)&&!['ok','ack'].includes(x.c?.kind)).sort((a,b)=>b.m.time-a.m.time),box=$('deskFeed');box.replaceChildren();if(!rooms.size)return;
+ box.append(el('h2','','Messages'));if(!rows.length)box.append(el('p','note','Nothing sent yet.'));
+ const once=new Set();let shown=0;
+ for(const {room,m,c} of rows){if(shown>=12)break;const own=m.from===uid,dup=c&&own?c.code+c.kind:'';if(dup&&once.has(dup))continue;if(dup)once.add(dup);shown++;
+  const car=room.cars[m.from],p=el('div','feedrow'+(c?.kind==='sos'?' emerg':'')),many=dup&&rows.filter(x=>x.c?.code===c.code&&x.c.kind===c.kind&&x.m.from===uid),where=many?.length>1?plural(many.length,'convoy'):roomName(room);
+  p.append(el('small','',(own?'You':car?.name||room.desks[m.from]?.name||'Former member')+' to '+(rooms.size>1||own?where:'the convoy')+', '+dayTime(m.time,Date.now())),el('div','',plainText(m.text)));
+  if(own&&(c?.kind==='ask'||c?.kind==='urgent')){let yes=0,all=0;for(const r of new Set(many.map(x=>x.room)))for(const [id] of roomCars(r))if(c.to==='all'||shortId(id)===c.to){all++;if(r.info[id]?.codes?.has(c.code))yes++}p.append(el('small','tally',(c.kind==='ask'?'Answered: ':'Understood: ')+yes+' of '+all))}
+  if(car)p.append(button('Reply',()=>openDeskMsg(carKey(room,m.from)),'linkbtn'));box.append(p)}
+ if(rows.length>shown)box.append(button('Open the full log',openDeskLog,'wide'));
+}
+
+// ---- The map
+function drawDeskMap(){
+ if(!map)return;const lm=map.lm;if(!lm.getPane('desk')){lm.createPane('desk').style.zIndex=610;lm.createPane('desktrail').style.zIndex=420}
+ deskLayer?.remove();deskLayer=null;if(view!=='control'||driveActive)return;deskLayer=L.layerGroup().addTo(lm);const put=l=>deskLayer.addLayer(l);
+ for(const room of rooms.values()){
+  const goal=coordinatePair(room.meta.coord||'');if(goal)put(L.marker([goal.lat,goal.lng],{pane:'desk',keyboard:false,title:'Destination of '+roomName(room),icon:L.divIcon({className:'deskgoal',html:'<svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>',iconSize:[30,30],iconAnchor:[8,28]})}));
+  for(const r of Object.values(room.reports))if(activeRoad(r))put(L.marker([r.lat,r.lng],{pane:'desk',title:roadKinds[kindOf(r)].label,icon:reportIcon(kindOf(r)),zIndexOffset:-200}).on('click',()=>notifyMessage(roadKinds[kindOf(r)].label+(noteOf(r)?', '+noteOf(r):'')+'. Reported by '+(room.cars[r.from]?.name||'a car')+' at '+atTime(r.seen)+'.')));
+  for(const [id,car] of roomCars(room)){const s=carStatus(room,id),t=room.trail[id]||[];
+   if(deskPick===carKey(room,id)&&t.length>1)put(L.polyline(t.map(p=>[p.lat,p.lng]),{pane:'desktrail',color:car.color,weight:5,opacity:.85,dashArray:'2 9',interactive:false}));
+   const p=s.kind==='sos'&&room.info[id].sos.pos&&!(s.f?.time>s.since)?room.info[id].sos.pos:s.f;if(!p||!validPosition(p.lat,p.lng))continue;
+   const h=el('div','deskpin '+shade(s)+(deskPick===carKey(room,id)?' picked':''));h.style.setProperty('--paint',/^#[0-9a-f]{6}$/i.test(car.color)?car.color:'#24705d');h.innerHTML=icon(s.kind==='sos'?'cross':'car');h.append(el('span','',car.name));
+   put(L.marker([p.lat,p.lng],{pane:'desk',alt:car.name+', '+s.text,title:car.name+', '+s.text,icon:L.divIcon({className:'deskmark',html:h,iconSize:[0,0]}),zIndexOffset:s.level*1000}).on('click',()=>openDeskCar(room,id)))}
+ }
+ if(!deskFitted&&allCars().some(c=>c.room.fixes[c.id])){deskFitted=true;deskFit()}
+}
+function deskFit(only){if(!map)return;const b=new MapBounds();for(const c of allCars()){if(only&&c.room!==only)continue;const p=validPosition(c.room.fixes[c.id]?.lat,c.room.fixes[c.id]?.lng);if(p)b.extend(p)}if(!b.b)return;if(b.b.getNorthEast().equals(b.b.getSouthWest())){map.setZoom(14);map.setCenter({lat:b.b.getNorth(),lng:b.b.getEast()})}else map.fitBounds(b,60)}
+{const trip=$('mapfit').onclick;$('mapfit').onclick=()=>view==='control'&&!driveActive?deskFit():trip()}
+
+// ---- One car
+let keepPick=false;
+function openDeskCar(room,id){deskPick=carKey(room,id);drawDeskCar();openDialog('deskCarDialog');deskDraw()}
+$('deskCarDialog').addEventListener('close',()=>{if(keepPick)keepPick=false;else{deskPick=null;deskDraw()}});
+function drawDeskCar(){
+ const [rid,id]=(deskPick||'').split('/'),room=rooms.get(rid),car=room?.cars[id];if(!car){if($('deskCarDialog').open)$('deskCarDialog').close();return}
+ const s=carStatus(room,id),i=room.info[id]||{},f=s.f,key=carKey(room,id),phone=phoneOf(car),goalText=car.dest||room.meta.name||'',goal=coordinatePair(car.dest?car.coord||'':room.meta.coord||'');
+ $('deskCarName').textContent=car.name;const st=$('deskCarStatus');st.className='deskstatus '+shade(s);st.textContent=s.text;
+ const dl=$('deskCarFacts');dl.replaceChildren();const fact=(k,v)=>{if(v){const r=el('div');r.append(el('dt','',k),el('dd','',v));dl.append(r)}};
+ fact('Driver',driverOf(car)+(phone?', '+phone:''));fact('Car',car.make);fact('Passengers',car.people);fact('Convoy',roomName(room));fact('Going to',goalText+(goal&&f?', '+lengthText(metresBetween(f,goal))+' left in a straight line':''));
+ if(f){const town=towns.filter(t=>t[1]!==undefined).map(t=>({n:t[0],p:{lat:t[1],lng:t[2]}})).map(t=>({...t,d:metresBetween(t.p,f)})).sort((a,b)=>a.d-b.d)[0];fact('Last position',f.lat.toFixed(5)+', '+f.lng.toFixed(5)+(town?.d<60000?', '+lengthText(town.d)+' '+compass(bearingTo(town.p,f))+' of '+town.n:'')+', at '+dayTime(f.time,Date.now()))}
+ fact('Last check-in',i.ok?dayTime(i.ok.time,Date.now()):'None');
+ const box=$('deskCarActs');box.replaceChildren();const add=(t,fn,cls='',off=!deskOnline)=>{const b=button(t,fn,cls);b.disabled=off;box.append(b)},p=s.kind==='sos'&&i.sos.pos&&!f?i.sos.pos:f;
+ if(s.kind==='sos'){if(!deskAcks.has(ackKey(room,id,s)))add('I’m handling it',()=>{ackCar(room,id,s);deskDo(()=>deskSend(key,'say','We have your SOS and are acting on it.'),'% knows you are handling it.');drawDeskCar()},'primary');add('Mark as resolved',()=>resolveSos(room,id))}
+ if(phone)box.append(link('Call','tel:'+phone,'btn'),link('WhatsApp','https://wa.me/'+phone.replace(/^\+/,''),'btn'));
+ add('Message',()=>openDeskMsg(key),s.kind==='sos'?'':'primary');add('Ask to check in',()=>deskDo(()=>askCheck(key),'Check-in request sent to %.'));if(!f||s.old>120000)add('Ask for position',()=>deskDo(()=>deskSend(key,'gps','Please share your position.'),'Asked % to share its position.'));
+ if(p&&map)add('Show on the map',()=>{keepPick=true;showMap();map.setZoom(14);map.setCenter(p);deskDraw()},'',false);
+ if(p)box.append(link('Open in OpenStreetMap',osmPointURL(p),'btn'),button('Copy position',async e=>{try{await navigator.clipboard.writeText(car.name+' '+p.lat.toFixed(6)+', '+p.lng.toFixed(6)+' '+osmPointURL(p));e.target.textContent='Copied'}catch{e.target.textContent='Not copied'}}));
+ if(hostOf(room)){const lead=room.meta.spacing?.head===id;if(!lead)add('Make lead car',()=>deskDo(async()=>{await services.update(services.ref(services.database,'convoys/'+room.id+'/meta/spacing'),{head:id,...(room.meta.spacing?.tail===id?{tail:''}:{})});return car.name},'% is now the lead car.'));add('Remove from convoy',()=>{if(confirm('Remove '+car.name+' from the convoy? It cannot rejoin with the same invitation.'))deskDo(async()=>{await services.update(services.ref(services.database,'convoys/'+room.id),{['cars/'+id]:null,['fixes/'+id]:null,['banned/'+id]:true});$('deskCarDialog').close();return car.name},'% was removed.')},'danger')}
+ const care=p?Object.values(stored('nearby',{})).filter(x=>x.cats?.some(c=>c==='hospital'||c==='nurse')).map(x=>({...x,d:metresBetween(p,x)})).filter(x=>x.d<60000).sort((a,b)=>a.d-b.d).slice(0,3):[],cb=$('deskCarCare');cb.replaceChildren();
+ if(care.length){cb.append(el('h3','','Nearest stored care'));for(const x of care)cb.append(el('p','note',placeName(x)+', '+lengthText(x.d)+' '+compass(bearingTo(p,x))+', straight line'+(x.phone?', '+x.phone:'')))}
+ const last=[...room.seen.values()].filter(m=>m.from===id&&!breakPart(m.text)).slice(-5).reverse(),mb=$('deskCarSaid');mb.replaceChildren();if(last.length){mb.append(el('h3','','Last messages'));for(const m of last)mb.append(el('p','note',atTime(m.time)+'  '+plainText(m.text)))}
+}
+setInterval(()=>{if($('deskCarDialog').open&&!document.activeElement?.closest?.('#deskCarActs'))drawDeskCar()},5000);
+async function resolveSos(room,id){const name=room.cars[id]?.name||'this car';if(!confirm('Mark the SOS from '+name+' as resolved? The convoy is told.'))return;await deskDo(async()=>{await deskPost(room,ctlText('Control: The SOS from '+name+' is resolved.','clear',ctlCode(),shortId(id)));return name},'SOS from % marked as resolved.');if($('deskCarDialog').open)drawDeskCar()}
+
+// ---- Messages
+function openDeskMsg(target='all',text=''){
+ const sel=$('deskTo');sel.replaceChildren();option(sel,'all','Everyone, '+plural(rooms.size,'convoy')+' and '+plural(allCars().length,'car'));for(const room of rooms.values()){if(room.state!=='live')continue;option(sel,room.id,'Convoy: '+roomName(room));for(const [id,c] of roomCars(room))option(sel,carKey(room,id),c.name+', '+roomName(room))}
+ sel.value=target;if(!sel.value)sel.value='all';$('deskText').value=text;$('deskUrgent').checked=false;$('deskMsgState').textContent='';deskMsgNote();openDialog('deskMsgDialog');
+}
+function deskMsgNote(){$('deskMsgNote').textContent=$('deskTo').value.includes('/')?'The message pops up in this car only, but the whole convoy can read it in the chat.':'The message pops up in every car and is read aloud.'}
+$('deskTo').onchange=deskMsgNote;$('deskQuick').onclick=e=>{const b=e.target.closest('button');if(b)$('deskText').value=b.textContent};
+$('deskSend').onclick=async()=>{const text=$('deskText').value.trim();if(!text){$('deskMsgState').textContent='Write a message first.';return}$('deskSend').disabled=true;$('deskMsgState').textContent='Sending…';try{const to=await deskSend($('deskTo').value,$('deskUrgent').checked?'urgent':'say',text);$('deskMsgDialog').close();notifyMessage('Sent to '+to+'.')}catch(e){$('deskMsgState').textContent=e.message}finally{$('deskSend').disabled=false;deskDraw()}};
+$('deskAll').onclick=()=>openDeskMsg('all');$('deskAsk').onclick=()=>deskDo(()=>askCheck('all'),'Check-in request sent to %.');
+
+// ---- Meeting point: arrives in the cars as a suggested stop they can add to their route
+let meetRoom=null;
+function openMeet(rid,p){meetRoom=rid;const sel=$('meetTo');sel.replaceChildren();for(const r of rooms.values())if(r.state==='live'&&roomCars(r).length)option(sel,r.id,roomName(r));if(!sel.options.length){notifyMessage('No connected convoy with cars.');return}if(rid)sel.value=rid;$('meetName').value='';$('meetPin').value=p?p.lat.toFixed(6)+', '+p.lng.toFixed(6):'';$('meetNote').value='';$('meetState').textContent='';openDialog('meetDialog')}
+$('meetFind').onclick=async()=>{const q=$('meetName').value.trim();if(!q){$('meetState').textContent='Type a place name first.';return}$('meetState').textContent='Searching…';try{const p=await resolvePoint(q);$('meetPin').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);$('meetState').textContent='Found. Check the pin before you send it.'}catch(e){$('meetState').textContent=e.message}};
+$('meetSend').onclick=async()=>{const name=$('meetName').value.trim().slice(0,90),pin=coordinatePair($('meetPin').value),room=rooms.get($('meetTo').value);if(!name||!pin){$('meetState').textContent='Give the place a name and a position.';return}$('meetSend').disabled=true;$('meetState').textContent='Sending…';
+ try{const id=services.push(services.ref(services.database,'convoys/'+room.id+'/suggestions')).key;await deskPost(room,ctlText('URGENT. Control: Meet at '+name+' ('+pin.lat.toFixed(5)+', '+pin.lng.toFixed(5)+'). Open Stops to add it to your route.','urgent'),{['suggestions/'+id]:{name,kind:'stop',address:'',note:$('meetNote').value.trim().slice(0,180),from:uid,time:services.serverTimestamp(),...pin}});$('meetDialog').close();notifyMessage('Meeting point sent to '+roomName(room)+'.')}catch(e){$('meetState').textContent=e.message}finally{$('meetSend').disabled=false}};
+
+// ---- Add, create, invite, leave
+function deskIds(text){return [...new Set((text||'').match(/[0-9a-f]{48}/g)||[])]}
+function deskLink(title,ids,hint){$('deskLinkTitle').textContent=title;$('deskLinkHint').textContent=hint;$('deskLinkState').textContent='';const url=location.origin+location.pathname+'#control='+ids.join(',');showDeskLink(url)}
+function showDeskLink(url){$('deskLinkUrl').value=url;$('deskQr').replaceChildren();drawQr($('deskQr'),url);openDialog('deskLinkDialog')}
+function deskInvite(room){$('deskLinkTitle').textContent='Invite cars to '+roomName(room);$('deskLinkHint').textContent='Share this privately with the drivers. Anyone with it can join the convoy and see its cars and messages.';$('deskLinkState').textContent='';showDeskLink(location.origin+location.pathname+'#convoy='+room.id)}
+$('deskLinkShare').onclick=()=>sendLink($('deskLinkTitle').textContent,'Field Atlas',$('deskLinkUrl').value,$('deskLinkState'));$('deskLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('deskLinkUrl').value);$('deskLinkState').textContent='Link copied.'}catch{$('deskLinkUrl').select();$('deskLinkState').textContent='Select and copy the link.'}};
+async function deskAddIds(ids){
+ const fresh=ids.filter(id=>!desk.rooms.some(r=>r.id===id));for(const id of fresh)desk.rooms.push({id,label:'',auto:0});saveDesk();deskFitted=false;
+ const got=await Promise.all(ids.map(id=>deskFollow(id))),bad=got.filter(r=>r.state!=='live');for(const r of bad)if(r.state==='ended'&&fresh.includes(r.id))deskForget(r);deskDraw();
+ if(bad.length)throw Error(bad.length===ids.length?bad[0].err:bad.length+' of '+ids.length+' convoys could not be added. '+bad[0].err);return got;
+}
+function openDeskAdd(){$('deskAddText').value='';$('deskNewName').value='';$('deskAddState').textContent='';openDialog('deskAddDialog')}
+$('deskAdd').onclick=openDeskAdd;
+$('deskAddGo').onclick=async()=>{const ids=deskIds($('deskAddText').value);if(!ids.length){$('deskAddState').textContent='Paste one or more convoy invitations: the full link or the 48-character code.';return}$('deskAddGo').disabled=true;$('deskAddState').textContent='Connecting…';try{await deskAddIds(ids);$('deskAddDialog').close()}catch(e){$('deskAddState').textContent=e.message}finally{$('deskAddGo').disabled=false}};
+$('deskNewGo').onclick=async()=>{const name=$('deskNewName').value.trim().slice(0,140);if(!name){$('deskAddState').textContent='Name the convoy, for example after its destination.';return}$('deskNewGo').disabled=true;$('deskAddState').textContent='Creating…';
+ try{const s=await deskConnect(),id=inviteCode();try{await s.update(s.ref(s.database),{['convoys/'+id+'/meta']:{host:uid,spacing:{...baseSpacing,head:uid,tail:''},until:Date.now()+7*864e5-60000,name,coord:''},['hostLog/'+uid]:s.serverTimestamp()})}catch(e){throw deny(e)?Error('You can create one convoy every two minutes. Wait a moment and try again.'):e}
+  desk.rooms.push({id,label:name,auto:0});saveDesk();const room=await deskFollow(id);if(room.state!=='live')throw Error(room.err);room.meta.name||=name;$('deskAddDialog').close();deskInvite(room)}catch(e){$('deskAddState').textContent=e.message}finally{$('deskNewGo').disabled=false}};
+function deskForget(room){roomOff(room);rooms.delete(room.id);desk.rooms=desk.rooms.filter(r=>r.id!==room.id);for(const k of [...deskStates.keys()])if(k.startsWith(room.id))deskStates.delete(k);saveDesk();deskDraw()}
+async function deskDrop(room){if(room.state==='live'&&session?.id!==room.id)try{await services.remove(services.ref(services.database,'convoys/'+room.id+'/cars/'+uid))}catch{}deskForget(room)}
+let moreRoom=null;
+function openRoomMore(room){
+ moreRoom=room;const saved=desk.rooms.find(r=>r.id===room.id);$('roomMoreTitle').textContent=roomName(room);$('roomMoreInfo').textContent=(hostOf(room)?'You host this convoy. ':'Hosted by '+(room.cars[room.meta.host]?.name||room.desks[room.meta.host]?.name||'another device')+'. ')+(room.meta.until?'It ends '+new Date(room.meta.until).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'.':'');
+ $('roomAuto').value=String(saved?.auto||0);$('roomGoalBox').hidden=!hostOf(room);$('roomGoal').value=room.meta.name||'';$('roomGoalPin').value=room.meta.coord||'';$('roomMoreState').textContent='';$('roomEnd').hidden=!hostOf(room);openDialog('roomMoreDialog');
+}
+$('roomAuto').onchange=()=>{const s=desk.rooms.find(r=>r.id===moreRoom.id);if(s){s.auto=Number($('roomAuto').value);moreRoom.since=deskNow();saveDesk()}};
+$('roomGoalFind').onclick=async()=>{$('roomMoreState').textContent='Searching…';try{const p=await resolvePoint($('roomGoal').value.trim());$('roomGoalPin').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);$('roomMoreState').textContent='Found. Tap Save destination to share it.'}catch(e){$('roomMoreState').textContent=e.message}};
+$('roomGoalSave').onclick=async()=>{const name=$('roomGoal').value.trim().slice(0,140),coord=$('roomGoalPin').value.trim();if(!name||coord&&!coordinatePair(coord)){$('roomMoreState').textContent='Enter a destination, and a valid position or none.';return}try{await services.update(services.ref(services.database,'convoys/'+moreRoom.id+'/meta'),{name,coord});$('roomMoreState').textContent='Destination shared with the convoy.'}catch(e){$('roomMoreState').textContent=e.message}};
+$('roomInvite').onclick=()=>deskInvite(moreRoom);
+$('roomShow').onclick=()=>{showMap();deskFit(moreRoom)};
+$('roomStop').onclick=async()=>{if(!confirm('Stop following '+roomName(moreRoom)+'?'+(hostOf(moreRoom)?' You host it, so nobody could change its settings any more. To close it for everyone, choose End convoy.':'')))return;$('roomMoreDialog').close();await deskDrop(moreRoom)};
+$('roomEnd').onclick=async()=>{if(!confirm('End '+roomName(moreRoom)+' for everyone and delete its cars, positions and messages? Your log on this device stays.'))return;try{const r=moreRoom;roomOff(r);await services.remove(services.ref(services.database,'convoys/'+r.id));$('roomMoreDialog').close();deskForget(r);notifyMessage('Convoy ended.')}catch(e){$('roomMoreState').textContent=e.message;rooms.delete(moreRoom.id);deskFollow(moreRoom.id)}};
+
+// ---- Set-up, settings, log
+function openDeskSetup(then){deskAfter=then||null;$('deskWho').value=desk.me?.name||'';$('deskRole').value=desk.me?.role||'Security officer';$('deskSetupState').textContent='';openDialog('deskSetupDialog')}
+$('deskSetupForm').onsubmit=async e=>{e.preventDefault();const name=$('deskWho').value.trim(),role=$('deskRole').value.trim();if(!name||!role)return;const changed=!!desk.me;desk.me={name,role};saveDesk();$('deskSetupDialog').close();try{audio??=new AudioContext()}catch{}
+ if(changed&&services)for(const r of rooms.values())if(r.state==='live'&&session?.id!==r.id)services.update(services.ref(services.database,'convoys/'+r.id+'/cars/'+uid),deskCard()).catch(()=>{});
+ const then=deskAfter;deskAfter=null;drawDesk();showView('control','mid');if(then)then();else if(!rooms.size)openDeskAdd()};
+$('deskStart').onclick=()=>openDeskSetup();$('deskOpen').onclick=()=>showView('control');$('mControl').onclick=()=>{$('menu').close();showView('control')};
+$('deskSettings').onclick=()=>{$('deskLost').value=String(desk.lost);$('deskStill').value=String(desk.still);$('deskAnswer').value=String(desk.answer);$('deskDark').checked=!!desk.dark;$('deskNoteState').textContent=!('Notification' in window)?'This browser cannot show notifications.':Notification.permission==='granted'?'Notifications are on.':Notification.permission==='denied'?'Notifications are blocked in the browser settings.':'';$('deskNotify').hidden=!('Notification' in window)||Notification.permission!=='default';openDialog('deskSettingsDialog')};
+for(const [id,k] of [['deskLost','lost'],['deskStill','still'],['deskAnswer','answer']])$(id).onchange=()=>{desk[k]=Number($(id).value);saveDesk();deskDraw()};$('deskDark').onchange=()=>{desk.dark=$('deskDark').checked;saveDesk();deskDraw()};
+$('deskNotify').onclick=async()=>{const p=await Notification.requestPermission();$('deskNotify').hidden=p!=='default';$('deskNoteState').textContent=p==='granted'?'Notifications are on.':'Notifications stay off.'};$('deskSound').onclick=()=>beep(true);$('deskRename').onclick=()=>{$('deskSettingsDialog').close();openDeskSetup(()=>{})};
+$('deskShare').onclick=()=>deskLink('Share this control room',[...rooms.keys()],'Send this to a colleague who should see the same '+plural(rooms.size,'convoy')+'. They get their own control room with the same rights to read and send messages.');
+$('deskClose').onclick=async()=>{if(!confirm('Close the control room on this device? It leaves '+plural(rooms.size,'convoy')+'. The log stays until you delete it.'))return;for(const r of [...rooms.values()])await deskDrop(r);desk.me=null;saveDesk();drawDesk();showView('convoy')};
+const logNames={SOS:'SOS',safe:'Safe',resolved:'SOS resolved','check-in':'Check-in OK',asked:'Check-in request',understood:'Understood',sent:'Sent',message:'Message',joined:'Joined',left:'Left',alert:'Alert',noted:'Noted'};
+function openDeskLog(){const sel=$('deskLogRoom'),was=sel.value;sel.replaceChildren();option(sel,'','All convoys');for(const n of new Set(deskLog.map(l=>l.room)))option(sel,n,n);sel.value=was;if(sel.selectedIndex<0)sel.value='';drawDeskLog();openDialog('deskLogDialog')}
+const logRows=()=>deskLog.filter(l=>!$('deskLogRoom').value||l.room===$('deskLogRoom').value).sort((a,b)=>a.t-b.t);
+function drawDeskLog(){const rows=logRows(),box=$('deskLogList');box.replaceChildren();if(!rows.length)box.append(el('p','note','Nothing logged yet.'));for(const l of rows.slice(-150).reverse()){const r=el('div','feedrow'+(l.kind==='SOS'?' emerg':''));r.append(el('small','',dayTime(l.t,Date.now())+', '+l.room+', '+(logNames[l.kind]||l.kind)),el('div','',(l.car?l.car+': ':'')+l.text));box.append(r)}$('deskLogNote').textContent=rows.length>150?'Showing the last 150 of '+rows.length+'. The download has all of them.':''}
+$('deskLogOpen').onclick=openDeskLog;$('deskLogRoom').onchange=drawDeskLog;
+$('deskLogCsv').onclick=()=>saveFile('control-room-log.csv','text/csv','\uFEFF'+[['Date','Time','Convoy','Car','Driver','Event','Text','Latitude','Longitude'],...logRows().map(l=>[localInput(l.t).slice(0,10),clock(l.t),l.room,l.car,l.who,logNames[l.kind]||l.kind,l.text,l.lat??'',l.lng??''])].map(r=>r.map(csvCell).join(',')).join('\r\n'));
+$('deskLogClear').onclick=()=>{if(!confirm('Delete the control room log on this device? Download it first if you need it.'))return;deskLog=[];persist('deskLog',[]);desk.logFrom=deskNow();saveDesk();drawDeskLog()};
+
+// ---- Start
+function deskFromLink(){
+ if(!location.hash.startsWith('#control='))return false;const ids=deskIds(location.hash);history.replaceState(null,'',location.pathname+location.search);if(!ids.length)return false;
+ const go=()=>deskAddIds(ids).then(r=>notifyMessage('Following '+plural(r.length,'convoy')+'.')).catch(e=>notifyMessage(e.message));showView('control');if(desk.me)go();else openDeskSetup(go);return true;
+}
+addEventListener('hashchange',deskFromLink);
+addEventListener('pointerdown',()=>{if(desk.me&&!audio)try{audio=new AudioContext()}catch{}});
 
 // ---- Field trip security sheet ------------------------------------------------
 // A printable document for the person who clears a trip: who, where, when, the route on a map, numbered medical,
@@ -2958,6 +3357,6 @@ themeChoice=stored('theme','auto');speedLimit=stored('speedLimit',0);$('setTheme
 voiceOn=stored('driveVoice',true);headingUp=stored('driveHeadingUp',true);
 {const unfinished=stored('driveNow',null);if(unfinished?.m)logEnd(unfinished,true)}
 setSheet('mid');showView(location.hash.startsWith('#convoy=')||session?'convoy':'trip');
-renderFields();startMap();restoreRoute();if(!map)showBoard(true);offerShared();window.addEventListener('hashchange',offerShared);
+renderFields();startMap();drawDesk();if(!deskFromLink()&&desk.me&&desk.rooms.length&&!session&&!location.hash)showView('control');for(const r of desk.rooms)if(!rooms.has(r.id))deskFollow(r.id);restoreRoute();if(!map)showBoard(true);offerShared();window.addEventListener('hashchange',offerShared);
 if(routes.length&&!wide.matches)$('tripedit').open=false;
 </script></body></html>
