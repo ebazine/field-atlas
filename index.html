@@ -2644,11 +2644,11 @@ function tripMoves(r=routes[ri]){
  });
  return moves=list;
 }
-const isTurn=m=>m.type!=='arrive'&&m.type!=='depart',turnCount=list=>{const n=list.filter(isTurn).length;return n+(n===1?' turn':' turns')};
+const isTurn=m=>m.type!=='arrive'&&m.type!=='depart'&&(m.type.includes('round')||m.type==='rotary'||!!m.mod&&m.mod!=='straight'),turnCount=list=>{const n=list.filter(isTurn).length;return n+(n===1?' turn':' turns')};
 function moveWords(m){return m.type==='arrive'?(m.leg<m.nav.ends.length-1?'Stop: ':'Arrive: ')+shortName(order[m.leg+1]||'Destination',m.leg+1):m.text}
 function moveTime(m,t){return m.type==='arrive'?t.rows[m.leg+1]?.arrive:t.rows[m.leg]?.leave+m.into*pace()*1000}
 function moveRow(m,tag,side,sub){
- const row=el(tag,'move'+(m.type==='arrive'?' stop':'')),tile=el('span','tile'),w=el('span','what'),lane=laneAdvice(m);tile.innerHTML=turnArrow(m);tile.setAttribute('aria-hidden','true');
+ const row=el(tag,'move'+(m.type==='arrive'?' stop':'')),tile=el('span','tile'),w=el('span','what'),lane=laneAdvice(m);tile.innerHTML=turnArrow(m.type==='depart'?{}:m);tile.setAttribute('aria-hidden','true');
  if(tag==='button')row.type='button';w.append(el('b','',moveWords(m)));if(lane?.exact){const l=el('span','movelane');l.append(laneStrip(lane,m),el('small','',lane.text));w.append(l)}if(sub)w.append(el('small','',sub));
  row.append(tile,w,el('span','when',side));return row;
 }
