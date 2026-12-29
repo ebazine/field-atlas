@@ -704,18 +704,19 @@ function tidy(p){ // one OpenStreetMap entry, reduced to what we show and keep o
 }
 // Search along a path, or in a circle when the path is one point. Falls back to what is stored on the phone.
 async function findPlaces(kinds,path,token,note=()=>{},opt={}){
- const radius=opt.radius||(path.length>1?2000:12000),circle='(around:'+radius+','+path.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join(',')+')';let items,stale=false,backup=false,cut=false;
+ const radius=opt.radius||(path.length>1?2000:12000),circle='(around:'+radius+','+path.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join(',')+')';let items,stale=false,backup=false,cut=false;const missed=[];
  if(navigator.onLine)try{
   let els;try{els=await overpass('[out:json][timeout:25];('+kinds.flatMap(c=>c.q).map(f=>f+circle+';').join('')+');out center tags '+(kinds.length>1?1500:opt.radius?400:120)+';')}
   catch{
    els=[];backup=true;const alive=()=>token===null||token===searchRevision;
-   for(const c of kinds){if(!alive())break;const found=await placesByBoxes(c.word,path,alive,(i,n)=>note('Searching'+(kinds.length>1?' for '+c.label.toLowerCase():'')+'… '+i+' of '+n),{pad:opt.radius?opt.radius/111000:0,max:opt.maxBoxes||8});cut||=!!found.cut;found.forEach(x=>x.only=c.id);els.push(...found)}
+   let down=false;for(const c of kinds){if(!alive())break;if(down){missed.push(c.id);continue}const found=await placesByBoxes(c.word,path,alive,(i,n)=>note('Searching'+(kinds.length>1?' for '+c.label.toLowerCase():'')+'… '+i+' of '+n),{pad:opt.radius?opt.radius/111000:0,max:opt.maxBoxes||8});cut||=!!found.cut;down=!!found.down;if(found.missed)missed.push(c.id);found.forEach(x=>x.only=c.id);els.push(...found)}
   }
-  items=els.map(x=>{const i=tidy(x);if(i&&x.only)i.cats=[x.only];return i}).filter(Boolean);storePlaces(items);
+  if(missed.length&&!els.length)throw Error('The place search did not answer.');
+  items=els.map(x=>{const i=tidy(x);if(i&&x.only)i.cats=[x.only];return i}).filter(Boolean);storePlaces(items);if(missed.length)items.push(...Object.values(stored('nearby',{})).filter(i=>i.cats?.some(c=>missed.includes(c))));
  }catch(e){items=null}
  if(!items){stale=true;const ids=kinds.map(c=>c.id);items=Object.values(stored('nearby',{})).filter(i=>i.cats?.some(c=>ids.includes(c)))}
  const seen=new Set(),limit=radius+500;
- return {stale,backup,cut,items:items.filter(i=>!seen.has(i.key)&&seen.add(i.key)).map(i=>({...i,off:offRoute(i,path)})).filter(i=>i.off<=limit)};
+ return {stale,backup,cut,missed:stale?kinds.map(c=>c.id):missed,items:items.filter(i=>!seen.has(i.key)&&seen.add(i.key)).map(i=>({...i,off:offRoute(i,path)})).filter(i=>i.off<=limit)};
 }
 function storePlaces(items){const all=stored('nearby',{});for(const i of items)all[i.key]={...i,saved:Date.now()};const keep=Object.entries(all).sort((a,b)=>b[1].saved-a[1].saved).slice(0,1500);persist('nearby',Object.fromEntries(keep))}
 function alongRoute(items,r=routes[ri]){const n=r&&buildNav(r);return items.map(i=>({...i,along:n?matchRoute(i,n,null,0,n.total)?.along??0:null}))}
@@ -741,7 +742,7 @@ $('search').onclick=async()=>{
   const res=await findPlaces([cat],path,token,say);if(token!==searchRevision)return;
   finds=path.length>1?alongRoute(res.items).sort((a,b)=>a.along-b.along).slice(0,60):res.items.map(i=>({...i,along:null})).sort((a,b)=>a.off-b.off).slice(0,40);
   $('places').replaceChildren(...finds.map(i=>placeCard(i,cat)));if(finds.length){const att=el('small','attr');att.innerHTML='Data '+OSM.attribution;$('places').append(att)}
-  say(finds.length?finds.length+(finds.length===1?' place':' places')+(path.length>1?', in the order you pass them':', closest first')+(res.stale?'. From this phone, because the search could not be reached.':'.'):res.stale?'The search could not be reached and nothing is stored on this phone for this area.':'Nothing mapped here. That does not mean there is nothing: ask locally.');
+  say(finds.length?finds.length+(finds.length===1?' place':' places')+(path.length>1?', in the order you pass them':', closest first')+(res.stale?'. From this phone, because the search could not be reached.':res.missed.length?'. Part of the search failed, so some may be missing. Try again in a minute.':'.'):res.stale?'The search could not be reached and nothing is stored on this phone for this area.':'Nothing mapped here. That does not mean there is nothing: ask locally.');
   drawFinds();if(finds.length&&map&&path.length===1){const b=new MapBounds();finds.slice(0,12).forEach(p=>b.extend(p));map.fitBounds(b,40)}
  }catch(e){say(e.message)}finally{if(token===searchRevision)$('search').disabled=false}
 };
@@ -761,14 +762,16 @@ async function overpass(query){
  }
  throw last;
 }
-// Backup: Nominatim searches boxes along the road, one request per second.
+// Backup: Nominatim searches boxes along the road, one request per second. A failed box is tried once more. The rest is kept, and out.missed says how many boxes are missing.
 async function placesByBoxes(word,path,alive,note,{pad:wider=0,max=8}={}){
  const boxes=[],out=[],pad=wider||(path.length>1?.02:.11);let cur=null;
  for(const p of path){if(!cur||metresBetween(cur.start,p)>25000){cur={start:p,s:p.lat,n:p.lat,w:p.lng,e:p.lng};boxes.push(cur)}cur.s=Math.min(cur.s,p.lat);cur.n=Math.max(cur.n,p.lat);cur.w=Math.min(cur.w,p.lng);cur.e=Math.max(cur.e,p.lng)}
- const use=boxes.slice(0,max);out.cut=boxes.length>max;
+ const use=boxes.slice(0,max);out.cut=boxes.length>max;out.missed=0;let row=0;
  for(const [i,b] of use.entries()){
   if(!alive())break;if(use.length>1)note(i+1,use.length);
-  const list=await nominatim(word,40,{viewbox:[b.w-pad,b.n+pad,b.e+pad,b.s-pad].map(v=>v.toFixed(4)).join(','),bounded:'1',layer:'poi',extratags:'1'});
+  const ask=()=>nominatim(word,40,{viewbox:[b.w-pad,b.n+pad,b.e+pad,b.s-pad].map(v=>v.toFixed(4)).join(','),bounded:'1',layer:'poi',extratags:'1'});let list;
+  try{list=await ask().catch(async e=>{if(/busy/.test(e.message)||!navigator.onLine)throw e;await new Promise(r=>setTimeout(r,2500));return ask()});row=0}
+  catch(e){out.missed++;if(++row>1||/busy/.test(e.message)||!navigator.onLine){out.missed+=use.length-i-1;out.down=true;break}continue}
   for(const x of list)out.push({type:x.osm_type,id:x.osm_id,lat:Number(x.lat),lon:Number(x.lon),tags:{...(x.extratags||{}),name:x.name||'',fallbackAddress:String(x.display_name||'').split(', ').slice(1,4).join(', ')}});
  }
  return out;
@@ -2394,7 +2397,7 @@ $('tripPack').onclick=async()=>{
  const r=routes[ri];if(!r)return;if(!navigator.onLine){notifyMessage('No signal. Do this before you leave.');return}
  $('tripPack').disabled=true;notifyMessage('Saving help and fuel along the route…');
  try{const kinds=cats.filter(c=>['hospital','nurse','police','fuel'].includes(c.id)),res=await findPlaces(kinds,thinPath(r.coords),null,notifyMessage);
-  if(res.stale)throw Error('The place search is busy. Try again in a minute.');
+  if(res.stale||res.missed.length)throw Error('The place search is busy. Try again in a minute.');
   const n=k=>res.items.filter(i=>i.cats.some(c=>k.includes(c))).length;notifyMessage('Saved on this phone: '+n(['hospital','nurse'])+' hospitals and clinics, '+n(['fuel'])+' fuel stations, '+n(['police'])+' police.');
  }catch(e){notifyMessage(e.message)}finally{$('tripPack').disabled=false}
 };
@@ -2641,6 +2644,7 @@ function pickMedical(hospitals,clinics,r){
  for(let a=0;a<c.length;a++){if(need<2)test([a]);for(let b=a+1;b<c.length;b++){if(need<3)test([a,b]);for(let d=b+1;d<c.length;d++)test([a,b,d])}}
  return best.map(i=>c[i]).sort((a,b)=>a.along-b.along);
 }
+const missedWords=ids=>{const w=[...new Set(ids.map(i=>({hospital:'hospitals',nurse:'clinics',police:'police',fuel:'fuel'})[i]))];return w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1):w[0]},noCare=st=>st.missed.some(i=>i==='hospital'||i==='nurse');
 const stationKinds=[['police','P','Police','#24418f',3,5000],['fuel','F','Fuel','#33413c',3,2000]];
 async function sheetStations(r,note){
  const path=thinPath(r.coords),kind=id=>cats.find(c=>c.id===id),opt={maxBoxes:20,note};
@@ -2648,7 +2652,7 @@ async function sheetStations(r,note){
  note('Finding clinics, police and fuel…');const b=await findPlaces([kind('nurse'),kind('police'),kind('fuel')],path,null,note,{...opt,radius:5000});
  const all=alongRoute([...a.items,...b.items],r),mark=(shown,letter,color)=>shown.forEach((s,i)=>{s.code=letter+(i+1);s.color=color}),near=(test,far)=>uniqueStations(all.filter(i=>test(i.cats)&&i.off<=far)),hospitals=near(k=>k.includes('hospital'),15000),clinics=near(k=>k.includes('nurse')&&!k.includes('hospital'),3000).filter(x=>!hospitals.some(h=>metresBetween(h,x)<300)),medical=pickMedical(hospitals,clinics,r);
  mark(medical,'M','#b3261e');const groups=[{id:'medical',far:15,shown:medical,found:[...hospitals,...clinics]},...stationKinds.map(([id,letter,label,color,max,far])=>{const found=near(k=>k.includes(id),far),shown=spreadOut(found,max);mark(shown,letter,color);return {id,far:far/1000,found,shown}})];
- return {groups,stale:a.stale||b.stale,backup:a.backup||b.backup,cut:a.cut||b.cut,medical};
+ return {groups,stale:a.stale&&b.stale,backup:a.backup||b.backup,missed:[...a.missed,...b.missed],cut:a.cut||b.cut,medical};
 }
 // Drive time from every stop to the closest of the medical contacts, by road where the route service answers.
 async function nearestCare(stopsAt,hospitals){
@@ -2770,6 +2774,7 @@ async function buildSheet(form,note){
  const cars=Math.max(1,sheetCars().length),strip=el('div','strip');[['route',lengthText(t.km),'one way'],['wheel',duration(t.drive),'driving'],['clock',dayTime(t.start,t.start)+' to '+dayTime(t.end,t.start),'leave and arrive'],['car',cars+(cars===1?' car':' cars'),form.people.length?form.people.length+(form.people.length===1?' traveller':' travellers'):'travellers not listed']].forEach(([ic,a,b])=>{const d=el('div');d.innerHTML=icon(ic);const w=el('span');w.append(el('b','',a),el('small','',b));d.append(w);strip.append(d)});
  top.append(head,qr);one.append(top);
  if(st.stale)one.append(doc.p('Prepared without access to the place search. Stations come from data stored earlier on the phone and may be missing or out of date. Create this sheet again with a connection before you submit it.','warnbox'));
+ else if(st.missed.length)one.append(doc.p('Part of the search for '+missedWords(st.missed)+' failed, so some may be missing. Create this sheet again before you submit it.','warnbox'));
  one.append(strip,doc.facts([['Purpose',f.shPurpose,1],['Unit',f.shUnit],['Trip lead',[f.shLead,f.shLeadPhone].filter(Boolean).join(', ')],['Return',f.shBack],['Overnight',f.shNight],['Vehicles',f.shVehicle,1],['Communications',f.shComms,1]]));
  const day=dayPicture(t,points[0]);if(day)one.append(doc.part('Daylight and driving',day,doc.p(t.dark>=60000?'Blue: driving in daylight. Red: '+duration(t.dark/1000)+' of driving in the dark. Yellow: stops.':'All driving is in daylight. Yellow: stops.','hint')));
  const key=el('p','key');[['1','#ffc72c','Stops'],['M1','#b3261e','Medical'],['P1','#24418f','Police'],['F1','#33413c','Fuel']].forEach(([c,k,l],i)=>{const s=el('span'),b=el('b','',c);b.style.background=k;if(!i)b.style.color='#1b2422';s.append(b,l);key.append(s)});for(const [cls,l] of [['main','Planned route'],...(alts.list.length?[['alt','Backup route']]:[])]){const s=el('span');s.append(el('i',cls),l);key.append(s)}
@@ -2787,8 +2792,8 @@ async function buildSheet(form,note){
  const med=doc.part('Medical contacts, police and fuel');
  const served=s=>{const l=care.map((c,i)=>c&&c.h.key===s.key?{...c,i}:null).filter(Boolean).sort((a,b)=>(a.t??a.m)-(b.t??b.m));const c=l[0];return c?(c.road?duration(c.t*pace())+' from '+short[c.i]:lengthText(c.m)+' from '+short[c.i]+', straight line'):lengthText(s.off)+' off the road'};
  if(st.medical.length)med.append(doc.table(['No.','Hospital or doctor','Where','Way there','Phone','Confirmed'],st.medical.map(s=>[codeTag(s),doc.two(placeName(s),[s.clinic?'Clinic or doctor':'Hospital',/^Emergency/.test(s.extra)?'emergency department listed':''].filter(Boolean).join(', ')),doc.two(kmMark(s.along),at5(s)),served(s),ph(s.phone),el('span','tick')]),'stations'));
- else med.append(doc.p(st.stale?'No medical contact is stored on the phone. The search could not be reached, so this does not mean there is none.':'No hospital is mapped within 15 km of the route, and no clinic within 3 km. Ask locally.','warnbox'));
- for(const g of st.groups.slice(1)){const p=el('p','stationline');p.append(el('b','',g.id==='police'?'Police: ':'Fuel: '));if(!g.shown.length)p.append(st.stale?'none stored on the phone.':'none mapped within '+g.far+' km.');g.shown.forEach((s,i)=>{p.append(codeTag(s),' '+placeName(s,{id:g.id})+' ('+kmMark(s.along)+(s.phone?', '+s.phone:'')+')'+(i<g.shown.length-1?'  ':''))});med.append(p)}
+ else med.append(doc.p(noCare(st)?'No medical contact is stored on the phone. The search did not work, so this does not mean there is none.':'No hospital is mapped within 15 km of the route, and no clinic within 3 km. Ask locally.','warnbox'));
+ for(const g of st.groups.slice(1)){const p=el('p','stationline');p.append(el('b','',g.id==='police'?'Police: ':'Fuel: '));if(!g.shown.length)p.append(st.missed.includes(g.id)?'not known, because the search failed.':'none mapped within '+g.far+' km.');g.shown.forEach((s,i)=>{p.append(codeTag(s),' '+placeName(s,{id:g.id})+' ('+kmMark(s.along)+(s.phone?', '+s.phone:'')+')'+(i<g.shown.length-1?'  ':''))});med.append(p)}
  med.append(doc.p('From OpenStreetMap, kept by volunteers. Call each medical contact, confirm it can treat emergencies, then tick it.'+(st.backup&&!st.stale?' The main search was busy, so places may be missing.':''),'hint'));two.append(med);
  const ext=[...form.ext.filter(p=>p.slice(1).some(Boolean)).map(([role,n,o,phone])=>[role,doc.two(n||o,n?o:''),ph(phone)]),...contacts().map(c=>['Emergency contact',doc.two(c.name),ph(c.phone)]),...(f.shCheckName||f.shCheckPhone?[['Check-in',doc.two(f.shCheckName),ph(f.shCheckPhone)]]:[])];while(ext.length<2)ext.push(['','','']);
  const people=form.people.map(p=>[p[0],ph(p[1]),ph(p[2])]);while(people.length<2)people.push(['','','']);
@@ -2796,7 +2801,7 @@ async function buildSheet(form,note){
 
  const risks=[],add=(ic,what,why)=>{const w=el('span','risk');w.innerHTML=icon(ic);w.append(doc.two(what,why));risks.push([w,el('span','level','Low   Medium   High'),''])};
  if(t.dark>=600000)add('moon','Driving in the dark',duration(t.dark/1000)+' before sunrise or after sunset');
- if(!st.medical.length)add('cross','No medical contact found',st.stale?'The search did not work, so this is not confirmed':'None mapped near the route');
+ if(!st.medical.length)add('cross','No medical contact found',noCare(st)?'The search did not work, so this is not confirmed':'None mapped near the route');
  else if(worst.d>10000||st.medical.every(m=>m.clinic))add('cross','Far from medical care',(worst.d>10000?lengthText(worst.d)+' at '+kmMark(worst.m):'')+(st.medical.every(m=>m.clinic)?(worst.d>10000?'; ':'')+'only clinics, no hospital':''));
  const wet=(rain||[]).filter(x=>x&&(x.rain>=15||x.code>=95)).map(x=>shortNameOf(x.name)||'the start');if(wet.length)add('rain','Heavy rain or storms','Forecast at '+wet.slice(0,3).join(', '));
  if(reports.length)add('warn','Road reports',[...new Set(reports.map(x=>roadKinds[kindOf(x.r)].label))].slice(0,3).join(', ')+' on this route');
