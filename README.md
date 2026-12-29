@@ -16,7 +16,7 @@ community services: keep the attribution visible and keep traffic light.
 
 - **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, two-page security sheet (route map with backup roads, daylight and weather, up to three medical contacts, police and fuel, partners and local contacts, risks, clearance), checklist, fuel estimate.
 - **Places**: fuel, care, police, food and more along the route. "Offline" stores care, police and fuel for the trip.
-- **Drive**: turn guidance, find ahead, skip a stop, speed warning, drive log with CSV export.
+- **Drive**: turn guidance with the turn after next and lane advice (exact lanes where OpenStreetMap has them, otherwise a general rule), find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports.
 
 ## Data and storage
