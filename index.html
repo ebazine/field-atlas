@@ -126,6 +126,18 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 .drive-mode #alertstack{position:absolute;z-index:7;top:10px;left:10px;right:10px}.drive-mode #convoyToast{bottom:calc(190px + var(--safe-b));left:12px;right:80px;font-size:18px;font-weight:700}.drive-mode #boardBar{display:none}.drive-mode dialog{font-size:17px}.drive-mode dialog button,.drive-mode dialog .btn{min-height:54px;font-size:17px}
 .person{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--line);padding:10px 0}.person input{padding-left:10px!important;padding-right:6px!important;min-width:0}.person input:first-child{grid-column:1/3;width:calc(100% - 44px)!important}.person.ext input:nth-child(2){grid-column:1/3}.person .mini{position:absolute;right:0;top:12px}.sheetgo{position:sticky;bottom:0;background:var(--bg);padding:8px 0}
 
+/* Every turn: arrows joined by the road between them */
+.block>summary .count{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted)}.block>summary .count~*,.block>summary:has(.count)::after{margin-left:0}.stepgo{margin:2px 0 8px}#turnsbox>.linkbtn{display:flex;min-height:44px;align-items:center}.movelane+small{margin-top:4px}
+.moves{list-style:none;padding:0;margin:4px 0 10px}.moves li{position:relative}.move{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:52px;padding:4px 0;border:0;border-radius:8px;background:none;text-align:left;font-weight:400}.move .tile{flex:none;width:44px;height:44px;border-radius:9px;background:var(--sign);color:#fff;padding:7px;position:relative;z-index:1}.move.stop .tile{background:var(--yellow);color:#1b2422}
+.tile svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tile text{fill:currentColor;stroke:none;font:800 10px Overpass,sans-serif;text-anchor:middle}
+.move .what{flex:1;min-width:0;line-height:1.25}.move .what b,.move .what small{display:block;overflow-wrap:anywhere}.move .what b{font-size:16px;font-weight:650}.move.stop .what b{font-weight:800}.move .when{flex:none;font-size:15px;font-weight:650}.move .when:empty{display:none}
+.moves .gap{display:block;margin-left:21px;padding:5px 0 5px 34px;border-left:3px dotted var(--muted);font-size:14px;color:var(--muted);line-height:1.3}.movelane{display:flex;align-items:center;gap:8px;margin-top:4px}.movelane .lanes{border-color:var(--muted)}.movelane .lanes>span{width:24px;height:28px;padding:1px 2px}.movelane .lanes>span+span{border-left:1.500px dashed var(--muted)}.movelane .lanes>.ok{background:var(--sign);color:#fff}
+.turntip{background:none;border:0}.turntip svg{display:block;width:34px;height:34px;overflow:visible}.turntip path{fill:#ffc72c;stroke:#1b2422;stroke-width:3;stroke-linejoin:round}
+#turncard{position:absolute;z-index:7;left:10px;right:10px;bottom:calc(var(--sheet) + 26px);max-width:460px;margin:auto;background:var(--bg);border-radius:14px;box-shadow:0 4px 20px #0006;padding:10px 12px 12px}.turntop{display:flex;align-items:flex-start;gap:6px}#turncardrow{flex:1;min-width:0}#turncardrow .what b{font-size:19px;font-weight:800}#turncardnext{font-size:15px;color:var(--muted);line-height:1.3;margin:4px 0 0}#turncardnext:empty{display:none}
+.turnnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:10px}.turnnav button{min-height:50px;font-size:17px}#turncount{font-weight:650;min-width:66px;text-align:center}.drive-mode #turncard{display:none}
+.drive-mode #driveTurns:not([hidden]){display:flex!important;position:absolute;z-index:6;left:10px;top:10px;min-height:50px;padding:6px 16px 6px 12px;background:#0f1614e6;color:#fff;border:1.500px solid #ffffff66;border-radius:12px;font-size:17px;font-weight:750}.drive-mode #navbox{cursor:pointer}
+#turnsDialog .move .what b{font-size:19px;font-weight:700}#turnsDialog .move .when{font-size:19px;font-weight:800}#turnsDialog .move .tile{width:52px;height:52px}#turnsDialog .gap{margin-left:25px;font-size:16px}#turnsDialog .now .move{background:var(--soft);padding:8px;margin:0 -8px;width:calc(100% + 16px)}
+
 /* The security sheet: two A4 pages, the same on screen and on paper. Sizes follow --s, which shrinks a page that is too full. */
 #printsheet{display:none}#printsheet.open,#printsheet.measure{display:block;position:fixed;inset:0;z-index:40;overflow:auto;background:#5d6965}#printsheet.measure{visibility:hidden;z-index:-1}.sheetbar{position:sticky;top:0;left:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--bg);padding:calc(8px + var(--safe-t)) 10px 8px;border-bottom:1px solid var(--line)}#sheetHint{flex:1 1 100%;text-align:center;font-size:15px;color:var(--note)}#sheetHint:empty{display:none}
 #sheetpaper{zoom:var(--fit,1);width:210mm;margin:16px auto;color:#111;color-scheme:light;font-size:13px}.paper{background:#fff;padding:14mm 12mm 12mm;margin-bottom:16px}
@@ -149,9 +161,10 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  #app{--rail:92px;--pw:clamp(300px,34vw,430px)}.mapcard{inset:0 0 0 calc(var(--rail) + var(--pw) + env(safe-area-inset-left))}
  #tabs{top:0;right:auto;height:auto;width:calc(var(--rail) + env(safe-area-inset-left));grid-template-columns:1fr;grid-auto-rows:minmax(0,72px);align-content:center;gap:6px;padding:72px 8px 72px calc(8px + env(safe-area-inset-left));border:0;border-right:1px solid var(--line)}#tabs button{min-height:0}
  #panel{top:0;bottom:0;right:auto;left:calc(var(--rail) + env(safe-area-inset-left));width:var(--pw);height:auto!important;border-radius:0;box-shadow:none;border-right:1px solid var(--line);z-index:7}#grip{display:none}#views{padding:16px 18px 30px;overflow-y:auto!important}
- .leaflet-bottom{bottom:0}#topbar::before{display:none}#topbar{left:calc(var(--rail) + var(--pw) + env(safe-area-inset-left) + 12px);right:12px;top:12px}#maptools{top:66px;right:12px}.wideonly{display:inline-flex}#convoyToast{bottom:18px;left:calc(var(--rail) + var(--pw))}
+ #turncard{bottom:26px}.leaflet-bottom{bottom:0}#topbar::before{display:none}#topbar{left:calc(var(--rail) + var(--pw) + env(safe-area-inset-left) + 12px);right:12px;top:12px}#maptools{top:66px;right:12px}.wideonly{display:inline-flex}#convoyToast{bottom:18px;left:calc(var(--rail) + var(--pw))}
 }
 @media (orientation:landscape) and (max-height:560px){
+ #turncard{padding:6px 10px 8px;max-width:400px}#turncardnext{display:none}.turnnav{margin-top:4px}.turnnav button{min-height:44px}
  #app{--rail:76px}#tabs{padding-top:4px;padding-bottom:4px;grid-auto-rows:minmax(0,1fr);align-content:stretch}#tabs button{font-size:12px;gap:0}#tabs .icon{width:22px;height:22px}#maptools .wideonly{display:none}
  .signboard th,.signboard td{font-size:17px;padding:3px 0}.signboard .km{font-size:16px;padding-left:8px}.signboard td{padding-left:8px}.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.iconrow button{font-size:13px}
  .drive-mode .mapcard{grid-template-columns:clamp(270px,40vw,380px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.drive-mode .maparea{grid-column:2;grid-row:1/-1}.drive-mode .drive-top{grid-column:1;grid-row:1}.drive-mode .drive-bottom{grid-column:1;grid-row:2;align-self:end}
@@ -174,6 +187,8 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
   <div id="drivenet" class="drivemodeonly" role="status" hidden></div>
   <div id="maptools"><button type="button" id="mapin" class="wideonly" aria-label="Zoom in" data-icon="plus"></button><button type="button" id="mapout" class="wideonly" aria-label="Zoom out" data-icon="minus"></button><button type="button" id="mapfit" aria-label="Show the whole route" data-icon="fit"></button><button type="button" id="maplocate" aria-label="Show my position" data-icon="loc"></button></div>
   <div id="drivetools" class="drivemodeonly"><button type="button" id="driveBreak" aria-label="Ask the convoy for a break"></button><button type="button" id="drivevoice"></button><button type="button" id="drivenorth"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="compassneedle" style="transform-origin:12px 12px"><path d="M12 3l4 9H8z" fill="#ff7a66" stroke="#ff7a66"/><path d="M12 21l4-9H8z" fill="#fff"/></g></svg></button><button type="button" id="driveplus" aria-label="Zoom in">+</button><button type="button" id="driveminus" aria-label="Zoom out">−</button></div>
+  <button type="button" id="driveTurns" class="drivemodeonly" hidden><span data-icon="list"></span><span id="driveTurnsText"></span></button>
+  <div id="turncard" role="group" aria-label="Turn by turn on the map" hidden><div class="turntop"><div id="turncardrow" aria-live="polite"></div><button type="button" id="turnclose" class="mini" aria-label="Close" data-icon="x"></button></div><p id="turncardnext"></p><div class="turnnav"><button type="button" id="turnprev">Back</button><span id="turncount"></span><button type="button" id="turnnext" class="primary">Next</button></div></div>
   <button type="button" id="recenter" class="drivemodeonly" hidden>Back to my car</button>
   <small id="driveattr" class="drivemodeonly">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
  </div>
@@ -259,6 +274,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <dialog id="tripsDialog" aria-labelledby="tripsh"><div class="heading"><h2 id="tripsh">My trips</h2><button data-close>Close</button></div><form id="tripsForm" class="inline"><input id="tripName" maxlength="60" aria-label="Name for this trip" placeholder="Name this trip"><button class="primary">Save current trip</button></form><p id="tripsMsg" class="notice" role="status"></p><div id="tripsList"></div></dialog>
 <dialog id="shareDialog" aria-labelledby="shareh"><div class="heading"><h2 id="shareh">Share this trip</h2><button data-close>Close</button></div><p class="note">The link holds the stops, times and road conditions. Anyone who has it can see them.</p><div class="actions"><button type="button" class="primary" id="shareSend">Share link</button><button type="button" id="shareCopy">Copy link</button><button type="button" id="shareGpx">Save as GPX file</button></div><p id="shareMsg" class="notice" role="status"></p><div id="shareQr" class="qr"></div></dialog>
 <dialog id="logDialog" aria-labelledby="logh"><div class="heading"><h2 id="logh">Drive log</h2><button data-close>Close</button></div><p class="note">Each time you use Driving view, the distance and time are measured by GPS and kept on this phone.</p><p id="logSum"></p><div class="actions"><button type="button" id="logCsv" class="primary">Save as CSV file</button></div><div id="logList"></div></dialog>
+<dialog id="turnsDialog" aria-labelledby="turnsh"><div class="heading"><h2 id="turnsh">Turns ahead</h2><button data-close>Close</button></div><p id="livenote" class="notice" role="status"></p><div id="liveturns"></div></dialog>
 <dialog id="findDialog" aria-labelledby="findh"><div class="heading"><h2 id="findh">Find ahead</h2><button data-close>Close</button></div><div id="findgrid" class="picgrid"></div><p id="findmsg" class="notice" role="status"></p><div id="findlist"></div><button type="button" id="driveSkip" class="wide" hidden>Skip the next stop</button></dialog>
 <dialog id="spacingDialog"><div class="heading"><h2>Convoy spacing</h2><button data-close>Close</button></div>
 <form id="spacingForm"><fieldset id="spacingFields">
@@ -311,7 +327,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <dialog id="manual" aria-labelledby="manh"><div class="heading"><h2 id="manh">Field guide</h2><button data-close>Close</button></div>
 <h3>Plan a trip</h3><p>Type a town, address or coordinates and pick a suggestion. If it isn’t listed, tap “Search OpenStreetMap”. You can also pick a spot on the map, or press and hold the map anywhere to go there, add a stop or report a problem. Leave the start empty to begin from where you are.</p><p>Set when you leave and how long you stay at each stop. The sign then shows when you arrive, and warns you if you would be driving in the dark. Choose slower road conditions for dirt roads or rain: times from the map assume good roads and no traffic.</p>
 <h3>Find places</h3><p>Pick a kind of place to list what is mapped within about 2 km of your route, in the order you will pass it. OpenStreetMap is made by volunteers, so call ahead before you rely on a clinic, fuel station or charger.</p>
-<h3>Driving view</h3><p>You get the next turn on screen and by voice, the turn after it, and which lane to use. Lane arrows appear where the map holds the painted lanes. Elsewhere you get a general reminder such as “Keep right”: signs and road markings always come first. You also get your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
+<h3>Turn by turn</h3><p>A planned trip lists every turn to the destination, with the distance and time of each. Tap one, or “Step through on the map”, to see it on the map. “2nd road on the right” counts only roads that are on the map since the turn before, so small tracks can be missing: trust the distance first.</p><h3>Driving view</h3><p>You get the next turn on screen and by voice, the turn after it, and which lane to use. Tap the sign, or “turns left” on the map, for every turn still ahead with its distance. Lane arrows appear where the map holds the painted lanes. Elsewhere you get a general reminder such as “Keep right”: signs and road markings always come first. You also get your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
 <h3>Convoy</h3><p>Create a convoy and share the invitation or its QR code. Cars see each other when “Share my GPS” is on. A new road report warns every car that has not passed that place. When a car reaches a planned stop or the destination, the others are told.</p>
 <h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a two-page document to print or save as PDF for a security clearance. It holds the route on a map with backup roads, daylight and weather, up to three hospitals or doctors, police and fuel stations, your partners and local contacts, risks and space for a decision. The QR code on it opens the route with directions. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
 <div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div></dialog>
@@ -355,6 +371,7 @@ const paths={
  folder:'<path d="M3 19V5h6l2 2.500h10V19z"/>',save:'<path d="M6 3h12v18l-6-4.500L6 21z"/>',share:'<path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/>',
  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 20h16"/>',print:'<path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/>',
  search:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',chat:'<path d="M4 4h16v12h-9l-4 4v-4H4z"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.2M4 12h.2M4 18h.2"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
  log:'<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/>',phone:'<path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3z"/>',
  moon:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',rain:'<path d="M7 14a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 6.200 4 4 0 0 1 18 14zM9 17l-1.200 4M15 17l-1.200 4"/>',
@@ -387,6 +404,8 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 // Tapping the dimmed area outside a dialog closes it.
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)d.close();}));
 const example=['Kigali','Kayonza, Rwanda','Ruzizi Tented Lodge, Rwanda'];
+let movesFor=null,moves=[],moveAt=-1,moveLayers=[],movesAll=false,moveSheet='mid';
+const FEW_MOVES=6;
 let stops=['',''],map=null,line=null,altLines=[],pins=[],routes=[],ri=0,order=[],revision=0,searchRevision=0,routeBusy=false;
 const MAX_STOPS=10;
 
@@ -396,6 +415,7 @@ let view='trip',sheet='mid';
 function sheetCover(){return wide.matches||driveActive?0:Math.min($('panel').offsetHeight,innerHeight*.62)}
 function setSheet(size){sheet=size;$('app').dataset.sheet=size;$('app').style.removeProperty('--sheet');$('grip').setAttribute('aria-expanded',size!=='low');setTimeout(()=>{if(size==='low')$('views').scrollTop=0},200)}
 function showView(name,size){
+ closeMove(false);
  view=name;for(const v of document.querySelectorAll('.view'))v.hidden=v.id!=='view-'+name;
  for(const b of document.querySelectorAll('#tabs [data-view]')){if(b.dataset.view===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('views').scrollTop=0;if(size)setSheet(size);else if(sheet==='low')setSheet('mid');
@@ -439,7 +459,7 @@ function pace(){return paceValue}
 function remember(name,p,about=''){if(!name||coordinatePair(name))return;delete placeBook[name];placeBook[name]={lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6),about:cleanText(about,160),used:Date.now()};const keys=Object.keys(placeBook);for(const k of keys.slice(0,Math.max(0,keys.length-80)))if(!stops.includes(k))delete placeBook[k];persist('placeBook',placeBook)}
 function saveExtras(){persist('tripExtras',{stays,depart,pace:paceValue})}
 function clearFinds(){searchRevision++;finds=[];drawFinds();$('places').replaceChildren();$('placemsg').textContent=''}
-function clean(){saveItinerary();if(convoyReady)drawBoard();revision++;clearFinds();routeBusy=false;$('plan').disabled=false;$('plan').textContent='Plan route';routes=[];order=[];routePts=[];clearLayers();$('routebox').hidden=true;$('planmsg').textContent='';if(category)serviceControls();renderSign()}
+function clean(){saveItinerary();closeMove(false);if(convoyReady)drawBoard();revision++;clearFinds();routeBusy=false;$('plan').disabled=false;$('plan').textContent='Plan route';routes=[];order=[];routePts=[];clearLayers();$('routebox').hidden=true;$('planmsg').textContent='';if(category)serviceControls();renderSign()}
 function clearLayers(){if(line)line.setMap(null);altLines.forEach(l=>l.remove());pins.forEach(p=>p.setMap(null));line=null;pins=[];altLines=[]}
 function setStop(i,name,p,about){stops[i]=name;if(p)remember(name,p,about);clean();renderFields();autoPlan()}
 function autoPlan(){if(stops.slice(1).every(s=>s.trim())&&navigator.onLine&&!driveActive)planRoute()}
@@ -535,7 +555,7 @@ function nominatim(q,limit=1,extra={}){const params={format:'jsonv2',q,limit:Str
 async function resolvePoint(s){const p=coordinatePair(s);if(p)return p;if(placeBook[s])return {lat:placeBook[s].lat,lng:placeBook[s].lng};const parts=s.split(',').map(x=>x.trim()).filter(Boolean),tries=[...new Set([s,parts.length>2?parts[0]+', '+parts.at(-1):'',parts.length>1?parts[0]:''].filter(Boolean))];let point=null;for(const q of tries){const list=await nominatim(q,5),hit=list.find(x=>!['country','state','region','province','state_district','county'].includes(x.addresstype))||list[0];point=hit&&validPosition(hit.lat,hit.lon);if(point){remember(s,point,String(hit.display_name||'').split(', ').slice(1).join(', '));break}}if(!point)throw new Error('OpenStreetMap could not find “'+s+'”. Add the town, or pick the spot on the map.');return point}
 function compass(b){return ['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round((b||0)/45)%8]}
 function stepText(s){const m=s.maneuver||{},road=s.name||s.ref||'',onto=road?' onto '+road:'',mod=m.modifier||'';switch(m.type){case 'depart':return 'Head '+compass(m.bearing_after)+(road?' on '+road:'');case 'arrive':return 'Arrive at the stop';case 'roundabout':case 'rotary':return 'At the roundabout'+(m.exit?', take exit '+m.exit:'')+onto;case 'exit roundabout':case 'exit rotary':return 'Leave the roundabout'+onto;case 'merge':return 'Merge'+(mod&&mod!=='straight'?' '+mod:'')+onto;case 'fork':return 'Keep '+(mod||'ahead')+' at the fork'+onto;case 'on ramp':return 'Take the ramp'+onto;case 'off ramp':return 'Take the exit'+onto;case 'end of road':return 'At the end of the road, turn '+mod+onto;case 'continue':case 'new name':return 'Continue'+(mod&&mod!=='straight'?' '+mod:'')+(road?' on '+road:'');default:return (mod==='straight'||!mod?'Continue':'Turn '+mod)+onto}}
-function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];const at=[];(l.steps||[]).forEach(s=>{at.push(c.length);(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x]))});return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).map((s,i)=>({text:stepText(s),name:s.name||s.ref||'',side:s.driving_side||'right',b:[s.maneuver?.bearing_before,s.maneuver?.bearing_after],...(s.intersections?.[0]?.lanes?.length>1?{lanes:s.intersections[0].lanes.slice(0,8).map(x=>({ok:!!x.valid,d:(x.indications||[]).slice(0,3)}))}:{}),distanceMeters:s.distance,duration:s.duration,i:at[i],type:s.maneuver?.type||'',mod:s.maneuver?.modifier||'',exit:s.maneuver?.exit||0})).filter(s=>s.distanceMeters>0||s.type==='arrive')}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
+function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];const at=[];(l.steps||[]).forEach(s=>{at.push(c.length);(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x]))});return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).map((s,i)=>({text:plainStep(stepText(s)),name:s.name||s.ref||'',side:s.driving_side||'right',nth:sideRoad(l.steps,i),b:[s.maneuver?.bearing_before,s.maneuver?.bearing_after],...(s.intersections?.[0]?.lanes?.length>1?{lanes:s.intersections[0].lanes.slice(0,8).map(x=>({ok:!!x.valid,d:(x.indications||[]).slice(0,3)}))}:{}),distanceMeters:s.distance,duration:s.duration,i:at[i],type:s.maneuver?.type||'',mod:s.maneuver?.modifier||'',exit:s.maneuver?.exit||0})).filter(s=>s.distanceMeters>0||s.type==='arrive')}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
 async function osrm(service,pts,params){let last=new Error('The route service is unavailable. Try again later.');for(const base of OSM.routers){const u=base+'/'+service+'/v1/driving/'+pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';')+'?'+new URLSearchParams(params);try{const d=await getJSON(u,'The route service');if(d.code==='Ok')return d;if(['NoRoute','NoSegment','NoTrips'].includes(d.code))throw Object.assign(new Error('No driving route was found. A place may be too far from a road. Try a nearby town or entrance.'),{final:true});last=new Error(d.message||'The route service could not plan this trip.')}catch(e){if(e.final)throw e;last=e}}throw last}
 // Small helpers that draw on the Leaflet map with the same calls the rest of the planner uses.
 function toLL(p){return Array.isArray(p)?p:[p.lat,p.lng]}
@@ -618,16 +638,15 @@ async function planRoute(){
 $('plan').onclick=planRoute;
 const ALT_STYLE={color:'#6f7f8f',weight:6,opacity:.55};
 function showRoute(idx){
- saveItinerary();ri=idx;const r=routes[idx];rememberRoute(r);clearLayers();const legs=r.legs||[];
+ saveItinerary();closeMove(false);ri=idx;const r=routes[idx];rememberRoute(r);clearLayers();const legs=r.legs||[];
  if(map&&r.coords.length){
   if(!driveActive)routes.forEach((x,j)=>{if(j===idx)return;const l=L.polyline(x.coords,ALT_STYLE).addTo(map.lm);l.on('click',()=>showRoute(j));altLines.push(l)});
   line=new MapLine({map,path:r.coords});styleLine();const bounds=new MapBounds();r.coords.forEach(p=>bounds.extend(p));if(!driveActive)map.fitBounds(bounds,44);
   if(legs.length){const ends=[legs[0].startLocation,...legs.map(l=>l.endLocation)];ends.forEach((l,i)=>{if(l)pins.push(new MapMarker({map,position:l,title:order[i],icon:stopIcon(i,ends.length),zIndex:300}))})}
  }
  $('routebox').hidden=false;const b=$('routes');b.replaceChildren();
- if(routes.length>1){const g=el('div','alts');g.setAttribute('role','group');g.setAttribute('aria-label','Compare routes');routes.forEach((x,j)=>{const c=button('',()=>showRoute(j));c.setAttribute('aria-pressed',j===idx);c.append(el('b','',duration(x.duration*pace())),el('span','',lengthText(x.distanceMeters)),el('small','',x.description||'Route '+(j+1)));g.append(c)});b.append(g)}
- const all=el('details','block');all.append(el('summary','','Directions'));
- legs.forEach((l,i)=>{const d=el('details','leg');d.open=legs.length===1;d.append(el('summary','',order[i]+' to '+order[i+1]));const ol=el('ol');(l.steps||[]).forEach(s=>{const li=el('li');li.append(el('span','',s.text));if(s.distanceMeters>0)li.append(el('small','',lengthText(s.distanceMeters)));ol.append(li)});d.append(ol,link('Open this leg on OpenStreetMap',osmDirURL(pairText(l.startLocation),pairText(l.endLocation)),'linkbtn'));all.append(d)});
+ if(routes.length>1){const g=el('div','alts');g.setAttribute('role','group');g.setAttribute('aria-label','Compare routes');routes.forEach((x,j)=>{const c=button('',()=>showRoute(j));c.setAttribute('aria-pressed',j===idx);c.append(el('b','',duration(x.duration*pace())),el('span','',lengthText(x.distanceMeters)),el('small','',x.description||'Route '+(j+1)),el('small','',turnCount(buildNav(x)?.turns||[])));g.append(c)});b.append(g)}
+ movesAll=false;const all=turnsBlock(r);legs.forEach((l,i)=>all.append(link('Open '+(legs.length>1?shortName(order[i],i)+' to '+shortName(order[i+1],i+1):'this route')+' on OpenStreetMap',osmDirURL(pairText(l.startLocation),pairText(l.endLocation)),'linkbtn wide')));
  all.append(el('p','note','Times are estimates without live traffic. Route by OSRM on OpenStreetMap data.'));b.append(all);
  searchRevision++;if(category)serviceControls();renderSign();
 }
@@ -673,7 +692,7 @@ function reportsOnRoute(){const r=routes[ri];if(!r)return [];const path=thinPath
 function renderSign(){
  if(!convoyReady)return;const t=timeline(),box=$('sign');$('tripgo').hidden=!t;box.hidden=!t;
  $('departnote').textContent=depart&&departMs()<Date.now()-3600000?'This departure time has passed.':!depart?'Leave this empty to use the current time.':'';
- costs();if(!t){box.replaceChildren();return}
+ costs();drawMoves();if(!t){box.replaceChildren();return}
  const board=el('div','signboard'),grid=el('table');grid.innerHTML='<thead><tr><th>Place</th><th>Distance</th><th>Time</th></tr></thead>';const body=el('tbody');
  t.rows.forEach((row,i)=>{const tr=el('tr',i===0?'from':''),stay=row.stay?duration(row.stay/1000)+' stop, leave '+clock(row.leave):'';const name=el('th');name.scope='row';name.append(el('span','',shortName(row.name,i)));if(stay)name.append(el('small','',stay));tr.append(name,el('td','km',i?(row.km/1000<100?(row.km/1000).toFixed(row.km<10000?1:0):Math.round(row.km/1000))+' km':'Leave'),el('td','at',dayTime(i?row.arrive:row.leave,t.start)));body.append(tr)});
  grid.append(body);board.append(grid);const foot=el('p','signfoot');foot.append(el('span','',lengthText(t.km)),el('span','',duration(t.drive)+' driving'));board.append(foot);box.replaceChildren(board);
@@ -2552,7 +2571,7 @@ $('driveSkip').onclick=async()=>{const n=nav;if(!n||n.leg>=n.ends.length-1)retur
  if(await driveReroute(n.route.legs.slice(n.leg+1).map(l=>l.endLocation),names,'Skipping '+skipped)){const i=stops.indexOf(gone);if(i>0&&stops.length>2)stops.splice(i,1);saveItinerary();rememberRoute(routes[0]);renderFields()}};
 let speedLimit=0,overSince=0,lastSpeedCall=0;
 function checkSpeed(v){const k=(v??0)*3.6,over=speedLimit>0&&k>speedLimit+3;document.querySelector('.drivespeed').classList.toggle('over',over);if(!over){overSince=0;return}overSince||=Date.now();if(Date.now()-overSince>2500&&Date.now()-lastSpeedCall>45000){lastSpeedCall=Date.now();say('You are above '+speedLimit+'.');navigator.vibrate?.(200)}}
-function driveExtras(){const n=nav,on=n&&!n.arrived&&n.joined;const more=on&&n.leg<n.ends.length-1;$('driveSkip').hidden=!more;if(more)$('driveSkip').textContent='Skip '+stopName(n.leg+1)+', drive on to '+stopName(n.leg+2);$('driveline').firstChild.style.width=(n?Math.min(100,(n.arrived?1:(n.along??0)/n.total)*100):0)+'%'}
+function driveExtras(){liveTurns();const n=nav,on=n&&!n.arrived&&n.joined;const more=on&&n.leg<n.ends.length-1;$('driveSkip').hidden=!more;if(more)$('driveSkip').textContent='Skip '+stopName(n.leg+1)+', drive on to '+stopName(n.leg+2);$('driveline').firstChild.style.width=(n?Math.min(100,(n.arrived?1:(n.along??0)/n.total)*100):0)+'%'}
 
 // ---- Colours --------------------------------------------------------------------
 let themeChoice='auto';const night=matchMedia('(prefers-color-scheme: dark)');
@@ -2594,6 +2613,95 @@ function laneStrip(advice,t){
 let laneShown='';
 function putLane(advice,t){const key=advice?advice.text+(advice.exact?JSON.stringify(advice.lanes):''):'';$('navlane').hidden=!advice;if(key===laneShown)return;laneShown=key;$('navlane').replaceChildren(...(advice?[...(advice.exact?[laneStrip(advice,t)]:[]),el('span','',advice.text)]:[]))}
 function putNext(t,gap){$('navnext').hidden=!t;if(!t)return;const a=turnArrow(t),i=$('navnextarrow');if(i.dataset.k!==a){i.dataset.k=a;i.innerHTML=a}$('navnexttext').textContent='Then '+(gap<30?'at once':gap<1000?'after '+Math.max(50,Math.round(gap/50)*50)+' m':'after '+lengthText(gap))+': '+turnWords(t).replace(/^./,c=>c.toLowerCase())}
+// Which side road is it? Counts the mapped roads on that side since the last move. Only given where counting is realistic.
+function sideRoad(steps,i){
+ const m=steps[i]?.maneuver;if(!i||!['turn','end of road'].includes(m?.type)||!/^(sharp )?(left|right)$/.test(m.modifier||''))return 0;
+ const right=m.modifier.endsWith('right');let n=1,far=0;
+ for(let k=i-1;k>=0;k--){
+  const s=steps[k],quiet=['new name','continue'].includes(s.maneuver?.type)&&['','straight'].includes(s.maneuver.modifier||'');far+=s.distance;if(far>1500||!s.intersections)return 0;
+  for(const x of s.intersections.slice(quiet?0:1)){
+   if(!Array.isArray(x.bearings)||!Number.isInteger(x.in)||!Number.isFinite(x.bearings[x.in]))return 0;const ahead=x.bearings[x.in]+180;
+   if(x.bearings.some((b,q)=>{if(q===x.in||q===x.out)return false;const a=((b-ahead)%360+540)%360-180;return right?a>30&&a<160:a<-30&&a>-160}))n++;
+  }
+  if(!quiet)break;
+ }
+ return n<=4?n:0;
+}
+function sideRoadText(t){return t.nth&&t.type==='turn'?['','1st','2nd','3rd','4th'][t.nth]+' road on the '+(t.mod.endsWith('right')?'right':'left'):''}
+function plainStep(text){return text.replace(/^Turn slight /,'Bear ').replace(/, turn slight /,', bear ').replace(/^(Keep|Merge|Continue) slight /,'$1 ').replace(/^(Turn|Continue) uturn/,'Make a U-turn')}
+// ---- Every turn to the destination
+// One list for the whole trip before you leave, a step-through on the map, and a live list of what is left while driving.
+function tripMoves(r=routes[ri]){
+ if(!r)return [];if(movesFor===r)return moves;
+ const n=buildNav(r);movesFor=r;if(!n)return moves=[];
+ const keep=new Set(n.turns),begin=[];n.steps.forEach(s=>{begin[s.leg]??=s.time});
+ const list=n.steps.filter(s=>s.type==='depart'||keep.has(s));
+ list.forEach((m,k)=>{
+  const next=list[k+1],end=next?next.at:n.total;m.into=m.time-begin[m.leg];m.gap=Math.max(0,end-m.at);m.nav=n;
+  // the road you are on until the next move, when the instruction has not named it already
+  const by={};n.steps.forEach(s=>{if(s.leg===m.leg&&s.at>=m.at&&s.at<end&&s.name)by[s.name]=(by[s.name]||0)+s.distanceMeters});
+  const road=Object.entries(by).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';m.road=road&&!m.text.includes(road)?road:'';
+ });
+ return moves=list;
+}
+const isTurn=m=>m.type!=='arrive'&&m.type!=='depart',turnCount=list=>{const n=list.filter(isTurn).length;return n+(n===1?' turn':' turns')};
+function moveWords(m){return m.type==='arrive'?(m.leg<m.nav.ends.length-1?'Stop: ':'Arrive: ')+shortName(order[m.leg+1]||'Destination',m.leg+1):m.text}
+function moveTime(m,t){return m.type==='arrive'?t.rows[m.leg+1]?.arrive:t.rows[m.leg]?.leave+m.into*pace()*1000}
+function moveRow(m,tag,side,sub){
+ const row=el(tag,'move'+(m.type==='arrive'?' stop':'')),tile=el('span','tile'),w=el('span','what'),lane=laneAdvice(m);tile.innerHTML=turnArrow(m);tile.setAttribute('aria-hidden','true');
+ if(tag==='button')row.type='button';w.append(el('b','',moveWords(m)));if(lane?.exact){const l=el('span','movelane');l.append(laneStrip(lane,m),el('small','',lane.text));w.append(l)}if(sub)w.append(el('small','',sub));
+ row.append(tile,w,el('span','when',side));return row;
+}
+function gapRow(m){return el('span','gap',lengthText(m.gap)+(m.road?' on '+m.road:''))}
+function drawMoves(){
+ const box=$('turnlist');if(!box)return;const list=tripMoves(),t=timeline();box.replaceChildren();if(!t)return;
+ const short=!movesAll&&list.length>FEW_MOVES+2,ol=el('ol','moves');
+ (short?list.slice(0,FEW_MOVES):list).forEach((m,k)=>{const li=el('li'),row=moveRow(m,map?'button':'div',dayTime(moveTime(m,t),t.start),sideRoadText(m));if(map)row.onclick=()=>openMove(k);li.append(row);if(m.gap>0&&m.type!=='arrive')li.append(gapRow(m));ol.append(li)});
+ box.append(ol);if(short)box.append(button('Show all '+turnCount(list),()=>{movesAll=true;drawMoves();$('turnlist').querySelectorAll('.move')[FEW_MOVES]?.focus({preventScroll:true})},'wide'));
+}
+function turnsBlock(r){
+ const list=tripMoves(r),d=el('details','block');d.id='turnsbox';d.open=true;const s=el('summary','','Turn by turn');s.append(el('span','count',turnCount(list)));d.append(s);
+ if(map&&list.length)d.append(button('Step through on the map',()=>openMove(0),'wide stepgo'));
+ const box=el('div');box.id='turnlist';d.append(box);return d;
+}
+// The turn itself, drawn on the map: the last metres before it, the turn, and an arrow the way you leave.
+function pathPart(n,from,to){
+ const at=d=>{d=Math.max(0,Math.min(n.total,d));let i=n.cum.findIndex(c=>c>=d);if(i<1)return n.path[Math.max(0,i)];const f=(d-n.cum[i-1])/((n.cum[i]-n.cum[i-1])||1),a=n.path[i-1],b=n.path[i];return {lat:a.lat+(b.lat-a.lat)*f,lng:a.lng+(b.lng-a.lng)*f}};
+ return [at(from),...n.path.filter((_,i)=>n.cum[i]>from&&n.cum[i]<to),at(to)];
+}
+function openMove(k){
+ const list=tripMoves(),m=list[k],t=timeline();if(!m||!map||!t)return;
+ if(moveAt<0){moveSheet=sheet;showMap();if(board)showBoard(false)}
+ moveAt=k;moveLayers.forEach(l=>l.remove());moveLayers=[];const add=l=>{l.addTo(map.lm);moveLayers.push(l);return l},n=m.nav;
+ list.forEach((x,i)=>{if(i===k)return;const p=pathPart(n,x.at,x.at)[0];add(L.circleMarker([p.lat,p.lng],{radius:7,color:'#1b2422',weight:2.5,fillColor:'#fff',fillOpacity:1})).on('click',()=>openMove(i))});
+ const after=['roundabout','rotary'].includes(m.type)?(n.steps[n.steps.findIndex(s=>s===m)+1]?.at??m.at)-m.at:0,a=m.type==='depart'?m.at:Math.max(0,m.at-80),b=m.type==='arrive'?m.at:Math.min(n.total,m.at+after+80),part=pathPart(n,a,b),ll=part.map(p=>[p.lat,p.lng]);
+ add(L.polyline(ll,{color:'#1b2422',weight:15,interactive:false}));add(L.polyline(ll,{color:'#ffc72c',weight:9,interactive:false}));
+ if(b>a&&m.type!=='arrive'){const tip=part.at(-1),back=pathPart(n,Math.max(a,b-15),b)[0];add(L.marker([tip.lat,tip.lng],{interactive:false,keyboard:false,zIndexOffset:900,icon:L.divIcon({className:'turntip',iconSize:[34,34],iconAnchor:[17,17],html:'<svg viewBox="-17 -17 34 34" style="transform:rotate('+Math.round(bearingTo(back,tip))+'deg)"><path d="M0-14 12 8 0 3-12 8Z"/></svg>'})}))}
+ $('turncardrow').replaceChildren(moveRow(m,'div','',(sideRoadText(m)?sideRoadText(m)+'. ':'')+(m.at?'At km '+(m.at/1000).toFixed(1)+', ':'')+dayTime(moveTime(m,t),t.start)));
+ const next=list[k+1];$('turncardnext').textContent=next?(m.gap<30?'Then at once':'Then after '+lengthText(m.gap)+(m.road?' on '+m.road:''))+': '+moveWords(next).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()):'';
+ $('turncount').textContent=k+1+' of '+list.length;$('turnprev').disabled=k===0;$('turnnext').disabled=k===list.length-1;$('turncard').hidden=false;$('app').classList.add('stepping');
+ const p=pathPart(n,m.at,m.at)[0],card=$('turncard').offsetHeight+30,low=wide.matches?0:112;map.lm.setView([p.lat,p.lng],16,{animate:false});map.lm.panBy([0,(low+card-60)/2],{animate:false});
+}
+function closeMove(back=true){
+ if(moveAt<0)return;moveAt=-1;moveLayers.forEach(l=>l.remove());moveLayers=[];$('turncard').hidden=true;$('app').classList.remove('stepping');
+ if(back&&!driveActive){if(!wide.matches&&view==='trip')setSheet(moveSheet==='low'?'mid':moveSheet);setTimeout(()=>{if(!driveActive&&moveAt<0)$('mapfit').click()},260)}
+}
+$('turnprev').onclick=()=>openMove(moveAt-1);$('turnnext').onclick=()=>openMove(moveAt+1);$('turnclose').onclick=()=>closeMove();
+document.addEventListener('keydown',e=>{if(moveAt<0||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;if(e.key==='Escape')closeMove();else if(e.key==='ArrowRight'&&!$('turnnext').disabled)openMove(moveAt+1);else if(e.key==='ArrowLeft'&&!$('turnprev').disabled)openMove(moveAt-1)});
+
+// While driving: what is left, counting down.
+let liveKey=null,liveRows=[];
+function movesLeft(n){const at=n.along??0;return tripMoves(n.route).filter(m=>m.type!=='depart'&&m.leg>=n.leg&&(m.at>at+5||m.type==='arrive'))}
+function liveTurns(){
+ const n=nav,left=n&&!n.arrived?movesLeft(n):[],turns=left.filter(isTurn).length;$('driveTurns').hidden=!turns;$('driveTurnsText').textContent=turns+(turns===1?' turn left':' turns left');
+ if(!$('turnsDialog').open)return;if(!left.length){$('turnsDialog').close();return}
+ const at=n.along??0,key=left[0];
+ if(liveKey!==key||liveRows.length!==left.length){liveKey=key;liveRows=[];const ol=el('ol','moves');left.forEach((m,i)=>{const li=el('li'),row=moveRow(m,'div','',i?sideRoadText(m):'');liveRows.push(row.lastChild);li.append(row);if(m.gap>0&&m.type!=='arrive')li.append(gapRow(m));ol.append(li)});ol.firstChild.classList.add('now');$('liveturns').replaceChildren(ol)}
+ left.forEach((m,i)=>{const d=Math.max(0,m.at-at);liveRows[i].textContent=d<20?'Now':lengthText(d)});
+ $('livenote').textContent=n.off?'You are off the route. This list changes when a new route is found.':!n.joined?'Distances count down once you are on the route.':'';
+}
+function openLive(){if(!nav||nav.arrived)return;liveKey=null;openDialog('turnsDialog');liveTurns();$('turnsDialog').scrollTop=0}
+$('driveTurns').onclick=openLive;$('navbox').onclick=openLive;
 
 // ---- Field trip security sheet ------------------------------------------------
 // A printable document for the person who clears a trip: who, where, when, the route on a map, numbered medical,
