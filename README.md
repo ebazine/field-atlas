@@ -19,7 +19,7 @@ community services: keep the attribution visible and keep traffic light.
 - **Turn by turn**: every turn to the destination before you leave, with a step-through on the map and a live list of the turns left while driving.
 - **Drive**: turn guidance with the turn after next and lane advice (exact lanes where OpenStreetMap has them, otherwise a general rule), find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports, SOS to the convoy.
-- **Control room**: a security officer or manager follows several convoys on one map, gets alerts (SOS, no contact, missed check-in, long stop, driving in the dark), sends messages, check-in requests and meeting points, and keeps a log with CSV export.
+- **Control room**: a security officer or manager follows several convoys on one map, gets alerts (SOS, no contact, missed check-in, long stop, driving in the dark), sends messages, check-in requests and meeting points, and keeps a log with CSV export. Each convoy has its own letter and colour; open one convoy, filter or search all cars, or show all convoys on a full-width board.
 
 ## How the control room works
 
