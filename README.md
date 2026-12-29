@@ -14,7 +14,7 @@ community services: keep the attribution visible and keep traffic light.
 
 ## What is in it
 
-- **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, printed trip sheet, checklist, fuel estimate.
+- **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, printable security sheet (route map, numbered medical and police stations, backup routes, check-ins, risks, clearance), checklist, fuel estimate.
 - **Places**: fuel, care, police, food and more along the route. "Offline" stores care, police and fuel for the trip.
 - **Drive**: turn guidance, find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports.
@@ -27,4 +27,4 @@ tiles that have already been viewed. It never downloads tiles ahead of time, bec
 When you release a change to `index.html`, raise the number in `cacheName` in `field-atlas-sw.js`.
 
 Third-party files: Leaflet (BSD-2), Overpass font (SIL OFL 1.1, `fonts/LICENSE`), qrcode-generator (MIT). Town positions in the
-suggestions come from GeoNames (CC BY 4.0).
+suggestions come from GeoNames (CC BY 4.0). Weather on the security sheet comes from Open-Meteo (CC BY 4.0).

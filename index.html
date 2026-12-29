@@ -122,7 +122,18 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 .drive-bottom .actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}.drive-bottom .actions button{flex-direction:column;gap:3px;min-height:66px;padding:6px 2px;font-size:16px}.drive-bottom .icon{width:26px;height:26px}.drive-bottom .actions:has(#driveChat:not([hidden])) button{font-size:14px;white-space:nowrap}#driveSkip{margin-top:12px}
 .drive-mode #driveRoad{background:var(--yellow);border-color:var(--yellow);color:#1b2422}.drive-mode #drivehelp{background:var(--red);border-color:#ff9d92}.drive-mode #drivedone{background:#fff;border-color:#fff;color:#1b2422}
 .drive-mode #alertstack{position:absolute;z-index:7;top:10px;left:10px;right:10px}.drive-mode #convoyToast{bottom:calc(190px + var(--safe-b));left:12px;right:80px;font-size:18px;font-weight:700}.drive-mode #boardBar{display:none}.drive-mode dialog{font-size:17px}.drive-mode dialog button,.drive-mode dialog .btn{min-height:54px;font-size:17px}
-#printsheet{display:none}
+.person{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;border-top:1px solid var(--line);padding:10px 0}.person input:first-child{grid-column:1/3}.person .mini{grid-column:3;grid-row:1/3;align-self:center}.person input:nth-child(2){grid-column:1}.person input:nth-child(3){grid-column:2}.sheetgo{position:sticky;bottom:0;background:var(--bg);padding:8px 0}
+
+/* The security sheet: black on white, on screen as well as on paper */
+#printsheet{display:none}#printsheet.open{display:block;position:fixed;inset:0;z-index:40;overflow:auto;background:#5d6965}.sheetbar{position:sticky;top:0;left:0;z-index:2;display:flex;gap:8px;justify-content:center;background:var(--bg);padding:calc(8px + var(--safe-t)) 10px 8px;border-bottom:1px solid var(--line)}.sheetbar .primary{flex:0 1 auto}
+#sheetpaper{zoom:var(--fit,1);width:800px;margin:20px auto;padding:44px 48px;background:#fff;color:#111;font-size:14px;line-height:1.4;color-scheme:light}
+#sheetpaper h1{font-size:30px}#sheetpaper h2{font-size:19px;border-bottom:2px solid #111;padding-bottom:3px;margin:26px 0 8px;break-after:avoid}#sheetpaper h3{font-size:15px;margin:14px 0 4px;break-after:avoid}#sheetpaper h4{font-size:14px;margin:10px 0 2px;break-after:avoid}#sheetpaper p{margin:5px 0}#sheetpaper .route{font-size:20px;font-weight:700;margin-top:4px}#sheetpaper small{color:#333;font-size:12px;display:block}#sheetpaper .hint,#sheetpaper .small{color:#333;font-size:13px}#sheetpaper .small{margin-top:20px}
+.sheettop{display:flex;justify-content:space-between;gap:20px}.sheetqr{width:130px;text-align:center;flex:none}.sheetqr svg{display:block;width:100%}.warnbox{border:2px solid #111;padding:8px 12px;font-weight:650}
+#sheetpaper table{width:100%;border-collapse:collapse;margin:6px 0}#sheetpaper th,#sheetpaper td{border:1px solid #888;padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}#sheetpaper th{background:#e9edeb;font-weight:700}#sheetpaper tr,#sheetpaper figure{break-inside:avoid}#sheetpaper thead{display:table-header-group}#sheetpaper table.half{width:62%}.lines td,.risks td{height:28px}.risks td:nth-child(1){width:26%}.risks td:nth-child(2){width:38%}.sign td{height:44px}.sign td:first-child{width:15%;font-weight:700}
+.stations th:nth-child(1){width:42px}.stations th:nth-child(3){width:130px}.stations th:nth-child(4){width:148px}.stations th:nth-child(5){width:112px}.stations td:nth-child(4),.plan td:nth-child(4){white-space:nowrap}.stations th:nth-child(6),.plan th:nth-child(5){width:80px}.plan th:nth-child(1){width:84px}.plan th:nth-child(3){width:66px}.plan th:nth-child(4){width:148px}.code,.key b{display:inline-block;color:#fff;padding:1px 5px;font-size:12px;font-weight:800;line-height:1.3}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:4px 0}.facts div{border-bottom:1px solid #aaa;padding:5px 0;display:grid;grid-template-columns:150px 1fr;gap:10px;break-inside:avoid;min-height:30px}.facts .wideone{grid-column:1/3}.facts dt{font-weight:650}.facts dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}.facts .wideone .blank{min-height:34px}
+.tick{display:inline-block;width:14px;height:14px;border:1.500px solid #111;vertical-align:-2px}.key{display:flex;flex-wrap:wrap;gap:4px 16px}.key span,.decision>span,.before li{display:inline-flex;align-items:center;gap:6px}.key i{width:30px;border-top:5px solid #1f6fe0}.key .alt{border-top:4px dashed #8a3ffc}.decision{display:flex;gap:28px;font-weight:700;font-size:15px;padding:8px 0}.before{list-style:none;padding:0;columns:2}.before li{display:flex;align-items:flex-start;margin-bottom:5px;break-inside:avoid}.before .tick{flex:none;margin-top:2px}
+#sheetpaper img{display:block;width:100%;height:auto;border:1px solid #888;margin:6px 0 12px}#sheetpaper figure{margin:0}#sheetpaper figcaption{font-weight:700}.turns{columns:2;column-gap:26px;list-style:none;padding:0;font-size:12.500px;line-height:1.35;margin:2px 0 6px!important}.turns li{display:grid;grid-template-columns:52px 1fr;gap:6px;break-inside:avoid;padding:2px 0}
 
 /* Phones: dialogs come up from the bottom */
 @media (max-width:680px){dialog{width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(20px + var(--safe-b))}}
@@ -142,7 +153,8 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  .drive-mode #drivetools{flex-direction:row}#drivetools button{width:50px;height:50px}.drive-mode #recenter,.drive-mode #drivenet{bottom:74px}.drive-mode #convoyToast{bottom:74px;left:auto;right:12px;width:min(50vw,420px);margin:0}.picgrid{grid-template-columns:repeat(5,1fr)}.picgrid button{min-height:84px;font-size:14px}.picgrid .art{width:42px;height:42px}#quickRoad,#breakDialog,#findDialog{width:min(760px,100%)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-@media print{body,html{height:auto;overflow:visible;background:#fff;color:#000}#app,dialog,#alertstack,#convoyToast{display:none!important}#printsheet{display:block;font-size:11pt}#printsheet h1{font-size:20pt;margin-bottom:4pt}#printsheet h2{font-size:13pt;margin:14pt 0 4pt}#printsheet table{width:100%;border-collapse:collapse;margin-top:8pt}#printsheet th,#printsheet td{border-bottom:1px solid #999;text-align:left;padding:5pt 6pt 5pt 0;vertical-align:top}#printsheet tr{break-inside:avoid}#printsheet .small{font-size:10pt;margin-top:14pt}}
+@page{size:A4;margin:14mm 14mm 16mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt sans-serif}@bottom-left{content:"Field trip security sheet";font:9pt sans-serif}}
+@media print{html,body{height:auto;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}#app,dialog,#alertstack,#convoyToast,.sheetbar{display:none!important}#printsheet.open{display:block;position:static;overflow:visible;background:none}#sheetpaper{zoom:1;width:auto;margin:0;padding:0;font-size:9.500pt}#sheetpaper .newpage{break-before:page}#sheetpaper .newpage h2{margin-top:0}.keep{break-inside:avoid}#sheetpaper h1{font-size:21pt}}
 </style></head>
 <body><div id="app">
 <section class="mapcard" id="mapcard" aria-label="Map">
@@ -176,7 +188,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
  <div id="shared" class="plate white" hidden></div>
  <div id="sign" hidden></div>
  <p id="planmsg" class="notice" role="status"></p>
- <div id="tripgo" hidden><div class="iconrow"><button type="button" id="tripSave"><span data-icon="save"></span>Save</button><button type="button" id="tripShare"><span data-icon="share"></span>Share</button><button type="button" id="tripPack"><span data-icon="download"></span>Offline</button><button type="button" id="tripPrint"><span data-icon="print"></span>Trip sheet</button></div></div>
+ <div id="tripgo" hidden><div class="iconrow"><button type="button" id="tripSave"><span data-icon="save"></span>Save</button><button type="button" id="tripShare"><span data-icon="share"></span>Share</button><button type="button" id="tripPack"><span data-icon="download"></span>Offline</button><button type="button" id="tripPrint"><span data-icon="print"></span>Security sheet</button></div></div>
  <details class="block" id="tripedit" open><summary>Stops and timing</summary>
   <div id="fields" class="fields"></div>
   <button class="add" id="add"><span data-icon="plus"></span>Add a stop</button>
@@ -220,7 +232,14 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 
 <nav id="tabs" aria-label="Sections"><button type="button" data-view="trip"><span data-icon="route"></span>Trip</button><button type="button" data-view="places"><span data-icon="pin"></span>Places</button><button type="button" id="phoneDrive" class="drivebtn"><span data-icon="wheel"></span>Drive</button><button type="button" data-view="convoy"><span data-icon="convoy"></span><i id="convoyTabLabel">Convoy</i></button><button type="button" data-view="road"><span data-icon="warn"></span>Road</button></nav>
 </div>
-<div id="printsheet"></div>
+<div id="printsheet" role="dialog" aria-label="Field trip security sheet"><div class="sheetbar"><button type="button" id="sheetClose">Close</button><button type="button" id="sheetEdit">Edit</button><button type="button" id="sheetPrint" class="primary"><span data-icon="print"></span>Print or save as PDF</button></div><div id="sheetpaper"></div></div>
+<dialog id="sheetDialog" aria-labelledby="shh"><div class="heading"><h2 id="shh">Field trip security sheet</h2><button data-close>Close</button></div><p class="note">Fill in what you know. Empty fields print as blank lines to complete by hand. What you type stays on this phone.</p>
+<form id="sheetForm"><h3>Trip</h3><label>Purpose of the trip<textarea id="shPurpose" rows="2" maxlength="300"></textarea></label><label>Organisation or unit<input id="shUnit" maxlength="80"></label><div class="pair"><label>Trip lead<input id="shLead" maxlength="60"></label><label>Lead’s phone<input id="shLeadPhone" type="tel" maxlength="24"></label></div><label>Return, date and route<input id="shBack" maxlength="120"></label><label>Overnight stay, name and phone<input id="shNight" maxlength="160"></label><label>Vehicles, with plate numbers<input id="shVehicle" maxlength="200"></label><label>Communications<input id="shComms" maxlength="200" placeholder="Mobile networks, satellite phone, radio"></label>
+<h3>Travellers</h3><div id="shPeople"></div><button type="button" id="shAdd" class="wide"><span data-icon="plus"></span>Add a traveller</button>
+<h3>Check-ins</h3><div class="pair"><label>Check in with<input id="shCheckName" maxlength="60"></label><label>Their phone<input id="shCheckPhone" type="tel" maxlength="24"></label></div><div class="pair"><label>How often<select id="shEvery"><option value="0">At every stop</option><option value="60">Stops and every hour</option><option value="120">Stops and every 2 hours</option></select></label><label>Overdue after<select id="shLate"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select></label></div><label>If a check-in is overdue<textarea id="shOverdue" rows="2" maxlength="300"></textarea></label>
+<h3>Security information</h3><label>Official travel advice, source and level<textarea id="shAdvice" rows="2" maxlength="300"></textarea></label><label>Advice checked on<input id="shAdviceDate" type="date"></label><label>Security notes<textarea id="shNotes" rows="3" maxlength="800"></textarea></label>
+<h3>Include</h3><label class="check"><input type="checkbox" id="shAlt">Backup routes</label><label class="check"><input type="checkbox" id="shMaps">Detailed maps with numbered stations</label><label class="check"><input type="checkbox" id="shTurns">Step-by-step directions</label>
+<div class="sheetgo"><p id="shMsg" class="notice" role="status"></p><button id="shGo" class="primary wide">Create the sheet</button></div><button type="button" class="linkbtn" id="shClear">Clear the form</button></form></dialog>
 
 <dialog id="menu" aria-labelledby="menuh"><div class="heading"><h2 id="menuh">Field Atlas</h2><button data-close>Close</button></div>
  <div class="menulist"><button type="button" id="mTrips"><span data-icon="folder"></span>My trips</button><button type="button" id="mLog"><span data-icon="log"></span>Drive log</button><button type="button" id="mContacts"><span data-icon="phone"></span>Emergency contacts</button><button type="button" id="guide"><span data-icon="book"></span>Field guide</button><button type="button" id="connect"><span data-icon="layers"></span>About the map</button></div>
@@ -273,7 +292,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <dialog id="quickRoad" aria-labelledby="quicktitle"><div class="heading"><h2 id="quicktitle">Report here</h2><button data-close>Close</button></div><p class="note" id="quickscope"></p><div id="quickgrid" class="picgrid"></div></dialog>
 <dialog id="breakDialog" aria-labelledby="breakasktitle"><div class="heading"><h2 id="breakasktitle">Ask for a break</h2><button data-close>Close</button></div><p class="note" id="breakhint"></p><div class="actions" id="breaknext"></div><div id="breakgrid" class="picgrid"></div></dialog>
 <dialog id="roadDialog"><div class="heading"><h2>Report road condition</h2><button data-close aria-label="Close">Close</button></div><form id="roadForm"><b class="field-label">Condition</b><select id="roadKind" aria-label="Condition" required></select><div id="kindPick" class="picgrid"></div><label>Report location (latitude, longitude)<input id="roadCoord" required placeholder="-1.94, 30.06"></label><button id="roadGPS" type="button">Use current GPS</button><label>Road or direction affected (optional)<input id="roadNote" maxlength="140" placeholder="e.g. Eastbound lane at the bridge"></label><label>Visible to<select id="roadAudience"><option value="local">Only on this device</option><option value="group">My convoy</option></select></label><p id="roadScope" class="note"></p><p id="roadFormStatus" role="status"></p><button class="primary" id="saveRoad">Post report</button></form></dialog>
-<dialog id="settings"><div class="heading"><h2>About the map</h2><button class="close" aria-label="Close" data-close>Close</button></div><p>Field Atlas uses OpenStreetMap, a free world map made by volunteers. No account or key is needed.</p><ul class="note"><li>Map: OpenStreetMap.</li><li>Driving routes: OSRM, open-source routing on OpenStreetMap roads. Times do not include live traffic.</li><li>Place search: Nominatim and Overpass, which read OpenStreetMap data.</li><li>Town positions in the suggestions: GeoNames, CC BY 4.0.</li></ul><p class="note">The places you type or search are sent to these free OpenStreetMap services. They are run by volunteers, so please search only when you need to.</p><div class="actions"><button id="usekey" class="primary">Reload the map</button><button data-close>Close</button></div><p id="setupmsg" role="status" class="notice"></p><a class="linkbtn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors ↗</a></dialog>
+<dialog id="settings"><div class="heading"><h2>About the map</h2><button class="close" aria-label="Close" data-close>Close</button></div><p>Field Atlas uses OpenStreetMap, a free world map made by volunteers. No account or key is needed.</p><ul class="note"><li>Map: OpenStreetMap.</li><li>Driving routes: OSRM, open-source routing on OpenStreetMap roads. Times do not include live traffic.</li><li>Place search: Nominatim and Overpass, which read OpenStreetMap data.</li><li>Town positions in the suggestions: GeoNames, CC BY 4.0.</li><li>Weather on the security sheet: Open-Meteo, CC BY 4.0. It receives the positions of your stops and the dates.</li></ul><p class="note">The places you type or search are sent to these free OpenStreetMap services. They are run by volunteers, so please search only when you need to.</p><div class="actions"><button id="usekey" class="primary">Reload the map</button><button data-close>Close</button></div><p id="setupmsg" role="status" class="notice"></p><a class="linkbtn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors ↗</a></dialog>
 <dialog id="emergency" aria-labelledby="sosh"><div class="heading"><h2 id="sosh">Emergency help</h2><button data-close>Close</button></div>
  <div class="soscalls"><a class="btn sosbtn" href="tel:912"><b>912</b>Ambulance</a><a class="btn sosbtn" href="tel:112"><b>112</b>Emergency</a></div>
  <p class="note">Numbers for Rwanda. Elsewhere, use the local emergency number. <a href="https://www.gov.rw/emergency" rel="noopener" target="_blank">Rwanda emergency directory</a></p>
@@ -288,7 +307,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <h3>Find places</h3><p>Pick a kind of place to list what is mapped within about 2 km of your route, in the order you will pass it. OpenStreetMap is made by volunteers, so call ahead before you rely on a clinic, fuel station or charger.</p>
 <h3>Driving view</h3><p>You get the next turn on screen and by voice, your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
 <h3>Convoy</h3><p>Create a convoy and share the invitation or its QR code. Cars see each other when “Share my GPS” is on. A new road report warns every car that has not passed that place. When a car reaches a planned stop or the destination, the others are told.</p>
-<h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
+<h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a document to print or save as PDF for a security clearance. It holds the route on a map, numbered hospitals, clinics, police and fuel stations, backup routes, check-ins, risks and space for a decision. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
 <div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div></dialog>
 <dialog id="importdialog">
   <div class="heading"><h2>Import saved lists</h2><button class="close" aria-label="Close" data-close>Close</button></div>
@@ -509,7 +528,7 @@ function nominatim(q,limit=1,extra={}){const params={format:'jsonv2',q,limit:Str
 async function resolvePoint(s){const p=coordinatePair(s);if(p)return p;if(placeBook[s])return {lat:placeBook[s].lat,lng:placeBook[s].lng};const parts=s.split(',').map(x=>x.trim()).filter(Boolean),tries=[...new Set([s,parts.length>2?parts[0]+', '+parts.at(-1):'',parts.length>1?parts[0]:''].filter(Boolean))];let point=null;for(const q of tries){const list=await nominatim(q,5),hit=list.find(x=>!['country','state','region','province','state_district','county'].includes(x.addresstype))||list[0];point=hit&&validPosition(hit.lat,hit.lon);if(point){remember(s,point,String(hit.display_name||'').split(', ').slice(1).join(', '));break}}if(!point)throw new Error('OpenStreetMap could not find “'+s+'”. Add the town, or pick the spot on the map.');return point}
 function compass(b){return ['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round((b||0)/45)%8]}
 function stepText(s){const m=s.maneuver||{},road=s.name||s.ref||'',onto=road?' onto '+road:'',mod=m.modifier||'';switch(m.type){case 'depart':return 'Head '+compass(m.bearing_after)+(road?' on '+road:'');case 'arrive':return 'Arrive at the stop';case 'roundabout':case 'rotary':return 'At the roundabout'+(m.exit?', take exit '+m.exit:'')+onto;case 'exit roundabout':case 'exit rotary':return 'Leave the roundabout'+onto;case 'merge':return 'Merge'+(mod&&mod!=='straight'?' '+mod:'')+onto;case 'fork':return 'Keep '+(mod||'ahead')+' at the fork'+onto;case 'on ramp':return 'Take the ramp'+onto;case 'off ramp':return 'Take the exit'+onto;case 'end of road':return 'At the end of the road, turn '+mod+onto;case 'continue':case 'new name':return 'Continue'+(mod&&mod!=='straight'?' '+mod:'')+(road?' on '+road:'');default:return (mod==='straight'||!mod?'Continue':'Turn '+mod)+onto}}
-function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];const at=[];(l.steps||[]).forEach(s=>{at.push(c.length);(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x]))});return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).map((s,i)=>({text:stepText(s),distanceMeters:s.distance,duration:s.duration,i:at[i],type:s.maneuver?.type||'',mod:s.maneuver?.modifier||'',exit:s.maneuver?.exit||0})).filter(s=>s.distanceMeters>0||s.type==='arrive')}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
+function normRoute(r){const legs=(r.legs||[]).map(l=>{const c=[];const at=[];(l.steps||[]).forEach(s=>{at.push(c.length);(s.geometry?.coordinates||[]).forEach(([x,y])=>c.push([y,x]))});return {distanceMeters:l.distance,duration:l.duration,summary:l.summary||'',coords:c,startLocation:c.length?{lat:c[0][0],lng:c[0][1]}:null,endLocation:c.length?{lat:c.at(-1)[0],lng:c.at(-1)[1]}:null,steps:(l.steps||[]).map((s,i)=>({text:stepText(s),name:s.name||s.ref||'',distanceMeters:s.distance,duration:s.duration,i:at[i],type:s.maneuver?.type||'',mod:s.maneuver?.modifier||'',exit:s.maneuver?.exit||0})).filter(s=>s.distanceMeters>0||s.type==='arrive')}});return {distanceMeters:r.distance,duration:r.duration,description:legs.length===1&&legs[0].summary?'via '+legs[0].summary:'',coords:(r.geometry?.coordinates||[]).map(([x,y])=>[y,x]),legs}}
 async function osrm(service,pts,params){let last=new Error('The route service is unavailable. Try again later.');for(const base of OSM.routers){const u=base+'/'+service+'/v1/driving/'+pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';')+'?'+new URLSearchParams(params);try{const d=await getJSON(u,'The route service');if(d.code==='Ok')return d;if(['NoRoute','NoSegment','NoTrips'].includes(d.code))throw Object.assign(new Error('No driving route was found. A place may be too far from a road. Try a nearby town or entrance.'),{final:true});last=new Error(d.message||'The route service could not plan this trip.')}catch(e){if(e.final)throw e;last=e}}throw last}
 // Small helpers that draw on the Leaflet map with the same calls the rest of the planner uses.
 function toLL(p){return Array.isArray(p)?p:[p.lat,p.lng]}
@@ -677,21 +696,21 @@ function tidy(p){ // one OpenStreetMap entry, reduced to what we show and keep o
   hours:cleanText(t.opening_hours||'',90),phone:tel(String(t.phone||t['contact:phone']||'').split(';')[0]),extra:t.emergency==='yes'?'Emergency department listed':list(/^fuel:/,5)||list(/^socket:[^:]+$/,7),cats:cats.filter(c=>c.test(t)).map(c=>c.id)};
 }
 // Search along a path, or in a circle when the path is one point. Falls back to what is stored on the phone.
-async function findPlaces(kinds,path,token,note=()=>{}){
- const radius=path.length>1?2000:12000,circle='(around:'+radius+','+path.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join(',')+')';let items,stale=false;
+async function findPlaces(kinds,path,token,note=()=>{},opt={}){
+ const radius=opt.radius||(path.length>1?2000:12000),circle='(around:'+radius+','+path.map(p=>p.lat.toFixed(5)+','+p.lng.toFixed(5)).join(',')+')';let items,stale=false,backup=false,cut=false;
  if(navigator.onLine)try{
-  let els;try{els=await overpass('[out:json][timeout:25];('+kinds.flatMap(c=>c.q).map(f=>f+circle+';').join('')+');out center tags '+(kinds.length>1?300:120)+';')}
+  let els;try{els=await overpass('[out:json][timeout:25];('+kinds.flatMap(c=>c.q).map(f=>f+circle+';').join('')+');out center tags '+(kinds.length>1?1500:opt.radius?400:120)+';')}
   catch{
-   els=[];const alive=()=>token===null||token===searchRevision;
-   for(const c of kinds){if(!alive())break;const found=await placesByBoxes(c.word,path,alive,(i,n)=>note('Searching'+(kinds.length>1?' for '+c.label.toLowerCase():'')+'… '+i+' of '+n));found.forEach(x=>x.only=c.id);els.push(...found)}
+   els=[];backup=true;const alive=()=>token===null||token===searchRevision;
+   for(const c of kinds){if(!alive())break;const found=await placesByBoxes(c.word,path,alive,(i,n)=>note('Searching'+(kinds.length>1?' for '+c.label.toLowerCase():'')+'… '+i+' of '+n),{pad:opt.radius?opt.radius/111000:0,max:opt.maxBoxes||8});cut||=!!found.cut;found.forEach(x=>x.only=c.id);els.push(...found)}
   }
   items=els.map(x=>{const i=tidy(x);if(i&&x.only)i.cats=[x.only];return i}).filter(Boolean);storePlaces(items);
  }catch(e){items=null}
  if(!items){stale=true;const ids=kinds.map(c=>c.id);items=Object.values(stored('nearby',{})).filter(i=>i.cats?.some(c=>ids.includes(c)))}
  const seen=new Set(),limit=radius+500;
- return {stale,items:items.filter(i=>!seen.has(i.key)&&seen.add(i.key)).map(i=>({...i,off:offRoute(i,path)})).filter(i=>i.off<=limit)};
+ return {stale,backup,cut,items:items.filter(i=>!seen.has(i.key)&&seen.add(i.key)).map(i=>({...i,off:offRoute(i,path)})).filter(i=>i.off<=limit)};
 }
-function storePlaces(items){const all=stored('nearby',{});for(const i of items)all[i.key]={...i,saved:Date.now()};const keep=Object.entries(all).sort((a,b)=>b[1].saved-a[1].saved).slice(0,700);persist('nearby',Object.fromEntries(keep))}
+function storePlaces(items){const all=stored('nearby',{});for(const i of items)all[i.key]={...i,saved:Date.now()};const keep=Object.entries(all).sort((a,b)=>b[1].saved-a[1].saved).slice(0,1500);persist('nearby',Object.fromEntries(keep))}
 function alongRoute(items,r=routes[ri]){const n=r&&buildNav(r);return items.map(i=>({...i,along:n?matchRoute(i,n,null,0,n.total)?.along??0:null}))}
 function placeName(i,cat){return i.name||{fuel:'Fuel station',hospital:'Hospital',nurse:'Clinic',pharmacy:'Pharmacy',police:'Police',toilet:'Toilet',food:'Restaurant',cafe:'Café',mechanic:'Garage',bed:'Hotel',cash:'Bank or ATM',ev:'Charging station'}[cat?.id||i.cats[0]]||'Place'}
 function whereText(i){const off=i.off<150?'on the road':(i.off<1000?Math.round(i.off/50)*50+' m':(i.off/1000).toFixed(1)+' km')+(i.along===null?' away':' off the road');return i.along===null?off:'At km '+Math.round(i.along/1000)+', '+off}
@@ -736,10 +755,10 @@ async function overpass(query){
  throw last;
 }
 // Backup: Nominatim searches boxes along the road, one request per second.
-async function placesByBoxes(word,path,alive,note){
- const boxes=[],out=[],pad=path.length>1?.02:.11;let cur=null;
+async function placesByBoxes(word,path,alive,note,{pad:wider=0,max=8}={}){
+ const boxes=[],out=[],pad=wider||(path.length>1?.02:.11);let cur=null;
  for(const p of path){if(!cur||metresBetween(cur.start,p)>25000){cur={start:p,s:p.lat,n:p.lat,w:p.lng,e:p.lng};boxes.push(cur)}cur.s=Math.min(cur.s,p.lat);cur.n=Math.max(cur.n,p.lat);cur.w=Math.min(cur.w,p.lng);cur.e=Math.max(cur.e,p.lng)}
- const use=boxes.slice(0,8);
+ const use=boxes.slice(0,max);out.cut=boxes.length>max;
  for(const [i,b] of use.entries()){
   if(!alive())break;if(use.length>1)note(i+1,use.length);
   const list=await nominatim(word,40,{viewbox:[b.w-pad,b.n+pad,b.e+pad,b.s-pad].map(v=>v.toFixed(4)).join(','),bounded:'1',layer:'poi',extratags:'1'});
@@ -2429,16 +2448,6 @@ const xml=s=>String(s).replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';'),fileName=
 $('shareGpx').onclick=()=>{const r=routes[ri];if(!r){$('shareMsg').textContent='Plan the route first.';return}
  const ends=[r.legs[0].startLocation,...r.legs.map(l=>l.endLocation)];
  saveFile(fileName(tripTitle())+'.gpx','application/gpx+xml','<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Field Atlas" xmlns="http://www.topografix.com/GPX/1/1">\n'+ends.map((p,i)=>p?'<wpt lat="'+p.lat+'" lon="'+p.lng+'"><name>'+xml(shortName(order[i],i))+'</name></wpt>\n':'').join('')+'<trk><name>'+xml(tripTitle())+'</name><trkseg>\n'+r.coords.map(([a,b])=>'<trkpt lat="'+a+'" lon="'+b+'"/>').join('\n')+'\n</trkseg></trk>\n</gpx>\n');$('shareMsg').textContent='GPX file saved.'};
-$('tripPrint').onclick=()=>{
- const t=timeline();if(!t)return;const s=$('printsheet'),row=(cells,tag='td')=>{const tr=el('tr');cells.forEach(c=>tr.append(el(tag,'',c)));return tr};s.replaceChildren(el('h1','','Trip sheet: '+tripTitle()),el('p','',new Date(t.start).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. '+lengthText(t.km)+', '+duration(t.drive)+' of driving.'));
- const tb=el('table');tb.append(row(['Place','Arrive','Leave','Distance from start'],'th'));t.rows.forEach((x,i)=>tb.append(row([x.name,i?dayTime(x.arrive,t.start):'',i<t.rows.length-1?dayTime(x.leave,t.start):'',i?lengthText(x.km):''])));s.append(tb);
- const p=t.rows.at(-1).point,sun=p&&sunTimes(t.start,p);if(sun?.set)s.append(el('p','','Sunrise '+clock(sun.rise)+', sunset '+clock(sun.set)+(t.dark>=600000?'. About '+duration(t.dark/1000)+' of the drive is in the dark.':'.')));
- const cars=session&&Object.keys(roster).length?Object.values(roster):vehicle.name?[vehicle]:[];if(cars.length){const c=el('table');c.append(row(['Car','Driver','Passengers'],'th'));cars.forEach(v=>c.append(row([v.name+', '+v.make,v.driver,v.people||''])));s.append(el('h2','','Cars'),c)}
- const e=el('table');e.append(row(['Emergency','Number'],'th'),row(['Ambulance (Rwanda)','912']),row(['Emergency (Rwanda)','112']));contacts().forEach(c=>e.append(row([c.name,c.phone])));s.append(el('h2','','Emergency numbers'),e);
- const care=Object.values(stored('nearby',{})).filter(i=>i.cats?.some(c=>c==='hospital'||c==='nurse')).map(i=>({...i,off:offRoute(i,thinPath(routes[ri].coords))})).filter(i=>i.off<2500);
- if(care.length){const h=el('table');h.append(row(['Care along the route','Where','Phone'],'th'));alongRoute(care).sort((a,b)=>a.along-b.along).slice(0,14).forEach(i=>h.append(row([placeName(i),whereText(i),i.phone||''])));s.append(el('h2','','Care along the route'),h)}
- s.append(el('p','small','Made with Field Atlas. Times are estimates. Map data © OpenStreetMap contributors.'));window.print();
-};
 function offerShared(){
  const t=readShared();if(!t)return;history.replaceState(null,'',location.pathname+location.search);const box=$('shared');
  box.replaceChildren(el('span','','Someone shared a trip with you: '+t.stops.map((s,i)=>shortNameOf(s)||(i?'':'your position')).join(', ')+'.'),button('Open it',()=>{box.hidden=true;openTrip(t)},'primary'),button('Dismiss',()=>{box.hidden=true}));box.hidden=false;showView('trip','mid');
@@ -2542,6 +2551,189 @@ night.addEventListener('change',applyTheme);setInterval(applyTheme,60000);
 $('setTheme').onchange=()=>{themeChoice=$('setTheme').value;persist('theme',themeChoice);applyTheme()};
 $('setSpeed').onchange=()=>{speedLimit=Number($('setSpeed').value);persist('speedLimit',speedLimit)};
 let roadShapes=null;function drawRoads(){if(!map)return;roadShapes?.remove();roadShapes=null;if(roadLines.length)roadShapes=L.polyline(roadLines.map(l=>l.map(([x,y])=>[y,x])),{color:'#8a6a2f',weight:3,opacity:.8,interactive:false}).addTo(map.lm)}
+
+// ---- Field trip security sheet ------------------------------------------------
+// A printable document for the person who clears a trip: who, where, when, the route on a map, numbered medical,
+// police and fuel stations, backup routes, check-ins and room for a decision. Everything typed here stays on the phone.
+const sheetFields={shPurpose:300,shUnit:80,shLead:60,shLeadPhone:24,shBack:120,shNight:160,shCheckName:60,shCheckPhone:24,shOverdue:300,shComms:200,shVehicle:200,shAdvice:300,shAdviceDate:10,shNotes:800};
+const overdueText='Call the trip lead, then the drivers. If nobody answers, tell the security contact and call 112.';
+function sheetForm(){return {f:Object.fromEntries(Object.entries(sheetFields).map(([id,n])=>[id,cleanText($(id).value,n)])),every:Number($('shEvery').value),late:Number($('shLate').value),people:[...$('shPeople').children].map(r=>[...r.querySelectorAll('input')].map((x,i)=>cleanText(x.value,i?24:60))).filter(p=>p.some(Boolean)),alt:$('shAlt').checked,maps:$('shMaps').checked,turns:$('shTurns').checked}}
+function addPerson(p=['','','']){if($('shPeople').childElementCount>=20)return;const r=el('div','person');[['Name',60,'text'],['Phone',24,'tel'],['Emergency contact phone',24,'tel']].forEach(([t,n,type],i)=>{const x=el('input');x.type=type;x.maxLength=n;x.placeholder=t;x.setAttribute('aria-label',t);x.value=p[i]||'';r.append(x)});r.append(iconButton('x','Remove this traveller',()=>{r.remove();keepSheet()},'mini'));$('shPeople').append(r)}
+function keepSheet(){persist('sheet',sheetForm())}
+function openSheetForm(){
+ const s=stored('sheet',{}),f=s.f||{};for(const [id,n] of Object.entries(sheetFields))$(id).value=cleanText(f[id]??'',n);
+ if(f.shOverdue===undefined)$('shOverdue').value=overdueText;$('shLead').value||=vehicle.driver||'';
+ if(!$('shVehicle').value)$('shVehicle').value=sheetCars().map(v=>v.name+', '+v.make+(v.driver?', driver '+v.driver:'')).join('; ');
+ $('shEvery').value=String([0,60,120].includes(s.every)?s.every:0);$('shLate').value=String([30,60,120].includes(s.late)?s.late:60);
+ $('shPeople').replaceChildren();(Array.isArray(s.people)&&s.people.length?s.people:[['','','']]).forEach(p=>addPerson(Array.isArray(p)?p.map(v=>cleanText(v,60)):undefined));
+ $('shAlt').checked=s.alt!==false;$('shMaps').checked=s.maps!==false;$('shTurns').checked=s.turns!==false;$('shMsg').textContent='';openDialog('sheetDialog');
+}
+const sheetCars=()=>session&&Object.keys(roster).length?Object.values(roster):vehicle.name?[vehicle]:[];
+$('tripPrint').onclick=openSheetForm;$('sheetForm').addEventListener('input',keepSheet);$('shAdd').onclick=()=>{addPerson();$('shPeople').lastChild.firstChild.focus()};
+$('shClear').onclick=()=>{if(!confirm('Clear everything typed in this form?'))return;persist('sheet',{});$('sheetDialog').close();openSheetForm()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// One entry per station: OpenStreetMap often holds the same hospital as a point and as a building.
+function uniqueStations(items){
+ const score=i=>(i.name?2:0)+(i.phone?2:0)+(i.address?1:0)+(i.hours?1:0),out=[];
+ for(const i of [...items].sort((a,b)=>score(b)-score(a)))if(!out.some(o=>{const d=metresBetween(o,i);return d<120&&(!i.name||!o.name||fold(i.name)===fold(o.name)||d<40)||(i.name&&o.name&&fold(i.name)===fold(o.name)&&d<600)}))out.push(i);
+ return out.sort((a,b)=>a.along-b.along);
+}
+// Too many to print, as in Kigali: thin out where they are closest together, so the whole route stays covered.
+function spreadOut(items,max){
+ const l=[...items];while(l.length>max){let k=1,best=Infinity;for(let i=0;i<l.length-1;i++){const g=l[i+1].along-l[i].along;if(g<best){best=g;k=i}}
+  const cost=i=>i.off+(i.name?0:3000)+(i.phone?-800:0);l.splice(cost(l[k])>cost(l[k+1])?k:k+1,1)}return l;
+}
+const stationKinds=[['hospital','H','Hospital','#b3261e',20,15000],['nurse','C','Clinic or doctor','#c2410c',16,3000],['police','P','Police','#24418f',12,5000],['fuel','F','Fuel','#33413c',10,2000]];
+async function sheetStations(r,note){
+ const path=thinPath(r.coords),kind=id=>cats.find(c=>c.id===id),opt={maxBoxes:20,note};
+ note('Finding hospitals…');const a=await findPlaces([kind('hospital')],path,null,note,{...opt,radius:15000});
+ note('Finding clinics, police and fuel…');const b=await findPlaces([kind('nurse'),kind('police'),kind('fuel')],path,null,note,{...opt,radius:5000});
+ const all=alongRoute([...a.items,...b.items],r),groups=stationKinds.map(([id,letter,label,color,max,far])=>{const found=uniqueStations(all.filter(i=>(id==='nurse'?i.cats.includes('nurse')&&!i.cats.includes('hospital'):i.cats.includes(id))&&i.off<=far)),shown=spreadOut(found,max);shown.forEach((s,i)=>{s.code=letter+(i+1);s.color=color;s.kind=label});return {id,letter,label,color,far,found,shown}});
+ return {groups,stale:a.stale||b.stale,backup:a.backup||b.backup,cut:a.cut||b.cut,hospitals:groups[0].found};
+}
+// Drive time from every stop to the nearest hospital, by road where the route service answers.
+async function nearestCare(stopsAt,hospitals){
+ const near=stopsAt.map(p=>hospitals.map((h,i)=>({i,d:metresBetween(p,h)})).sort((a,b)=>a.d-b.d).slice(0,4)),use=[...new Set(near.flat().map(n=>n.i))],straight=near.map(n=>n[0]?{h:hospitals[n[0].i],m:n[0].d}:null);
+ if(!use.length||!navigator.onLine)return straight;
+ try{const n=stopsAt.length,d=await osrm('table',[...stopsAt,...use.map(i=>hospitals[i])],{sources:stopsAt.map((_,i)=>i).join(';'),destinations:use.map((_,i)=>n+i).join(';'),annotations:'duration,distance'});
+  return stopsAt.map((_,s)=>{let best=null;use.forEach((h,k)=>{const t=d.durations?.[s]?.[k];if(Number.isFinite(t)&&(!best||t<best.t))best={h:hospitals[h],t,m:d.distances?.[s]?.[k],road:true}});return best||straight[s]});
+ }catch{return straight}
+}
+const mainRoads=l=>{if(l.summary)return l.summary;const by={};(l.steps||[]).forEach(s=>{if(s.name)by[s.name]=(by[s.name]||0)+s.distanceMeters});return Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', ')};
+async function backupRoutes(r,note){
+ const out=[];let failed=0;
+ for(const [i,l] of r.legs.entries()){
+  let found=[];
+  if(r.legs.length===1&&routes.length>1)found=routes.filter(x=>x!==r).map(x=>x.legs[0]);
+  else if(navigator.onLine&&i<8){note('Looking for backup routes… '+(i+1)+' of '+r.legs.length);if(i)await wait(1100);
+   try{found=(await osrm('route',[l.startLocation,l.endLocation],{overview:'full',geometries:'geojson',steps:'true',alternatives:'3'})).routes.map(x=>normRoute(x).legs[0])}catch{failed++}}
+  else failed++;
+  const main=thinPath(l.coords,250,700);let n=0;
+  for(const x of found){const pts=thinPath(x.coords,400,300),same=pts.filter(p=>offRoute(p,main)<200).length/pts.length;if(same>.92||n>=2)continue;n++;out.push({leg:i,route:x,same,code:'B'+(out.length+1)})}
+ }
+ return {list:out,failed};
+}
+async function sheetWeather(t,note){
+ const last=t.end+864e5;if(!navigator.onLine||last>Date.now()+15*864e5||t.start<Date.now()-864e5)return null;note('Getting the weather forecast…');
+ const pts=t.rows.filter(x=>x.point),day=ms=>localInput(ms).slice(0,10);
+ try{const u=new URLSearchParams({latitude:pts.map(p=>p.point.lat.toFixed(3)).join(','),longitude:pts.map(p=>p.point.lng.toFixed(3)).join(','),daily:'precipitation_sum,precipitation_probability_max,temperature_2m_min,temperature_2m_max',timezone:'auto',start_date:day(t.start),end_date:day(t.end)}),d=await getJSON('https://api.open-meteo.com/v1/forecast?'+u,'The weather service');
+  return (Array.isArray(d)?d:[d]).map((x,i)=>{const k=x.daily.time.indexOf(day(pts[i].arrive||pts[i].leave)),v=n=>x.daily[n]?.[k];return k<0||!Number.isFinite(v('precipitation_sum'))?null:{name:pts[i].name,rain:v('precipitation_sum'),chance:v('precipitation_probability_max'),min:v('temperature_2m_min'),max:v('temperature_2m_max')}}).filter(Boolean);
+ }catch{return null}
+}
+
+// Map picture for paper: OpenStreetMap tiles, the routes and numbered pins that move apart instead of overlapping.
+async function sheetMap({w,h,lines,pins,focus}){
+ const k=2;let T=256;const X=(lng,z)=>(lng+180)/360*T*2**z,Y=(lat,z)=>{const s=Math.sin(lat*Math.PI/180);return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*T*2**z};
+ const la=focus.map(p=>p.lat),ln=focus.map(p=>p.lng),box=[Math.min(...ln),Math.max(...la),Math.max(...ln),Math.min(...la)];let z=15;
+ while(z>5&&(X(box[2],z)-X(box[0],z)>w-110||Y(box[3],z)-Y(box[1],z)>h-90))z--;
+ // Fill the frame: enlarge a little, or take the next, sharper level and shrink it.
+ {const f=Math.min(1.99,(w-110)/Math.max(1,X(box[2],z)-X(box[0],z)),(h-90)/Math.max(1,Y(box[3],z)-Y(box[1],z)));if(f>=1.4&&z<17){z++;T=128*f}else if(f>1)T=256*f}
+ const ox=(X(box[0],z)+X(box[2],z))/2-w/2,oy=(Y(box[1],z)+Y(box[3],z))/2-h/2,at=p=>[X(p.lng,z)-ox,Y(p.lat,z)-oy];
+ const cv=el('canvas');cv.width=w*k;cv.height=h*k;const g=cv.getContext('2d');g.scale(k,k);g.fillStyle='#f1f1ec';g.fillRect(0,0,w,h);
+ const jobs=[];let missing=0;
+ for(let x=Math.floor(ox/T);x<=(ox+w)/T;x++)for(let y=Math.floor(oy/T);y<=(oy+h)/T;y++){if(y<0||y>=2**z)continue;const n=2**z;jobs.push(new Promise(done=>{const im=new Image();im.crossOrigin='anonymous';const stop=setTimeout(()=>{im.onload=im.onerror=null;missing++;done()},12000);im.onload=()=>{clearTimeout(stop);g.drawImage(im,x*T-ox,y*T-oy,T,T);done()};im.onerror=()=>{clearTimeout(stop);missing++;done()};im.src=OSM.tiles.replace('{z}',z).replace('{x}',((x%n)+n)%n).replace('{y}',y)}))}
+ await Promise.all(jobs);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(0,0,w,h);g.lineJoin=g.lineCap='round';
+ for(const l of lines){const draw=(c,s,dash)=>{g.strokeStyle=c;g.lineWidth=s;g.setLineDash(dash);g.beginPath();let px=-99,py=-99;l.coords.forEach(([a,b],i)=>{const [x,y]=at({lat:a,lng:b});if(i&&i<l.coords.length-1&&Math.hypot(x-px,y-py)<1)return;i?g.lineTo(x,y):g.moveTo(x,y);px=x;py=y});g.stroke()};draw('#fff',l.width+3,[]);draw(l.color,l.width,l.dash||[]);g.setLineDash([])}
+ g.font='800 12px Overpass, sans-serif';g.textAlign='center';g.textBaseline='middle';
+ const tags=pins.map(p=>{const [x,y]=at(p);return {...p,px:x,py:y,bw:Math.max(20,g.measureText(p.code).width+10),bh:18}}).filter(p=>p.px>4&&p.py>4&&p.px<w-4&&p.py<h-4);
+ tags.forEach((t,i)=>{t.x=t.px+(i%2?-1:1)*16;t.y=t.py+(i%4<2?-15:15)});
+ for(let n=0;n<260;n++){let moved=false;for(let i=0;i<tags.length;i++)for(let j=i+1;j<tags.length;j++){const a=tags[i],b=tags[j],ax=(a.bw+b.bw)/2+3-Math.abs(a.x-b.x),ay=(a.bh+b.bh)/2+3-Math.abs(a.y-b.y);if(ax<=0||ay<=0)continue;moved=true;if(ax<ay){const s=(a.x<b.x||(a.x===b.x&&i%2)?-1:1)*ax/2;a.x+=s;b.x-=s}else{const s=(a.y<b.y||(a.y===b.y&&i%2)?-1:1)*ay/2;a.y+=s;b.y-=s}}
+  for(const t of tags){t.x=Math.max(t.bw/2+3,Math.min(w-t.bw/2-3,t.x));t.y=Math.max(t.bh/2+3,Math.min(h-t.bh/2-20,t.y))}if(!moved)break}
+ for(const t of tags){g.strokeStyle=t.color;g.lineWidth=1.4;g.beginPath();g.moveTo(t.px,t.py);g.lineTo(t.x,t.y);g.stroke();g.fillStyle=t.color;g.beginPath();g.arc(t.px,t.py,3.2,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke()}
+ for(const t of tags){const x=t.x-t.bw/2,y=t.y-t.bh/2;g.fillStyle=t.color;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.rect(x,y,t.bw,t.bh);g.stroke();g.fill();g.fillStyle=t.ink||'#fff';g.fillText(t.code,t.x,t.y+1)}
+ const metres=156543.03*Math.cos((box[1]+box[3])/2*Math.PI/180)/2**z*256/T,nice=[.1,.2,.5,1,2,5,10,20,50,100].filter(v=>v*1000/metres<150).at(-1)||.1,len=nice*1000/metres;
+ g.fillStyle='#fffffff0';g.fillRect(8,h-30,len+20,24);g.fillStyle='#1b2422';g.fillRect(18,h-13,len,3);g.font='700 11px Overpass, sans-serif';g.fillText(nice<1?nice*1000+' m':nice+' km',18+len/2,h-20);
+ const credit='© OpenStreetMap contributors';g.font='11px Overpass, sans-serif';const cw=g.measureText(credit).width+10;g.fillStyle='#fffffff0';g.fillRect(w-cw,h-17,cw,17);g.fillStyle='#1b2422';g.fillText(credit,w-cw/2,h-8);
+ const img=el('img');img.src=cv.toDataURL('image/jpeg',.86);img.width=w;img.height=h;try{await img.decode()}catch{}return {img,missing:missing/jobs.length};
+}
+
+// Building blocks of the document
+const doc={
+ row:(cells,tag='td')=>{const tr=el('tr');cells.forEach(c=>{const d=el(tag);c instanceof Node?d.append(c):(d.textContent=c??'');if(tag==='th')d.scope='col';tr.append(d)});return tr},
+ table:(head,rows,cls='')=>{const t=el('table',cls);if(head){const h=el('thead');h.append(doc.row(head,'th'));t.append(h)}const b=el('tbody');rows.forEach(r=>b.append(doc.row(r)));t.append(b);return t},
+ facts:list=>{const d=el('dl','facts');list.forEach(([a,b,wideOne])=>{const x=el('div',wideOne?'wideone':'');x.append(el('dt','',a),el('dd',b?'':'blank',b||''));d.append(x)});return d},
+ part:(title,...kids)=>{const s=el('section');s.append(el('h2','',title),...kids.filter(Boolean));return s},
+ p:(t,c='')=>el('p',c,t)
+};
+const at5=p=>p?p.lat.toFixed(5)+', '+p.lng.toFixed(5):'';
+const kmMark=m=>'km '+(m/1000<10?(m/1000).toFixed(1):Math.round(m/1000));
+async function buildSheet(form,note){
+ const r=routes[ri],t=timeline(r),f=form.f,out=$('sheetpaper'),nav0=buildNav(r),points=[r.legs[0].startLocation,...r.legs.map(l=>l.endLocation)],names=t.rows.map(x=>x.name),short=names.map((n,i)=>shortName(n,i));
+ const st=await sheetStations(r,note),alts=form.alt?await backupRoutes(r,note):{list:[],failed:0,off:true};
+ note('Measuring the way to the nearest hospital…');const care=await nearestCare(points,st.hospitals),rain=await sheetWeather(t,note),reports=reportsOnRoute(),sun=sunTimes(t.start,points[0]);
+ // The place on the route that is furthest from any mapped hospital
+ let worst=null;if(st.hospitals.length)for(let i=0,next=0;i<nav0.path.length;i++){if(nav0.cum[i]<next)continue;next=nav0.cum[i]+500;const d=Math.min(...st.hospitals.map(h=>metresBetween(h,nav0.path[i])));if(!worst||d>worst.d)worst={d,m:nav0.cum[i]}}
+ const pinOf=s=>({lat:s.lat,lng:s.lng,code:s.code,color:s.color}),stopPins=points.map((p,i)=>({...p,code:i===0?'Start':i===points.length-1?'End':'Stop '+i,color:'#ffc72c',ink:'#1b2422'})),shown=st.groups.flatMap(g=>g.shown);
+ const mainLine={coords:r.coords,color:'#1f6fe0',width:5},altLinesOf=l=>l.map(a=>({coords:a.route.coords,color:'#8a3ffc',width:3.5,dash:[9,6]})),all=c=>c.map(([lat,lng])=>({lat,lng}));
+ note('Drawing the maps…');const over=await sheetMap({w:920,h:560,lines:[...altLinesOf(alts.list),mainLine],pins:[...stopPins,...st.groups[0].shown.map(pinOf),...st.groups[2].shown.map(pinOf)],focus:[...all(r.coords),...alts.list.flatMap(a=>all(a.route.coords))]});
+ const details=[];if(form.maps){const total=nav0.total,n=Math.min(8,Math.max(1,Math.ceil(total/30000)));for(let i=0;i<n;i++){note('Drawing the maps… '+(i+1)+' of '+n);const a=total*i/n,b=total*(i+1)/n,seg=nav0.path.filter((_,j)=>nav0.cum[j]>=a-300&&nav0.cum[j]<=b+300),inside=shown.filter(s=>s.along>=a-500&&s.along<=b+500);if(seg.length<2)continue;
+   // Distant hospitals would shrink the map; they are on the overview and in the list.
+   const m=await sheetMap({w:920,h:500,lines:[...altLinesOf(alts.list),mainLine],pins:[...stopPins,...inside.map(pinOf)],focus:[...seg,...inside.filter(s=>s.off<4000)]});details.push({...m,a,b})}}
+ const missing=Math.max(over.missing,...details.map(d=>d.missing),0);
+
+ const paper=[],head=el('header');head.append(el('h1','','Field trip security sheet'),doc.p(short[0]+' to '+short.at(-1),'route'),doc.p(new Date(t.start).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})));
+ const qr=el('div','sheetqr');await drawQr(qr,shareURL());if(qr.firstChild)qr.append(el('small','','Open this route on a phone'));const top=el('div','sheettop');top.append(head,qr);paper.push(top);
+ if(st.stale||missing>.25)paper.push(doc.p([st.stale?'Prepared without access to the place search. Stations come from data stored earlier on the phone and may be missing or out of date.':'',missing>.25?'Parts of the map background could not be loaded.':''].filter(Boolean).join(' ')+' Create this sheet again with a connection before you submit it.','warnbox'));
+ paper.push(doc.part('Trip',doc.facts([['Purpose',f.shPurpose,1],['Organisation or unit',f.shUnit],['Trip lead',[f.shLead,f.shLeadPhone].filter(Boolean).join(', ')],['Leaves',dayTime(t.start,0)+' from '+short[0]],['Arrives',dayTime(t.end,0)+' at '+short.at(-1)],['Return',f.shBack],['Overnight stay',f.shNight],['Distance and driving time',lengthText(t.km)+', '+duration(t.drive)],['Daylight',sun.set?'Sunrise '+clock(sun.rise)+', sunset '+clock(sun.set):''],['Vehicles',f.shVehicle,1],['Communications',f.shComms,1]])));
+ const people=form.people.map(p=>[...p]);while(people.length<Math.max(4,form.people.length))people.push(['','','']);paper.push(doc.part('Travellers',doc.table(['Name','Phone','Emergency contact phone'],people,'lines')));
+
+ const risks=[],add=(what,why)=>risks.push([what,why,'']);
+ if(t.dark>=600000)add('Driving in the dark','About '+duration(t.dark/1000)+' of the drive is before sunrise or after sunset.');
+ if(t.drive>4*3600)add('Long driving time',duration(t.drive)+' behind the wheel. Plan rest stops or a second driver.');
+ if(!st.hospitals.length)add('No hospital found near the route',st.stale?'The search did not work, so this is not confirmed.':'None is mapped within 15 km of the route.');
+ else if(worst.d>10000)add('Far from a hospital','At '+kmMark(worst.m)+' the nearest mapped hospital is '+lengthText(worst.d)+' away in a straight line.');
+ if(paceValue>1)add('Slow or poor roads','Times include '+Math.round((paceValue-1)*100)+'% extra for road conditions.');
+ for(const x of reports)add('Road report: '+roadKinds[kindOf(x.r)].label.toLowerCase(),'Reported '+dayTime(x.r.seen,Date.now())+' at '+at5(x.r)+'.');
+ for(const x of rain||[])if(x.rain>=15)add('Heavy rain expected at '+shortNameOf(x.name),Math.round(x.rain)+' mm forecast that day. Dirt roads may be impassable.');
+ if(sheetCars().length<2&&t.km>50000)add('Number of vehicles','No second car is registered in the convoy.');
+ if(form.alt&&!alts.list.length)add('No backup route',alts.failed?'The route service did not answer for every leg.':'The route service suggests no other road for this trip.');
+ while(risks.length<4)risks.push(['','','']);
+ paper.push(doc.part('Risks and measures',doc.p('The first two columns are filled in from the route. Add local security information and the planned measure for each.','hint'),doc.table(['Risk','Why','Planned measure'],risks,'risks'),doc.facts([['Official travel advice',f.shAdvice,1],['Advice checked on',f.shAdviceDate?new Date(f.shAdviceDate+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''],['Security notes',f.shNotes,1]])));
+
+ const key=el('p','key');[['Start','#ffc72c','Stops'],['H1','#b3261e','Hospitals'],['C1','#c2410c','Clinics and doctors'],['P1','#24418f','Police'],['F1','#33413c','Fuel']].forEach(([c,k,l],i)=>{const s=el('span'),b=el('b','',c);b.style.background=k;if(!i)b.style.color='#1b2422';s.append(b,l);key.append(s)});const ln=el('span'),i1=el('i','main');ln.append(i1,'Planned route');key.append(ln);if(alts.list.length){const l2=el('span');l2.append(el('i','alt'),'Backup route');key.append(l2)}
+ const sm=doc.part('Route map',key,over.img);sm.className='keep';paper.push(sm);
+
+ // Plan with stops and check-ins in one timetable
+ const plan=[];t.rows.forEach((x,i)=>{const p=t.rows[i-1];if(p&&form.every){const a=p.leave,b=x.arrive;for(let c=a+form.every*60000;c<b-900000;c+=form.every*60000)plan.push([dayTime(c,t.start),'Check-in on the road, about '+kmMark(p.km+(x.km-p.km)*(c-a)/(b-a)),'',''])}
+  plan.push([dayTime(i?x.arrive:x.leave,t.start),(i?'Arrive at ':'Leave ')+names[i]+(x.stay?'. Stay '+duration(x.stay/1000)+', leave '+dayTime(x.leave,t.start):''),kmMark(x.km),at5(x.point)])});
+ paper.push(doc.part('Timetable and check-ins',doc.table(['Time','Event','Distance','Position','Checked in'],plan.map(p=>[...p,el('span','tick')]),'plan'),doc.facts([['Check in with',[f.shCheckName,f.shCheckPhone].filter(Boolean).join(', ')],['Check-in is overdue after',form.late<60?form.late+' minutes':form.late/60+(form.late===60?' hour':' hours')],['If a check-in is overdue',f.shOverdue,1]])));
+
+ const emergency=[['Police and general emergency','112'],['Ambulance','912'],['Traffic accidents','113'],['Fire and rescue','111'],['Health services','114'],...contacts().map(c=>[c.name,c.phone])];
+ paper.push(doc.part('Emergency numbers',doc.table(['Who','Number'],emergency,'half'),doc.p('Public numbers are for Rwanda. A call to 112 may go unanswered, so keep the hospital and contact numbers at hand.','hint')));
+ paper.push(doc.part('Nearest hospital from each stop',doc.table(['Stop','Nearest hospital','Way there','Phone'],care.map((c,i)=>[short[i],c?(shown.find(s=>s.key===c.h.key)?.code?shown.find(s=>s.key===c.h.key).code+' ':'')+placeName(c.h):'None found',c?(c.road?lengthText(c.m)+', about '+duration(c.t*pace()):lengthText(c.m)+' in a straight line'):'',c?.h.phone||''])),worst&&doc.p('Furthest from a hospital: '+kmMark(worst.m)+', '+lengthText(worst.d)+' in a straight line from the nearest one mapped.')));
+ const stationPart=doc.part('Medical and emergency stations along the route',doc.p('Numbers match the maps. Distances are from the start and from the road. The list comes from OpenStreetMap, which volunteers maintain: call each place you rely on, confirm that it is open and can treat emergencies, and tick it off.','hint'));
+ for(const g of st.groups){stationPart.append(el('h3','',{hospital:'Hospitals',nurse:'Clinics and doctors',police:'Police',fuel:'Fuel'}[g.id]));
+  if(!g.shown.length){stationPart.append(doc.p(st.stale?'None stored on the phone. The search could not be reached, so this does not mean there are none.':'None mapped within '+g.far/1000+' km of the route. That does not mean there are none: ask locally.'));continue}
+  stationPart.append(doc.table(['No.','Name','Where','Position','Phone','Confirmed'],g.shown.map(s=>{const n=el('span');n.append(el('b','',placeName(s,{id:g.id})));const more=[s.address,s.hours&&'Hours: '+s.hours,s.extra&&g.id!=='fuel'?s.extra:''].filter(Boolean).join('. ');if(more)n.append(el('small','',more));const c=el('b','code',s.code);c.style.background=s.color;return [c,n,kmMark(s.along)+', '+(s.off<150?'on the road':lengthText(s.off)+' off'),at5(s),s.phone,el('span','tick')]}),'stations'));
+  if(g.found.length>g.shown.length)stationPart.append(doc.p((g.found.length-g.shown.length)+' more are mapped, mostly close to those listed.','hint'))}
+ if(st.backup&&!st.stale)stationPart.append(doc.p('The main place search was busy, so a simpler one was used. Some places may be missing'+(st.cut?', and the last part of this long route was not searched':'')+'.','warnbox'));
+ paper.push(stationPart);
+ if(details.length){const d=doc.part('Detailed maps',...details.map(m=>{const g=el('figure');g.append(el('figcaption','',kmMark(m.a)+' to '+kmMark(m.b)),m.img);return g}));d.className='newpage';paper.push(d)}
+
+ const turnsOf=(l,from)=>{let m=from;const o=el('ol','turns');l.steps.forEach(s=>{const li=el('li');li.append(el('b','',kmMark(m)),el('span','',s.text+(s.distanceMeters>0?' ('+lengthText(s.distanceMeters)+')':'')));o.append(li);m+=s.distanceMeters||0});return o};
+ const ways=doc.part('Suggested routes');let from=0;
+ r.legs.forEach((l,i)=>{ways.append(el('h3','',short[i]+' to '+short[i+1]));const rows=[['Planned',mainRoads(l)||'See map',lengthText(l.distanceMeters),duration(l.duration*pace()),''],...alts.list.filter(a=>a.leg===i).map(a=>['Backup '+a.code.slice(1),mainRoads(a.route)||'See map',lengthText(a.route.distanceMeters),duration(a.route.duration*pace()),a.same<.05?'Different road all the way':Math.round(a.same*100)+'% on the planned road'])];ways.append(doc.table(['Route','Main roads','Distance','Driving time','Overlap'],rows));
+  if(form.alt&&rows.length===1)ways.append(doc.p('No backup route was suggested for this part.','hint'));
+  if(form.turns){ways.append(el('h4','','Planned route, step by step'),turnsOf(l,from));alts.list.filter(a=>a.leg===i).forEach(a=>ways.append(el('h4','','Backup '+a.code.slice(1)+', step by step'),turnsOf(a.route,0)))}from+=l.distanceMeters});
+ paper.push(ways);
+ if(rain?.length)paper.push(doc.part('Weather forecast',doc.table(['Place','Rain','Chance of rain','Temperature'],rain.map(x=>[shortNameOf(x.name)||'Start',x.rain.toFixed(x.rain<10?1:0)+' mm',Number.isFinite(x.chance)?x.chance+'%':'',Math.round(x.min)+' to '+Math.round(x.max)+' °C']),'half'),doc.p('Forecast by Open-Meteo. Check again on the morning of departure.','hint')));
+ const care2=el('ul','before');['First-aid kit checked, and someone trained to use it','Phones charged, power bank and car charger packed','Spare wheel, jack, tools, water and warning triangle in each car','Vehicle papers, insurance, permits and ID with the travellers','Offline map and stations saved in Field Atlas','This sheet left with the check-in person'].forEach(x=>{const li=el('li');li.append(el('span','tick'),x);care2.append(li)});paper.push(doc.part('Before departure',care2));
+ const sign=doc.part('Security clearance',doc.table(['','Name','Position','Date','Signature'],[['Requested by',f.shLead,'','',''],['Reviewed by','','','','']],'sign'));const dec=el('p','decision');['Cleared','Cleared with conditions','Not cleared'].forEach(x=>{const s=el('span');s.append(el('span','tick'),x);dec.append(s)});sign.append(dec,doc.facts([['Conditions','',1]]));sign.className='keep';paper.push(sign);
+ paper.push(doc.p('Prepared with Field Atlas on '+new Date().toLocaleString('en-GB',{dateStyle:'long',timeStyle:'short'})+'. Times are estimates without live traffic. Maps, stations and routes: © OpenStreetMap contributors, routing by OSRM. This sheet holds personal details: share it only with those who need it.','small'));
+ out.replaceChildren(...paper);
+}
+let sheetBusy=false;
+$('sheetForm').onsubmit=async e=>{
+ e.preventDefault();if(sheetBusy)return;if(!routes[ri]){$('shMsg').textContent='Plan the route first.';return}keepSheet();sheetBusy=true;$('shGo').disabled=true;const ver=revision,note=x=>{$('shMsg').textContent=x};
+ try{await buildSheet(sheetForm(),note);if(ver!==revision||driveActive||!$('sheetDialog').open)return;note('');$('sheetDialog').close();showSheet(true)}catch(err){console.warn(err);note('The sheet could not be made: '+err.message)}finally{sheetBusy=false;$('shGo').disabled=false}
+};
+function fitSheet(){$('sheetpaper').style.setProperty('--fit',Math.min(1,(innerWidth-(innerWidth<700?0:40))/800))}
+function showSheet(on){$('printsheet').classList.toggle('open',on);$('app').inert=on;if(on){fitSheet();$('printsheet').scrollTop=0;$('sheetPrint').focus()}else $('sheetpaper').replaceChildren()}
+addEventListener('resize',fitSheet);
+$('sheetPrint').onclick=()=>{const old=document.title,back=()=>{document.title=old;removeEventListener('afterprint',back)};document.title=fileName('Security sheet '+tripTitle()+' '+localInput(departMs()).slice(0,10));addEventListener('afterprint',back);window.print()};
+$('sheetEdit').onclick=()=>{showSheet(false);openSheetForm()};$('sheetClose').onclick=()=>{showSheet(false);$('tripPrint').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('printsheet').classList.contains('open'))$('sheetClose').click()});
 
 // ---- Start ----------------------------------------------------------------------
 var convoyReady=true;function netStatus(){$('offline').hidden=navigator.onLine}window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);netStatus();

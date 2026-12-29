@@ -1,6 +1,6 @@
 // Keeps the Field Atlas page, its font and the map library on the device, plus map tiles the person has already looked at.
 // Routes, searches, Firebase requests and GPS are never stored here.
-const cacheName='field-atlas-shell-v12',tileCache='field-atlas-tiles-v1';
+const cacheName='field-atlas-shell-v13',tileCache='field-atlas-tiles-v1';
 const TILE_FRESH=7*864e5,TILE_LIMIT=2500; // re-check a tile after a week, keep about 2,500
 const at=p=>new URL(p,self.registration.scope).href;
 const shell=at('index.html');
