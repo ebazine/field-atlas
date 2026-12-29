@@ -20,6 +20,7 @@ community services: keep the attribution visible and keep traffic light.
 - **Drive**: turn guidance with the turn after next and lane advice (exact lanes where OpenStreetMap has them, otherwise a general rule), find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports, SOS to the convoy.
 - **Car and icon**: eight vehicle types with colours, equipment and a door number, and a personal icon (face, animal, symbol or initials), shown on the map, in the chat and in the control room.
+- **Contact window**: tap a person's icon to call or write by phone, WhatsApp, SMS, Signal or Telegram. Numbers come from the driver and passenger fields; ordinary links (`tel:`, `https://wa.me/`), no accounts or keys.
 - **Map**: four map types, 3D map with hills and buildings, fly along the route, height profile with long steep descents, borders of districts and sectors (also names the sector of any spot, without signal), measuring of distances and areas, saved spots.
 - **Control room**: a security officer or manager follows several convoys on one map, gets alerts (SOS, no contact, missed check-in, long stop, driving in the dark), sends messages, check-in requests and meeting points, and keeps a log with CSV export. Each convoy has its own letter and colour; open one convoy, filter or search all cars, or show all convoys on a full-width board.
 
