@@ -307,7 +307,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <h3>Find places</h3><p>Pick a kind of place to list what is mapped within about 2 km of your route, in the order you will pass it. OpenStreetMap is made by volunteers, so call ahead before you rely on a clinic, fuel station or charger.</p>
 <h3>Driving view</h3><p>You get the next turn on screen and by voice, your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
 <h3>Convoy</h3><p>Create a convoy and share the invitation or its QR code. Cars see each other when “Share my GPS” is on. A new road report warns every car that has not passed that place. When a car reaches a planned stop or the destination, the others are told.</p>
-<h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a document to print or save as PDF for a security clearance. It holds the route on a map, numbered hospitals, clinics, police and fuel stations, backup routes, check-ins, risks and space for a decision. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
+<h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a document to print or save as PDF for a security clearance. It holds the route on a map, up to three hospitals or doctors, police and fuel stations, backup routes, check-ins, risks and space for a decision. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
 <div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div></dialog>
 <dialog id="importdialog">
   <div class="heading"><h2>Import saved lists</h2><button class="close" aria-label="Close" data-close>Close</button></div>
@@ -2584,15 +2584,28 @@ function spreadOut(items,max){
  const l=[...items];while(l.length>max){let k=1,best=Infinity;for(let i=0;i<l.length-1;i++){const g=l[i+1].along-l[i].along;if(g<best){best=g;k=i}}
   const cost=i=>i.off+(i.name?0:3000)+(i.phone?-800:0);l.splice(cost(l[k])>cost(l[k+1])?k:k+1,1)}return l;
 }
-const stationKinds=[['hospital','H','Hospital','#b3261e',20,15000],['nurse','C','Clinic or doctor','#c2410c',16,3000],['police','P','Police','#24418f',12,5000],['fuel','F','Fuel','#33413c',10,2000]];
+// At most three medical contacts for the whole trip. Clinics only fill in where there are fewer than three hospitals, and
+// dental, eye and similar special hospitals are left out. The choice keeps every part of the route and
+// every stop as close as possible to one of them, and prefers places with a name and a phone number.
+const MEDICAL_MAX=3;
+function pickMedical(hospitals,clinics,r){
+ const general=i=>!/dent|\beyes?\b|ophtal|ophthal|optic|psychi|veterin|animal/i.test(i.name);hospitals=hospitals.filter(general);clinics=hospitals.length>=MEDICAL_MAX?[]:clinics.filter(general);
+ const c=[...spreadOut(hospitals,24).map(i=>({...i,clinic:false})),...spreadOut(clinics,14).map(i=>({...i,clinic:true}))],points=[...thinPath(r.coords,1500,60),...r.legs.flatMap(l=>[l.endLocation,l.endLocation,l.endLocation])],need=Math.min(MEDICAL_MAX,hospitals.length);
+ const dist=c.map(i=>points.map(p=>metresBetween(p,i)/1000)),flaw=c.map(i=>(i.clinic?12:0)+(i.name?0:8)+(i.phone?0:2)-(/^Emergency/.test(i.extra)?1:0)+i.off/5000);
+ let best=[],low=Infinity;const test=set=>{let sum=0,max=0;for(let k=0;k<points.length;k++){let d=Infinity;for(const i of set)if(dist[i][k]<d)d=dist[i][k];sum+=d;if(d>max)max=d}const cost=sum/points.length+max/2+set.reduce((s,i)=>s+flaw[i],0)/3;if(cost<low){low=cost;best=set}};
+ for(let a=0;a<c.length;a++){if(need<2)test([a]);for(let b=a+1;b<c.length;b++){if(need<3)test([a,b]);for(let d=b+1;d<c.length;d++)test([a,b,d])}}
+ return best.map(i=>c[i]).sort((a,b)=>a.along-b.along);
+}
+const stationKinds=[['police','P','Police','#24418f',12,5000],['fuel','F','Fuel','#33413c',10,2000]];
 async function sheetStations(r,note){
  const path=thinPath(r.coords),kind=id=>cats.find(c=>c.id===id),opt={maxBoxes:20,note};
  note('Finding hospitals…');const a=await findPlaces([kind('hospital')],path,null,note,{...opt,radius:15000});
  note('Finding clinics, police and fuel…');const b=await findPlaces([kind('nurse'),kind('police'),kind('fuel')],path,null,note,{...opt,radius:5000});
- const all=alongRoute([...a.items,...b.items],r),groups=stationKinds.map(([id,letter,label,color,max,far])=>{const found=uniqueStations(all.filter(i=>(id==='nurse'?i.cats.includes('nurse')&&!i.cats.includes('hospital'):i.cats.includes(id))&&i.off<=far)),shown=spreadOut(found,max);shown.forEach((s,i)=>{s.code=letter+(i+1);s.color=color;s.kind=label});return {id,letter,label,color,far,found,shown}});
- return {groups,stale:a.stale||b.stale,backup:a.backup||b.backup,cut:a.cut||b.cut,hospitals:groups[0].found};
+ const all=alongRoute([...a.items,...b.items],r),mark=(shown,letter,color)=>shown.forEach((s,i)=>{s.code=letter+(i+1);s.color=color}),near=(test,far)=>uniqueStations(all.filter(i=>test(i.cats)&&i.off<=far)),hospitals=near(k=>k.includes('hospital'),15000),clinics=near(k=>k.includes('nurse')&&!k.includes('hospital'),3000).filter(x=>!hospitals.some(h=>metresBetween(h,x)<300)),medical=pickMedical(hospitals,clinics,r);
+ mark(medical,'M','#b3261e');const groups=[{id:'medical',far:15,shown:medical,found:[...hospitals,...clinics]},...stationKinds.map(([id,letter,label,color,max,far])=>{const found=near(k=>k.includes(id),far),shown=spreadOut(found,max);mark(shown,letter,color);return {id,far:far/1000,found,shown}})];
+ return {groups,stale:a.stale||b.stale,backup:a.backup||b.backup,cut:a.cut||b.cut,medical};
 }
-// Drive time from every stop to the nearest hospital, by road where the route service answers.
+// Drive time from every stop to the closest of the medical contacts, by road where the route service answers.
 async function nearestCare(stopsAt,hospitals){
  const near=stopsAt.map(p=>hospitals.map((h,i)=>({i,d:metresBetween(p,h)})).sort((a,b)=>a.d-b.d).slice(0,4)),use=[...new Set(near.flat().map(n=>n.i))],straight=near.map(n=>n[0]?{h:hospitals[n[0].i],m:n[0].d}:null);
  if(!use.length||!navigator.onLine)return straight;
@@ -2661,12 +2674,12 @@ const kmMark=m=>'km '+(m/1000<10?(m/1000).toFixed(1):Math.round(m/1000));
 async function buildSheet(form,note){
  const r=routes[ri],t=timeline(r),f=form.f,out=$('sheetpaper'),nav0=buildNav(r),points=[r.legs[0].startLocation,...r.legs.map(l=>l.endLocation)],names=t.rows.map(x=>x.name),short=names.map((n,i)=>shortName(n,i));
  const st=await sheetStations(r,note),alts=form.alt?await backupRoutes(r,note):{list:[],failed:0,off:true};
- note('Measuring the way to the nearest hospital…');const care=await nearestCare(points,st.hospitals),rain=await sheetWeather(t,note),reports=reportsOnRoute(),sun=sunTimes(t.start,points[0]);
- // The place on the route that is furthest from any mapped hospital
- let worst=null;if(st.hospitals.length)for(let i=0,next=0;i<nav0.path.length;i++){if(nav0.cum[i]<next)continue;next=nav0.cum[i]+500;const d=Math.min(...st.hospitals.map(h=>metresBetween(h,nav0.path[i])));if(!worst||d>worst.d)worst={d,m:nav0.cum[i]}}
+ note('Measuring the way to medical care…');const care=await nearestCare(points,st.medical),rain=await sheetWeather(t,note),reports=reportsOnRoute(),sun=sunTimes(t.start,points[0]);
+ // The place on the route that is furthest from the medical contacts
+ let worst=null;if(st.medical.length)for(let i=0,next=0;i<nav0.path.length;i++){if(nav0.cum[i]<next)continue;next=nav0.cum[i]+500;const d=Math.min(...st.medical.map(h=>metresBetween(h,nav0.path[i])));if(!worst||d>worst.d)worst={d,m:nav0.cum[i]}}
  const pinOf=s=>({lat:s.lat,lng:s.lng,code:s.code,color:s.color}),stopPins=points.map((p,i)=>({...p,code:i===0?'Start':i===points.length-1?'End':'Stop '+i,color:'#ffc72c',ink:'#1b2422'})),shown=st.groups.flatMap(g=>g.shown);
  const mainLine={coords:r.coords,color:'#1f6fe0',width:5},altLinesOf=l=>l.map(a=>({coords:a.route.coords,color:'#8a3ffc',width:3.5,dash:[9,6]})),all=c=>c.map(([lat,lng])=>({lat,lng}));
- note('Drawing the maps…');const over=await sheetMap({w:920,h:560,lines:[...altLinesOf(alts.list),mainLine],pins:[...stopPins,...st.groups[0].shown.map(pinOf),...st.groups[2].shown.map(pinOf)],focus:[...all(r.coords),...alts.list.flatMap(a=>all(a.route.coords))]});
+ note('Drawing the maps…');const over=await sheetMap({w:920,h:560,lines:[...altLinesOf(alts.list),mainLine],pins:[...stopPins,...st.groups[0].shown.map(pinOf),...st.groups[1].shown.map(pinOf)],focus:[...all(r.coords),...alts.list.flatMap(a=>all(a.route.coords))]});
  const details=[];if(form.maps){const total=nav0.total,n=Math.min(8,Math.max(1,Math.ceil(total/30000)));for(let i=0;i<n;i++){note('Drawing the maps… '+(i+1)+' of '+n);const a=total*i/n,b=total*(i+1)/n,seg=nav0.path.filter((_,j)=>nav0.cum[j]>=a-300&&nav0.cum[j]<=b+300),inside=shown.filter(s=>s.along>=a-500&&s.along<=b+500);if(seg.length<2)continue;
    // Distant hospitals would shrink the map; they are on the overview and in the list.
    const m=await sheetMap({w:920,h:500,lines:[...altLinesOf(alts.list),mainLine],pins:[...stopPins,...inside.map(pinOf)],focus:[...seg,...inside.filter(s=>s.off<4000)]});details.push({...m,a,b})}}
@@ -2681,8 +2694,9 @@ async function buildSheet(form,note){
  const risks=[],add=(what,why)=>risks.push([what,why,'']);
  if(t.dark>=600000)add('Driving in the dark','About '+duration(t.dark/1000)+' of the drive is before sunrise or after sunset.');
  if(t.drive>4*3600)add('Long driving time',duration(t.drive)+' behind the wheel. Plan rest stops or a second driver.');
- if(!st.hospitals.length)add('No hospital found near the route',st.stale?'The search did not work, so this is not confirmed.':'None is mapped within 15 km of the route.');
- else if(worst.d>10000)add('Far from a hospital','At '+kmMark(worst.m)+' the nearest mapped hospital is '+lengthText(worst.d)+' away in a straight line.');
+ if(!st.medical.length)add('No medical contact found near the route',st.stale?'The search did not work, so this is not confirmed.':'No hospital is mapped within 15 km of the route, and no clinic within 3 km.');
+ else if(st.medical.every(m=>m.clinic))add('No hospital among the medical contacts','Only clinics or doctors are mapped near the route.');
+ if(worst?.d>10000)add('Far from medical care','At '+kmMark(worst.m)+' the closest medical contact is '+lengthText(worst.d)+' away in a straight line.');
  if(paceValue>1)add('Slow or poor roads','Times include '+Math.round((paceValue-1)*100)+'% extra for road conditions.');
  for(const x of reports)add('Road report: '+roadKinds[kindOf(x.r)].label.toLowerCase(),'Reported '+dayTime(x.r.seen,Date.now())+' at '+at5(x.r)+'.');
  for(const x of rain||[])if(x.rain>=15)add('Heavy rain expected at '+shortNameOf(x.name),Math.round(x.rain)+' mm forecast that day. Dirt roads may be impassable.');
@@ -2691,7 +2705,7 @@ async function buildSheet(form,note){
  while(risks.length<4)risks.push(['','','']);
  paper.push(doc.part('Risks and measures',doc.p('The first two columns are filled in from the route. Add local security information and the planned measure for each.','hint'),doc.table(['Risk','Why','Planned measure'],risks,'risks'),doc.facts([['Official travel advice',f.shAdvice,1],['Advice checked on',f.shAdviceDate?new Date(f.shAdviceDate+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''],['Security notes',f.shNotes,1]])));
 
- const key=el('p','key');[['Start','#ffc72c','Stops'],['H1','#b3261e','Hospitals'],['C1','#c2410c','Clinics and doctors'],['P1','#24418f','Police'],['F1','#33413c','Fuel']].forEach(([c,k,l],i)=>{const s=el('span'),b=el('b','',c);b.style.background=k;if(!i)b.style.color='#1b2422';s.append(b,l);key.append(s)});const ln=el('span'),i1=el('i','main');ln.append(i1,'Planned route');key.append(ln);if(alts.list.length){const l2=el('span');l2.append(el('i','alt'),'Backup route');key.append(l2)}
+ const key=el('p','key');[['Start','#ffc72c','Stops'],['M1','#b3261e','Hospitals and doctors'],['P1','#24418f','Police'],['F1','#33413c','Fuel']].forEach(([c,k,l],i)=>{const s=el('span'),b=el('b','',c);b.style.background=k;if(!i)b.style.color='#1b2422';s.append(b,l);key.append(s)});const ln=el('span'),i1=el('i','main');ln.append(i1,'Planned route');key.append(ln);if(alts.list.length){const l2=el('span');l2.append(el('i','alt'),'Backup route');key.append(l2)}
  const sm=doc.part('Route map',key,over.img);sm.className='keep';paper.push(sm);
 
  // Plan with stops and check-ins in one timetable
@@ -2701,15 +2715,15 @@ async function buildSheet(form,note){
 
  const emergency=[['Police and general emergency','112'],['Ambulance','912'],['Traffic accidents','113'],['Fire and rescue','111'],['Health services','114'],...contacts().map(c=>[c.name,c.phone])];
  paper.push(doc.part('Emergency numbers',doc.table(['Who','Number'],emergency,'half'),doc.p('Public numbers are for Rwanda. A call to 112 may go unanswered, so keep the hospital and contact numbers at hand.','hint')));
- paper.push(doc.part('Nearest hospital from each stop',doc.table(['Stop','Nearest hospital','Way there','Phone'],care.map((c,i)=>[short[i],c?(shown.find(s=>s.key===c.h.key)?.code?shown.find(s=>s.key===c.h.key).code+' ':'')+placeName(c.h):'None found',c?(c.road?lengthText(c.m)+', about '+duration(c.t*pace()):lengthText(c.m)+' in a straight line'):'',c?.h.phone||''])),worst&&doc.p('Furthest from a hospital: '+kmMark(worst.m)+', '+lengthText(worst.d)+' in a straight line from the nearest one mapped.')));
+ paper.push(doc.part('Closest medical contact from each stop',doc.table(['Stop','Medical contact','Way there','Phone'],care.map((c,i)=>[short[i],c?(shown.find(s=>s.key===c.h.key)?.code?shown.find(s=>s.key===c.h.key).code+' ':'')+placeName(c.h):'None found',c?(c.road?lengthText(c.m)+', about '+duration(c.t*pace()):lengthText(c.m)+' in a straight line'):'',c?.h.phone||''])),worst&&doc.p('Furthest from medical care: '+kmMark(worst.m)+', '+lengthText(worst.d)+' in a straight line from the closest contact.')));
  const stationPart=doc.part('Medical and emergency stations along the route',doc.p('Numbers match the maps. Distances are from the start and from the road. The list comes from OpenStreetMap, which volunteers maintain: call each place you rely on, confirm that it is open and can treat emergencies, and tick it off.','hint'));
- for(const g of st.groups){stationPart.append(el('h3','',{hospital:'Hospitals',nurse:'Clinics and doctors',police:'Police',fuel:'Fuel'}[g.id]));
-  if(!g.shown.length){stationPart.append(doc.p(st.stale?'None stored on the phone. The search could not be reached, so this does not mean there are none.':'None mapped within '+g.far/1000+' km of the route. That does not mean there are none: ask locally.'));continue}
-  stationPart.append(doc.table(['No.','Name','Where','Position','Phone','Confirmed'],g.shown.map(s=>{const n=el('span');n.append(el('b','',placeName(s,{id:g.id})));const more=[s.address,s.hours&&'Hours: '+s.hours,s.extra&&g.id!=='fuel'?s.extra:''].filter(Boolean).join('. ');if(more)n.append(el('small','',more));const c=el('b','code',s.code);c.style.background=s.color;return [c,n,kmMark(s.along)+', '+(s.off<150?'on the road':lengthText(s.off)+' off'),at5(s),s.phone,el('span','tick')]}),'stations'));
-  if(g.found.length>g.shown.length)stationPart.append(doc.p((g.found.length-g.shown.length)+' more are mapped, mostly close to those listed.','hint'))}
+ for(const g of st.groups){stationPart.append(el('h3','',{medical:'Hospitals and doctors',police:'Police',fuel:'Fuel'}[g.id]));
+  if(!g.shown.length){stationPart.append(doc.p(st.stale?'None stored on the phone. The search could not be reached, so this does not mean there are none.':'None mapped within '+g.far+' km of the route. That does not mean there are none: ask locally.'));continue}
+  stationPart.append(doc.table(['No.','Name','Where','Position','Phone','Confirmed'],g.shown.map(s=>{const n=el('span');n.append(el('b','',placeName(s,g.id==='medical'?undefined:{id:g.id})));const more=[g.id==='medical'?(s.clinic?'Clinic or doctor':'Hospital'):'',s.address,s.hours&&'Hours: '+s.hours,s.extra&&g.id!=='fuel'?s.extra:''].filter(Boolean).join('. ');if(more)n.append(el('small','',more));const c=el('b','code',s.code);c.style.background=s.color;return [c,n,kmMark(s.along)+', '+(s.off<150?'on the road':lengthText(s.off)+' off'),at5(s),s.phone,el('span','tick')]}),'stations'));
+  if(g.id==='medical')stationPart.append(doc.p('Chosen to cover the whole route, hospitals first.'+(g.found.length>g.shown.length?' Others are mapped near the route: see Places in Field Atlas.':''),'hint'));else if(g.found.length>g.shown.length)stationPart.append(doc.p((g.found.length-g.shown.length)+' more are mapped, mostly close to those listed.','hint'))}
  if(st.backup&&!st.stale)stationPart.append(doc.p('The main place search was busy, so a simpler one was used. Some places may be missing'+(st.cut?', and the last part of this long route was not searched':'')+'.','warnbox'));
  paper.push(stationPart);
- if(details.length){const d=doc.part('Detailed maps',...details.map(m=>{const g=el('figure');g.append(el('figcaption','',kmMark(m.a)+' to '+kmMark(m.b)),m.img);return g}));d.className='newpage';paper.push(d)}
+ if(details.length){const d=doc.part('Detailed maps',...details.map(m=>{const g=el('figure');g.append(el('figcaption','',kmMark(m.a)+' to '+kmMark(m.b)),m.img);return g}));paper.push(d)}
 
  const turnsOf=(l,from)=>{let m=from;const o=el('ol','turns');l.steps.forEach(s=>{const li=el('li');li.append(el('b','',kmMark(m)),el('span','',s.text+(s.distanceMeters>0?' ('+lengthText(s.distanceMeters)+')':'')));o.append(li);m+=s.distanceMeters||0});return o};
  const ways=doc.part('Suggested routes');let from=0;
