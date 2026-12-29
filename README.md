@@ -19,7 +19,21 @@ community services: keep the attribution visible and keep traffic light.
 - **Turn by turn**: every turn to the destination before you leave, with a step-through on the map and a live list of the turns left while driving.
 - **Drive**: turn guidance with the turn after next and lane advice (exact lanes where OpenStreetMap has them, otherwise a general rule), find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports, SOS to the convoy.
+- **Car and icon**: eight vehicle types with colours, equipment and a door number, and a personal icon (face, animal, symbol or initials), shown on the map, in the chat and in the control room.
+- **Map**: four map types, 3D map with hills and buildings, fly along the route, height profile with long steep descents, borders of districts and sectors (also names the sector of any spot, without signal), measuring of distances and areas, saved spots.
 - **Control room**: a security officer or manager follows several convoys on one map, gets alerts (SOS, no contact, missed check-in, long stop, driving in the dark), sends messages, check-in requests and meeting points, and keeps a log with CSV export. Each convoy has its own letter and colour; open one convoy, filter or search all cars, or show all convoys on a full-width board.
+
+## Car pictures
+
+The choices travel as about 20 characters at the end of the car's passenger field, for example ` [look:11200KV.fcbaaaaaac]`, so the
+database rules did not have to change. Nothing is sent until someone chooses a picture. Drawings are SVG made in `index.html`.
+
+## Map sources
+
+3D: MapLibre GL JS 5 (`vendor/`, BSD-3), loaded only when opened. Its map data is from OpenFreeMap (OpenMapTiles, OpenStreetMap) and heights from the
+Terrain Tiles open data set on AWS. Map types: OpenStreetMap, HOT style by OSM France, OpenTopoMap (CC-BY-SA), Sentinel-2 cloudless 2020 by
+EOX (CC BY-NC-SA 4.0, non-commercial use only). `data/rwanda.json`: sectors and districts, National Institute of Statistics of Rwanda 2012
+through geoBoundaries, CC BY 4.0, simplified.
 
 ## How the control room works
 
