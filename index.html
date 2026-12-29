@@ -114,6 +114,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 #navlane{display:flex;align-items:center;gap:12px;margin-top:9px;font-size:18px;font-weight:700;line-height:1.2}.lanes{display:flex;flex:none;border-left:2px solid #fff;border-right:2px solid #fff;padding:0 2px}.lanes>span{width:36px;height:42px;padding:2px 4px;opacity:.5}.lanes>span+span{border-left:2px dashed #ffffffb3}.lanes>.ok{opacity:1;background:#fff;color:var(--sign)}.lanes svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
 #navnext{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:8px;border-top:2px solid #ffffff66;font-size:17px;font-weight:650;line-height:1.2}#navnextarrow{flex:none;width:28px;height:28px}#navnextarrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#navnextarrow text{fill:currentColor;stroke:none;font:800 10px Overpass,sans-serif;text-anchor:middle}#navnexttext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .navmain{display:flex;align-items:center;gap:14px;min-height:72px}#navarrow{flex:none;width:66px;height:66px}#navarrow svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}#navarrow text{fill:currentColor;stroke:none;font:800 9px Overpass,sans-serif;text-anchor:middle}
+.drive-top{overflow-x:clip}#navbox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}#navbox.peeking{background:#fff;color:#1b2422;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px var(--sign)}#navbox.peeking>:not(#navpeek){display:none!important}#peekhow{display:block;font-size:16px;font-weight:750;color:#46554f}.navpic{flex:none;width:58px;height:58px;color:var(--sign)}.navpic svg,#peeknowarrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}.navpic text,#peeknowarrow text{fill:currentColor;stroke:none;font:800 9px Overpass,sans-serif;text-anchor:middle}#peekdist{display:block;font-size:28px;font-weight:850;line-height:1.05}#peektext{font-size:20px;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#peeklane{display:flex;align-items:center;gap:12px;margin:4px 0;font-size:16px;font-weight:700;line-height:1.2}#peeklane .lanes{border-color:#1b2422}#peeklane .lanes>span+span{border-left-color:#1b242299}#peeklane .lanes>.ok{background:var(--sign);color:#fff}#peekback{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-top:8px;padding:6px 12px;border:0;border-radius:10px;background:var(--sign);color:#fff;text-align:left;font-size:16px;font-weight:700;line-height:1.2}#peeknowarrow{flex:none;width:30px;height:30px}#peeknow{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.backword{flex:none;padding:6px 12px;border-radius:8px;background:#fff;color:#1b2422;font-weight:800}
 .navwords{min-width:0;line-height:1.15}#navdist{display:block;font-size:36px;font-weight:850;line-height:1}#navtext{font-size:21px;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .drive-mode .drivemodeonly:not([hidden]){display:block!important}.drive-mode #drivetools{display:flex!important;flex-direction:column;gap:8px;position:absolute;z-index:6;right:10px;bottom:12px}#drivetools button{width:56px;height:56px;padding:0;font-size:28px;background:#0f1614e6;color:#fff;border:1.500px solid #ffffff66;border-radius:12px}#drivetools svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#driveBreak{background:#fff!important}#driveBreak svg{width:38px;height:38px;stroke:none}#compassneedle{transform:rotate(var(--needle,0deg))}
 .drive-mode #gmap{touch-action:none!important;transform:rotate(var(--turn,0deg));transition:transform .5s linear}.drive-mode #gmap .leaflet-control-container{display:none}.drive-mode #gmap .osm-sym svg,.drive-mode #gmap .osm-num span{transform:rotate(calc(-1*var(--turn,0deg)));transition:transform .5s linear}.drive-mode #gmap .osm-sym.me svg{transform:rotate(var(--course,0deg))}
@@ -256,7 +257,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <body><div id="app">
 <section class="mapcard" id="mapcard" aria-label="Map">
  <div class="drive-top" id="drivecontrols" hidden>
-  <div id="navbox" hidden><div class="navmain"><span id="navarrow"></span><div class="navwords"><b id="navdist"></b><b id="navtext"></b></div></div><div id="navlane" hidden></div><div id="navnext" hidden><span id="navnextarrow"></span><span id="navnexttext"></span></div></div>
+  <div id="navbox" hidden><div class="navmain"><span id="navarrow"></span><div class="navwords"><b id="navdist"></b><b id="navtext"></b></div></div><div id="navlane" hidden></div><div id="navnext" hidden><span id="navnextarrow"></span><span id="navnexttext"></span></div><div id="navpeek" hidden><small id="peekhow"></small><div class="navmain"><span id="peekarrow" class="navpic"></span><div class="navwords"><b id="peekdist"></b><b id="peektext"></b></div></div><div id="peeklane" hidden></div><button type="button" id="peekback" aria-label="Back to the current turn"><span id="peeknowarrow"></span><span id="peeknow"></span><span class="backword">Back</span></button></div></div>
   <div class="drive-titles"><strong>Driving view</strong><small id="drivestatus" role="status">Waiting for GPS…</small><small id="drivewake"></small></div>
  </div>
  <div class="maparea">
@@ -423,7 +424,7 @@ dialog .heading{position:sticky;top:0;z-index:3;display:flex;align-items:center;
 <dialog id="manual" aria-labelledby="manh"><div class="heading"><h2 id="manh">Field guide</h2><button data-close>Close</button></div>
 <h3>Plan a trip</h3><p>Type a town, address or coordinates and pick a suggestion. If it isn’t listed, tap “Search OpenStreetMap”. You can also pick a spot on the map, or press and hold the map anywhere to go there, add a stop or report a problem. Leave the start empty to begin from where you are.</p><p>Set when you leave and how long you stay at each stop. The sign then shows when you arrive, and warns you if you would be driving in the dark. Choose slower road conditions for dirt roads or rain: times from the map assume good roads and no traffic.</p>
 <h3>Find places</h3><p>Pick a kind of place to list what is mapped within about 2 km of your route, in the order you will pass it. OpenStreetMap is made by volunteers, so call ahead before you rely on a clinic, fuel station or charger.</p>
-<h3>Turn by turn</h3><p>A planned trip lists every turn to the destination, with the distance and time of each. Tap one, or “Step through on the map”, to see it on the map. “2nd road on the right” counts only roads that are on the map since the turn before, so small tracks can be missing: trust the distance first.</p><h3>Driving view</h3><p>You get the next turn on screen and by voice, the turn after it, and which lane to use. Tap the sign, or “turns left” on the map, for every turn still ahead with its distance. Lane arrows appear where the map holds the painted lanes. Elsewhere you get a general reminder such as “Keep right”: signs and road markings always come first. You also get your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
+<h3>Turn by turn</h3><p>A planned trip lists every turn to the destination, with the distance and time of each. Tap one, or “Step through on the map”, to see it on the map. “2nd road on the right” counts only roads that are on the map since the turn before, so small tracks can be missing: trust the distance first.</p><h3>Driving view</h3><p>You get the next turn on screen and by voice, the turn after it, and which lane to use. Tap the sign, or “turns left” on the map, for every turn still ahead with its distance. Swipe the sign left to see the turns after this one, and right to come back. The sign then turns white, and the turn you are driving to stays in the green button; tap it to go back. It also comes back by itself after 15 seconds, or when you get close to the turn. Lane arrows appear where the map holds the painted lanes. Elsewhere you get a general reminder such as “Keep right”: signs and road markings always come first. You also get your arrival time, and a new route if you leave the planned one. “Find” looks for fuel, care or food ahead and can add it as your next stop. Tap Report and one picture to save a hazard where you are. Swipe a warning or message away when it covers the map. The voice still warns you once more when you get close to the reported place. The compass keeps north up, the speaker mutes the voice, and the cup asks the convoy for a break. Always follow road signs and conditions, and keep Field Atlas open on screen.</p>
 <h3>Convoy</h3><p>Create a convoy and share the invitation or its QR code. Cars see each other when “Share my GPS” is on. A new road report warns every car that has not passed that place. When a car reaches a planned stop or the destination, the others are told.</p>
 <h3>The map</h3><p>Tap “3D” to see the hills. Move two fingers up or down to tilt and twist them to turn; the compass turns north up again. “Fly along the route” takes you over the whole trip. The layers button has four map types, the borders of sectors and districts, and a tool to measure distances and areas. “Hills on the way”, under Trip, shows the heights and the long steep descents.</p><p>The colours are light by day and dark after sunset, where you are. To keep one look, change “Colours” in the menu.</p><p>Areas you have looked at stay on the phone, for each map type separately. Driving view always uses the flat map.</p><h3>Your car and icon</h3><p>Open “My car and icon” in the menu. Pick the vehicle, its colour, equipment and a number for the door, and choose a face, an animal, a symbol or your initials for yourself. The others see the car on the map and your icon next to your messages.</p><p>Tap someone’s icon in the chat to call them or write to them with the phone, WhatsApp, SMS, Signal or Telegram. This needs their phone number under “My car”. You can change both at any time, also in the middle of a trip.</p><h3>Control room</h3><p>A security officer or manager can follow several convoys at once. Open “Control room” in the menu, enter who you are, and add each convoy with its invitation link. Each convoy gets its own letter and colour, in the list and on the map. Tap a convoy to see only that one, and “All convoys” to go back. The counters at the top work as filters, and on a computer “Show board” fills the screen with all convoys side by side. Cars that need attention always come first: an SOS, no contact, a missed check-in or a long unplanned stop. Tap a car to see where it is, call the driver or send a message. A message to one car pops up only there, but the whole convoy can read it. In the car, an answer takes one tap.</p><p>Keep the control room open on screen: alerts and automatic check-ins stop when it is closed. A silent car can also mean no signal, a locked phone or a closed app, so call before you act. Anyone with the invitation can open a control room for that convoy, so share it only with people you trust.</p><h3>Security sheet</h3><p>“Security sheet” on a planned trip makes a two-page document to print or save as PDF for a security clearance. It holds the route on a map with backup roads, daylight and weather, up to three hospitals or doctors, police and fuel stations, your partners and local contacts, risks and space for a decision. The QR code on it opens the route with directions. Create it with a connection, and confirm the places you rely on by phone.</p><h3>When signal drops</h3><p>Before leaving, tap “Offline” on your trip. It keeps hospitals, clinics, police and fuel along the route on this phone. Map areas you have looked at still show, so move along your route on the map once while you have signal. Guidance continues without signal, but a new route after a missed turn needs it.</p>
 <div class="actions"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div></dialog>
@@ -2161,32 +2162,33 @@ function hazardCard(key,r,title,extra){
  const box=$('drivehazard'),kind=kindOf(r),note=noteOf(r),mins=Math.floor((Date.now()-r.seen)/60000);
  if(box.dataset.kind!==kind){box.dataset.kind=kind;$('hazardpic').innerHTML=picture(kind,52);box.style.setProperty('--hazard',roadKinds[kind].color);}
  $('hazardtitle').textContent=title.replace(/(\d) (k?m)$/,'$1\u00a0$2');$('hazardnote').textContent=extra+(mins<1?'just now':mins<60?mins+' min ago':Math.floor(mins/60)+' h ago')+(note?' · '+note:'');
- $('hazardclose').hidden=news?.key!==key;box.hidden=false;hazardShown=key;
+ box.hidden=false;hazardShown=key;
 }
-let hazardShown='';
+let hazardShown='';const sweptReports=new Set();
 function alertNearby(){
  if(news&&(Date.now()>news.until||!session||!activeRoad(news.r)))news=null;
- let best=null;const fix=recentFix();
+ let best=null,card=null;const fix=recentFix();
  if(driveActive)for(const {id,r,shared} of roadEntries()){
   const key=(shared?session.id:'me')+'/'+id,dist=distanceAhead(r,!shared||r.from===uid);
-  if(dist===null){if(fix&&metresBetween(fix,r)>2500)warnedReports.delete(key);continue;}
+  if(dist===null){if(fix&&metresBetween(fix,r)>2500){warnedReports.delete(key);sweptReports.delete(key);}continue;}
   if(!best||dist<best.dist)best={key,r,dist};
+  if(!sweptReports.has(key)&&(!card||dist<card.dist))card={key,r,dist};
  }
  if(best){
   const label=roadKinds[kindOf(best.r)].label,where=course===null&&!nav?.joined?' nearby':' ahead';
-  hazardCard(best.key,best.r,label+where+' · '+lengthText(best.dist),'Reported ');
+  if(card)hazardCard(card.key,card.r,roadKinds[kindOf(card.r)].label+where+' · '+lengthText(card.dist),'Reported ');
   const stage=best.dist<=300?2:1;
   if((warnedReports.get(best.key)||0)<stage){warnedReports.set(best.key,stage);say(label+where+', '+spokenLength(best.dist)+'.');navigator.vibrate?.([200,100,200]);}
-  return;
+  if(card)return;
  }
- if(news){
+ if(news&&!sweptReports.has(news.key)){
   const {behind,dist}=behindReport(news.r);
   if(behind!==false){hazardCard(news.key,news.r,roadKinds[kindOf(news.r)].label+(behind&&dist!==null?' ahead · '+lengthText(dist):' reported'),(roster[news.r.from]?.name||'Convoy car')+' · ');return;}
   news=null;
  }
  $('drivehazard').hidden=true;hazardShown='';
 }
-$('hazardclose').onclick=()=>{news=null;alertNearby();};
+$('hazardclose').onclick=()=>{const e=roadEntries().find(({id,shared})=>(shared?session.id:'me')+'/'+id===hazardShown);if(news?.key===hazardShown)news=null;if(e&&driveActive&&distanceAhead(e.r,!e.shared||e.r.from===uid)!==null)sweptReports.add(hazardShown);alertNearby();};
 // Alerts sit on the map while driving and at the top of the page otherwise.
 function placeAlerts(){(driveActive?document.querySelector('.maparea'):document.body).append($('alertstack'));}
 
@@ -3817,6 +3819,68 @@ $('contactChat').onclick=()=>{
  if(!$('chatDialog').open)openChat();const t=$('chatText'),to='@'+(roster[id]||desks[id])?.name+' ';if(!t.value.startsWith(to))t.value=(to+t.value.replace(/^@.{1,45}? (?=\S|$)/,'')).slice(0,400);t.dispatchEvent(new Event('input'));t.focus();t.setSelectionRange(t.value.length,t.value.length);
 };
 $('deskCarContact').onclick=()=>{const [rid,id]=(deskPick||'').split('/'),room=rooms.get(rid);if(room)openContact(id,room)};
+// ---- Swiping --------------------------------------------------------------------------
+// One finger sideways (or towards the edge the card sits on). The card follows the finger; a short swipe springs back.
+const SWIPE_GO=56;
+function swipeable(box,{away='',can=()=>true,go}){
+ let s=null,quiet=0;const put=(x,y,fade)=>{box.style.transition='none';box.style.transform='translate('+x+'px,'+y+'px)';if(fade)box.style.opacity=String(Math.max(.25,1-Math.hypot(x,y)/320))};
+ const rest=()=>{box.style.transition='transform .16s ease-out,opacity .16s';box.style.transform='';box.style.opacity=''};
+ box.style.touchAction='none';
+ box.addEventListener('pointerdown',e=>{if(s||!e.isPrimary||e.button||box.dataset.busy)return;s={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,way:''}});
+ window.addEventListener('pointermove',e=>{
+  if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(!s.way){if(Math.hypot(dx,dy)<10)return;s.way=Math.abs(dx)>=Math.abs(dy)?'side':away&&(away==='up')===(dy<0)?away:'none';if(s.way!=='none')try{box.setPointerCapture(e.pointerId)}catch{}}
+  if(s.way==='none')return;const dir=s.way==='side'?(dx<0?'left':'right'):s.way,ok=can(dir);
+  if(s.way==='side')put(ok?dx:dx/5,0,away);else put(0,away==='up'?Math.min(0,dy):Math.max(0,dy),away);
+ });
+ const end=e=>{
+  if(!s||e.pointerId!==s.id)return;const {way,x,y,t}=s;s=null;if(!way)return;quiet=Date.now();if(way==='none')return;
+  const dx=e.clientX-x,dy=e.clientY-y,far=way==='side'?Math.abs(dx):away==='up'?-dy:dy,dir=way==='side'?(dx<0?'left':'right'):way,quick=far/Math.max(1,e.timeStamp-t)>.5&&far>28;
+  if(e.type==='pointercancel'||!(far>SWIPE_GO||quick)||!can(dir)){rest();return}
+  const gone=way==='side'?'translateX('+(dx<0?-110:110)+'%)':'translateY('+(away==='up'?-130:130)+'%)';
+  if(calm()){rest();go(dir);return}
+  box.dataset.busy='1';box.style.transition='transform .13s ease-in,opacity .13s';box.style.transform=gone;if(away)box.style.opacity='0';
+  setTimeout(()=>{delete box.dataset.busy;go(dir);
+   if(away||box.hidden){box.style.transition='none';box.style.transform=box.style.opacity='';return}
+   box.style.transition='none';box.style.transform='translateX('+(dx<0?110:-110)+'%)';box.getBoundingClientRect();rest()},135);
+ };
+ window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+ // Letting go over a button must not press it.
+ box.addEventListener('click',e=>{if(e.isTrusted&&Date.now()-quiet<350){e.stopPropagation();e.preventDefault()}},true);
+}
+// Alerts: swipe away does what the × does.
+swipeable($('drivehazard'),{away:'up',go:()=>$('hazardclose').click()});
+swipeable($('arriveCard'),{away:'up',go:()=>$('arrivehide').click()});
+swipeable($('breakCard'),{away:'up',go:()=>$('breakhide').click()});
+swipeable($('controlCard'),{away:'up',go:()=>{const x=ctlShown;$('controlhide').click();if(x&&x.c.kind!=='say')notifyMessage('Message hidden. It is still in the chat.',{label:'Undo',run:()=>{ctlHidden.delete(x.id);persist('ctlHidden',[...ctlHidden].slice(-60));renderControl()}})}});
+swipeable($('convoyToast'),{away:'down',go:()=>{clearTimeout(toastTimer);$('convoyToast').hidden=true}});
+
+// The direction sign: swipe left for the turn after this one, right to go back. The turn that counts now stays on the sign as a button.
+let peek=null,peekTimer=null;const PEEK_MS=15000;
+function peekFrom(n){const at=n.along??0,k=n.turns.findIndex(t=>t.at>at+5&&t.leg>=n.leg||t.type==='arrive'&&t.leg>=n.leg);return k<0?[]:n.turns.slice(n.joined?k+1:k)}
+const canPeek=()=>!!nav&&!nav.arrived&&!nav.off;
+const nearTurn=(n,speed)=>{const at=n.along??0,t=n.turns.find(t=>t.at>at+5&&t.leg>=n.leg);return !!n.joined&&!!t&&t.at-at<=Math.max(60,speed*7)};
+function peekWait(){clearTimeout(peekTimer);if(peek)peekTimer=setTimeout(closePeek,PEEK_MS)}
+function closePeek(){clearTimeout(peekTimer);peek=null;$('navpeek').hidden=true;$('navbox').classList.remove('peeking')}
+function movePeek(dir){
+ if(!canPeek())return closePeek();const list=peekFrom(nav),i=(peek?list.indexOf(peek.t):-1)+(dir==='left'?1:-1);
+ if(i<0||!list[i])return closePeek();peek={n:nav,t:list[i],near:nearTurn(nav,lastSpeed)};drawPeek();peekWait();
+}
+let lastSpeed=0;
+function drawPeek(){
+ if(!peek)return;const n=nav;if(!canPeek()||peek.n!==n)return closePeek();const list=peekFrom(n),i=list.indexOf(peek.t);if(i<0)return closePeek();
+ // Close to a turn the sign shows that turn, whatever was looked at.
+ const near=nearTurn(n,lastSpeed);if(near&&!peek.near)return closePeek();peek.near=near;
+ const t=peek.t,lane=laneAdvice(t),ahead=n.joined?i+1:i;
+ $('navpeek').hidden=false;$('navbox').classList.add('peeking');
+ $('peekhow').textContent=ahead===0?'First turn':ahead===1?'The turn after':ahead+' turns ahead';$('peekarrow').innerHTML=turnArrow(t);$('peekdist').textContent='in '+lengthText(Math.max(0,t.at-(n.along??0)));$('peektext').textContent=turnWords(t);
+ $('peeklane').hidden=!lane?.exact;$('peeklane').replaceChildren(...(lane?.exact?[laneStrip(lane,t),el('span','',lane.text)]:[]));
+ $('peeknowarrow').innerHTML=$('navarrow').innerHTML;$('peeknow').textContent='Now: '+$('navdist').textContent+', '+$('navtext').textContent.replace(/^./,c=>c.toLowerCase());
+}
+{const base=drawGuidance;drawGuidance=function(speed=0){lastSpeed=speed;base(speed);if(peek)drawPeek()};
+ const stop=endGuidance;endGuidance=function(){closePeek();stop()}}
+swipeable($('navbox'),{can:dir=>{if(!canPeek())return false;const l=peekFrom(nav);return dir==='right'?!!peek:l.length>(peek?l.indexOf(peek.t)+1:0)},go:movePeek});
+$('peekback').onclick=e=>{e.stopPropagation();closePeek()};
 
 // ---- Field trip security sheet ------------------------------------------------
 // A printable document for the person who clears a trip: who, where, when, the route on a map, numbered medical,
