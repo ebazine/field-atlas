@@ -14,7 +14,7 @@ community services: keep the attribution visible and keep traffic light.
 
 ## What is in it
 
-- **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, printable security sheet (route map, up to three medical contacts, police and fuel stations, backup routes, check-ins, risks, clearance), checklist, fuel estimate.
+- **Trip**: stops with suggestions, departure and stay times, arrival times, daylight warning, saved trips, share link with QR code, GPX, two-page security sheet (route map with backup roads, daylight and weather, up to three medical contacts, police and fuel, partners and local contacts, risks, clearance), checklist, fuel estimate.
 - **Places**: fuel, care, police, food and more along the route. "Offline" stores care, police and fuel for the trip.
 - **Drive**: turn guidance, find ahead, skip a stop, speed warning, drive log with CSV export.
 - **Convoy** and **Road**: live positions, chat, break vote, road reports.
